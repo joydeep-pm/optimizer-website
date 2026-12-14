@@ -67,10 +67,10 @@ export function mount(host,names,canvas){
   scene.add(light)
  }
  const textures=new Map()
- const stack=[0,1,2].map(i=>{
+ const stack=[0].map(i=>{
   const material=new T.MeshStandardMaterial({metalness:.38,roughness:.36})
   const obj=new T.Mesh(geo,material)
-  group.add(obj)
+  obj.scale.setScalar(1.19);group.add(obj)
   return obj
  })
  let shift=0,tx=0,ty=0,progress=0,active=false,id=0,last=0
@@ -100,12 +100,12 @@ export function mount(host,names,canvas){
   const fan=1-progress*.95
   shift*=.86
   group.rotation.x+=(-.18+ty*.55-group.rotation.x)*.13
-  group.rotation.y+=(-.22+tx*.74+.1*Math.sin(u)-group.rotation.y)*.13
+  group.rotation.y+=(-.12+tx*.74+.1*Math.sin(u)-group.rotation.y)*.13
   group.position.y=.085*Math.sin(u*1.3)
   stack.forEach((obj,i)=>{
-   const n=i-1
+   const n=0
    obj.position.set(n*.55*fan,n*.87*fan-(i===0?shift*.52:0),-n*.32)
-   obj.rotation.z=(.07-n*.28)*fan+.025*Math.cos(u+i)
+   obj.rotation.z=(.24-n*.28)*fan+.025*Math.cos(u+i)
    obj.material.color.setScalar(1-i*.18)
   })
   renderer.render(scene,camera)
