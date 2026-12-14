@@ -1,13 +1,50 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>wealth-hero</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Optimizer · Compare your rewards</title>
+<meta name="description" content="Compare estimated credit card rewards in rupees after fees and caps, right in your browser.">
+<link rel="stylesheet" href="/src/index.css">
+</head>
+<body id="top">
+<header><nav><a class="logo" href="#top"><i></i>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a><a class="pill" href="#product">Try optimizer ↘</a></nav></header>
+<main>
+<section class="hero">
+<div><small>REWARDS CALCULATOR &nbsp; / &nbsp; INDIA</small>
+<h1>Which card<br>should I <em>use?</em></h1>
+<p>Compare what each card earns on your next purchase, down to the last rupee.</p>
+<a class="pill" href="#product">Compare my cards <span>↘</span></a>
+</div>
+<div class="art" aria-hidden="true"></div>
+</section>
+<section id="product">
+<div class="head"><h2>Compare rewards</h2><button id="reset">↺ &nbsp; Reset example</button></div>
+<div class="grid">
+<div class="inputs">
+<label for="amount">Purchase amount</label>
+<div class="amount">₹ <input id="amount" type="number" inputmode="decimal" value="10000" min="1" max="100000000" step=".01"></div>
+<p class="note">Start with a sample purchase</p>
+<div id="samples"></div>
+<div class="rows"></div>
+<p class="note">Sample rates only. Enter your effective reward rates, remaining caps and extra fees for this purchase. Leave caps blank for no limit.</p>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+</section>
+<section id="how-it-works"><h2>How it works</h2>
+<div class="steps">
+<article><small>01 / PURCHASE</small><h3>Choose a purchase</h3><p>Start with a sample or type the amount you’ll pay. Each sample loads fictional rates for three cards.</p></article>
+<article id="features"><small>02 / TERMS</small><h3>Check your rates</h3><p>Use the rate for the merchant and payment channel. If 100 points are worth ₹50, earning 2 points per ₹100 gives you a 1% rate.</p></article>
+<article><small>03 / RESULT</small><h3>Compare net value</h3><p>We multiply your spend by each rate, apply the remaining reward cap, then subtract extra fees. The highest net value wins.</p></article>
+</div></section>
+<section id="faq"><h2>Questions</h2><div>
+<details id="security"><summary>Do I need to link my cards?</summary>No. Use nicknames and rates only. Your entries stay in this tab and clear on reload. This calculator cannot make payments.</details>
+<details><summary>Are the rates verified by banks?</summary>No. The examples illustrate how the comparison works. Check your issuer’s latest terms, exclusions and redemption value before paying.</details>
+<details><summary>Can I compare a portal with direct payment?</summary>Yes. Name one row “Portal” and another “Direct”. Use the same base purchase amount and put any extra portal cost in the fee field.</details>
+<details><summary>What does the estimate exclude?</summary>Milestone bonuses, per-transaction rounding rules, annual fees and changes in point value are excluded. Results are rounded to the nearest paisa.</details>
+</div></section>
+</main>
+<footer>Card Optimizer<a href="#top">Back to top ↑</a></footer>
+<script type="module" src="/src/main.jsx"></script>
+</body></html>
