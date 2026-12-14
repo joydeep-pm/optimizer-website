@@ -1,50 +1,43 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Card Optimizer · Compare your rewards</title>
-<meta name="description" content="Compare estimated credit card rewards in rupees after fees and caps, right in your browser.">
-<link rel="stylesheet" href="/src/index.css">
-</head>
-<body id="top">
-<header><nav><a class="logo" href="#top"><i></i>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a><a class="pill" href="#product">Try optimizer ↘</a></nav></header>
-<main>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card Optimizer • India's credit card companion</title><link rel="stylesheet" href="/src/index.css"></head>
+<body>
+<header><nav><a class="logo" href="#home"><i></i>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#cards">Cards</a><a href="#faq">FAQ</a><a class="pill" href="#optimizer">Open optimizer ↗</a></nav></header>
+<main id="home">
 <section class="hero">
-<div><small>REWARDS CALCULATOR &nbsp; / &nbsp; INDIA</small>
-<h1>Which card<br>should I <em>use?</em></h1>
-<p>Compare what each card earns on your next purchase, down to the last rupee.</p>
-<a class="pill" href="#product">Compare my cards <span>↘</span></a>
-</div>
-<div class="art" aria-hidden="true"></div>
-</section>
-<section id="product">
-<div class="head"><h2>Compare rewards</h2><button id="reset">↺ &nbsp; Reset example</button></div>
-<div class="grid">
-<div class="inputs">
-<label for="amount">Purchase amount</label>
-<div class="amount">₹ <input id="amount" type="number" inputmode="decimal" value="10000" min="1" max="100000000" step=".01"></div>
-<p class="note">Start with a sample purchase</p>
-<div id="samples"></div>
-<div class="rows"></div>
-<p class="note">Sample rates only. Enter your effective reward rates, remaining caps and extra fees for this purchase. Leave caps blank for no limit.</p>
-</div>
-<div class="results" aria-live="polite" aria-atomic="true"></div>
-</div>
-</section>
-<section id="how-it-works"><h2>How it works</h2>
-<div class="steps">
-<article><small>01 / PURCHASE</small><h3>Choose a purchase</h3><p>Start with a sample or type the amount you’ll pay. Each sample loads fictional rates for three cards.</p></article>
-<article id="features"><small>02 / TERMS</small><h3>Check your rates</h3><p>Use the rate for the merchant and payment channel. If 100 points are worth ₹50, earning 2 points per ₹100 gives you a 1% rate.</p></article>
-<article><small>03 / RESULT</small><h3>Compare net value</h3><p>We multiply your spend by each rate, apply the remaining reward cap, then subtract extra fees. The highest net value wins.</p></article>
+<div><small>INDIA &nbsp; / &nbsp; CREDIT CARD REWARDS</small>
+<h1>Right card.<br><em>Every time.</em></h1>
+<p>Find the card and payment route that earn you the most, before you check out.</p>
+<form id="search"><input type="search" aria-label="Search merchant" list="shops" placeholder="Where are you spending?" maxlength="50" required><button class="pill">Compare ↗</button></form>
+<div class="chips">Try <button>Amazon</button><button>MakeMyTrip</button><button>BigBasket</button></div></div>
+<div class="art" aria-hidden="true"></div></section>
+<div class="strip">AXIS BANK <b>ICICI Bank</b> HSBC <b>SBI Card</b> AMERICAN EXPRESS</div>
+<section class="split light" id="how-it-works">
+<div><small>01 &nbsp; / &nbsp; THE CHECKOUT</small><h2>One purchase.<br>Three ways to pay.</h2><p>Would you earn more booking directly, using a bank portal or buying a voucher? Switch between the examples to see what survives the fees.</p>
+<div id="routes"></div><a href="#optimizer">Try your own numbers ↗</a></div>
+<div class="phone"><small>9:41 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ▮▮▮</small><h3>MakeMyTrip</h3><p>₹10,000 · Example only</p><div id="ticket"></div></div></section>
+<section id="cards"><small>02 &nbsp; / &nbsp; YOUR WALLET</small><div class="head"><h2>Eight cards. Your pick.</h2><a href="#wallet">Manage wallet ↗</a></div><p>Pick the cards you own. The optimizer compares only your selection.</p><div class="deck"></div><a class="pill" href="#optimizer">Compare selected cards ↗</a></section>
+<section class="light"><small>03 &nbsp; / &nbsp; REWARD RULES</small><h2>What changes the winner?</h2><div class="steps">
+<article><small>01 / VALUE</small><h3>Points into rupees</h3><p>Five points per ₹100 at ₹0.50 each is a 2.5% return. Use the redemption value you can actually get.</p></article>
+<article><small>02 / LIMITS</small><h3>Monthly caps</h3><p>At 5%, a ₹10,000 payment earns ₹500. With ₹150 left under the cap, the same purchase earns just ₹150.</p></article>
+<article><small>03 / ELIGIBILITY</small><h3>Exclusions and milestones</h3><p>Exclude ineligible cards and add a bonus only when this purchase crosses a qualifying threshold.</p></article></div></section>
+<section id="security" class="split"><div><small>04 &nbsp; / &nbsp; PRIVACY</small><h2>Your cards stay yours.</h2></div><p>No login, bank connection or card numbers. Only your selected card names are remembered in this browser when storage is available. Purchase details clear on reload.</p></section>
+<section id="faq" class="light"><h2>Questions</h2><div>
+<details><summary>Are these live bank offers?</summary>No. The merchant directory uses the app’s existing card matches. All percentages and fees start as examples. Check eligibility and current terms with your issuer.</details>
+<details><summary>What if my merchant isn’t listed?</summary>Enter its name and set the effective rate for each eligible card. Unlisted merchants start with equal example rates.</details>
+<details><summary>How is the result calculated?</summary>Spend times effective rate, limited by your remaining cap, plus any eligible milestone bonus, less extra fees. Annual fees, interest and issuer rounding rules are excluded.</details>
+<details><summary>Can I pay here?</summary>No. Complete the transaction with the merchant after checking its terms and final price.</details>
 </div></section>
-<section id="faq"><h2>Questions</h2><div>
-<details id="security"><summary>Do I need to link my cards?</summary>No. Use nicknames and rates only. Your entries stay in this tab and clear on reload. This calculator cannot make payments.</details>
-<details><summary>Are the rates verified by banks?</summary>No. The examples illustrate how the comparison works. Check your issuer’s latest terms, exclusions and redemption value before paying.</details>
-<details><summary>Can I compare a portal with direct payment?</summary>Yes. Name one row “Portal” and another “Direct”. Use the same base purchase amount and put any extra portal cost in the fee field.</details>
-<details><summary>What does the estimate exclude?</summary>Milestone bonuses, per-transaction rounding rules, annual fees and changes in point value are excluded. Results are rounded to the nearest paisa.</details>
-</div></section>
+<section class="end"><h2>Ready to check out?</h2><a class="pill" href="#optimizer">Open optimizer ↗</a></section>
 </main>
-<footer>Card Optimizer<a href="#top">Back to top ↑</a></footer>
-<script type="module" src="/src/main.jsx"></script>
-</body></html>
+<main id="app" hidden>
+<section><a href="#home">← Home</a><div class="head"><h2>Card optimizer</h2><button id="reset">Reset examples ↻</button></div>
+<p>Illustrative rates and fees. Replace them with your issuer’s terms before relying on the result.</p>
+<div class="controls"><label>Merchant<input id="merchant" list="shops" value="MakeMyTrip" maxlength="50" required></label><label>Amount ₹<input id="spend" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment route<select id="route"><option>Direct online</option><option>Bank portal</option><option>Voucher</option><option>In store</option><option>UPI</option></select></label></div>
+<p id="hint"></p>
+<details id="wallet"><summary>Manage wallet</summary><div class="deck"></div></details>
+<div class="work"><div><h3>Card terms</h3><p>Rates, fees and eligibility apply to this merchant and route. Blank cap means unlimited.</p><div id="terms"></div></div><aside aria-live="polite" id="result"></aside></div>
+</section></main>
+<datalist id="shops"></datalist>
+<footer><a href="#home">Card Optimizer</a><a href="#security">Privacy</a><a href="#faq">FAQ</a><a href="#wallet">My wallet</a></footer>
+<script type="module" src="/src/main.jsx"></script></body></html>
