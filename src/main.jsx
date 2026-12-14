@@ -43,7 +43,7 @@ function demo(j){
  const fields=example(0,j,[0])
  $('#routes').innerHTML=['Direct','Portal','Voucher'].map((label,i)=>`<button aria-pressed="${i===j}">${label}</button>`).join('')
  all('#routes button').forEach((b,i)=>b.onclick=()=>{demo(i);all('#routes button')[i].focus({preventScroll:true})})
- $('#ticket').innerHTML=`<div class="mini">Axis Atlas</div>Rewards at ${fields[0]}% <b>${money(fields[0]*100)}</b><hr>Extra fee <b>${money(fields[2])}</b><hr>Net value<h2>${money(net(10000,fields))}</h2>`
+ $('#ticket').innerHTML=`<div class="mini">Axis Atlas</div><div class="path">Card <i></i> ${["Direct","Portal","Voucher"][j]} <i></i> Store</div>Rewards at ${fields[0]}% <b>${money(fields[0]*100)}</b><hr>Extra fee <b>${money(fields[2])}</b><hr>Net value<h2>${money(net(10000,fields))}</h2>`
 }
 function matchKey(){return names.find(n=>n.toLowerCase()===merchant.value.trim().toLowerCase())}
 function key(i,j){return JSON.stringify([merchant.value.trim().toLowerCase(),i,j])}
@@ -64,7 +64,10 @@ function render(){
  all('#terms article').forEach(el=>{if(!el.querySelector('input').checked)el.querySelectorAll('input[type=number]').forEach(x=>x.disabled=true)})
  results()
 }
+let lastReward
+let counter
 function results(){
+ cancelAnimationFrame(counter)
  const out=$('#result')
  if(!merchant.value.trim()||$('#app input:invalid')){out.textContent='Check the merchant, amount and card terms. Rates must be 0–100% and costs cannot be negative.';return}
  const j=route.selectedIndex
@@ -72,6 +75,18 @@ function results(){
  if(!ranked.length){out.textContent='Select an eligible card in your wallet or re-enable a card.';return}
  const best=ranked[0], next=ranked[1]
  out.innerHTML=`<small>NET REWARDS · ESTIMATE</small><h3>${best.value<0?'Fees exceed rewards':best.value===next?.value?'Joint best':cards[best.i]}</h3><h2>${money(best.value)}</h2><p>${next&&next.value===best.value?'Multiple cards earn the same amount':next?money(best.value-next.value)+' ahead of '+cards[next.i]:'Only eligible card'}</p>`+ranked.map(({i,value})=>`<div class="rank">${cards[i]}<b>${money(value)}</b></div>`).join('')+'<br><small>COMPARE ROUTES · '+cards[best.i]+'</small>'+[0,1,2,3,4].map(k=>`<button class="rank" data-route="${k}">${route.options[k].text}<b>${fields(best.i,k)[4]?money(net(+spend.value,fields(best.i,k))):'Excluded'}</b></button>`).join('')
+ const figure=out.querySelector('h2')
+ const previous=lastReward
+ lastReward=best.value
+ if(previous!=null&&previous!==best.value&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const start=performance.now()
+  function tick(now){
+   const t=Math.min(1,Math.max(0,(now-start)/400))
+   figure.textContent=t===1?money(best.value):money(Math.round(previous+(best.value-previous)*(1-(1-t)**3)))
+   if(t<1)counter=requestAnimationFrame(tick)
+  }
+  counter=requestAnimationFrame(tick)
+ }
  all('[data-route]').forEach(b=>b.onclick=()=>{route.selectedIndex=+b.dataset.route;render()})
 }
 function navigate(){
@@ -93,3 +108,69 @@ window.onhashchange=navigate
 decks()
 demo(1)
 navigate()
+
+const art=$('.art')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+function focusCard(name){
+ const index=directory[names.find(n=>n.toLowerCase()===name.trim().toLowerCase())]?.[0]??0
+ art.dispatchEvent(new CustomEvent('front',{detail:index}))
+ art.querySelector('.c0 strong').textContent=cards[index]
+}
+const search=$('#search input')
+search.addEventListener('input',()=>focusCard(search.value))
+all('.chips button').forEach(b=>{
+ b.onpointerenter=b.onfocus=()=>focusCard(b.textContent)
+ b.onpointerleave=b.onblur=()=>focusCard(search.value)
+})
+if(!motion.matches&&!navigator.connection?.saveData){
+ const canvas=document.createElement('canvas')
+ if(canvas.getContext('webgl2',{alpha:true,antialias:true})){
+  import('./scene.js').then(({mount})=>{mount(art,cards,canvas);focusCard(search.value)}).catch(error=>{console.warn(error.message);art.classList.remove('ready')})
+ }
+}
+const shelf=$('#cards .deck')
+shelf.insertAdjacentHTML('beforebegin','<div class="pager"><button aria-label="Previous card">←</button><small></small><button aria-label="Next card">→</button></div>')
+let current=0
+function arrange(){
+ Array.from(shelf.children).forEach((b,i)=>{
+  const offset=(i-current+12)%8-4
+  b.style.setProperty('--x',offset)
+  b.style.setProperty('--d',Math.abs(offset))
+  b.style.zIndex=5-Math.abs(offset)
+  b.inert=Math.abs(offset)>1; b.style.visibility=b.inert?'hidden':'visible'
+  b.style.opacity=Math.abs(offset)>1?0:offset?0.65:1
+ })
+ $('.pager small').textContent='0'+(current+1)+' / 08'
+}
+function move(step){current=(current+step+8)%8;arrange()}
+all('.pager button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
+new MutationObserver(arrange).observe(shelf,{childList:true})
+arrange()
+let startX,dragged=false
+shelf.onpointerdown=e=>{startX=e.clientX;dragged=false}
+shelf.onpointermove=e=>{
+ if(startX!=null&&Math.abs(e.clientX-startX)>45){
+  dragged=true
+  move(e.clientX<startX?1:-1)
+  startX=null
+ }
+}
+shelf.onpointerleave=shelf.onpointerup=shelf.onpointercancel=()=>startX=null
+shelf.addEventListener('click',e=>{
+ const card=e.target.closest('button')
+ if(!card)return
+ const i=Array.from(shelf.children).indexOf(card)
+ if((dragged&&e.detail)||i!==current){
+  e.stopPropagation()
+  if(!dragged||!e.detail){current=i;arrange();card.focus({preventScroll:true})}
+ }
+ dragged=false
+},true)
+if(!motion.matches){
+ art.addEventListener('pointermove',e=>{
+  if(art.classList.contains('ready'))return
+  const r=art.getBoundingClientRect()
+  art.style.transform='perspective(850px) rotateY('+((e.clientX-r.left)/r.width-.5)*26+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*20+'deg)'
+ })
+ art.onpointerleave=()=>art.style.transform=''
+}
