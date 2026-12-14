@@ -159,3 +159,26 @@ aside p,aside small{margin-bottom:14px;display:block}
 @media(max-width:900px){.deck{grid-template-columns:1fr 1fr}.work,.split{grid-template-columns:1fr;gap:38px}nav>a:not(.pill,.logo){display:none}.hero h1{font-size:8vw}.hero form .pill{padding:13px}.deck button{padding:14px;font-size:17px;min-height:120px}}
 @media(max-width:700px){.hero h1{font-size:15vw}.controls{grid-template-columns:1fr}.chips,.strip{font-size:12px;gap:10px}.deck{gap:8px}.deck button{font-size:15px;padding:10px}.phone{transform:none}.head{margin-bottom:18px}.hero form input{font-size:14px}.hero form{padding-left:12px}#routes button{padding:10px}.logo{font-size:16px}nav .pill{padding:10px}aside{padding:18px}.work{gap:20px}footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.ready canvas{opacity:1}
+.ready .card{visibility:hidden}
+.art{align-self:center}
+.pager{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:26px}
+.pager button{width:46px;height:46px;border:1px solid #ffffff55;border-radius:50%;font-size:23px}
+#cards .deck{position:relative;display:block;perspective:1150px;height:clamp(202px,28vw,345px);overflow:hidden;touch-action:pan-y;user-select:none;margin:8px 0 20px}
+#cards .deck button{position:absolute;top:50%;left:50%;width:min(43%,455px);transform:translate(-50%,-50%) translateX(calc(var(--x)*83%)) translateZ(calc(var(--d)* -150px)) rotateY(calc(var(--x)* -30deg));transition:transform .48s ease,opacity .36s;box-shadow:0 17px 28px #0006,inset 0 1px 1px #fffa;padding:6% 3% 3%;font-size:clamp(17px,2vw,28px);border-radius:18px}
+#cards .deck button:before{content:"";position:absolute;top:12%;left:7%;width:12%;height:6%;background:linear-gradient(110deg,#fffe 44%,transparent 44% 56%,#fffe 56%);transform:skew(-18deg)}
+#cards>.pill{display:flex;width:fit-content;margin:auto}
+.path{display:flex;align-items:center;gap:7px;font:12px monospace;margin-bottom:20px;color:#c8ff78}
+.path i{flex:1;height:1px;background:#777;position:relative}
+.path i:after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:#c8ff78;animation:travel 1.6s ease-in-out 3 both}
+.path i+i:after{animation-delay:.72s}
+@keyframes travel{0%{left:0;opacity:0}10%,45%{opacity:1}55%,100%{left:100%;opacity:0}}
+#ticket .mini,aside div.rank{animation:rise .38s both}
+@media(max-width:700px){#cards .deck button{width:73%;padding:13% 6% 5%;font-size:16px}#cards .deck{height:48vw;min-height:180px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.art:hover .c0{transform:rotate(-12deg)}}
+.art:not(.ready){transition:transform .25s ease-out}
+@supports (animation-timeline:view()){
+.art:not(.ready) .card{animation:stack linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+@keyframes stack{to{transform:rotate(0deg);top:25%;left:15%}}
+}
