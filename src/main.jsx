@@ -12,7 +12,7 @@ const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',minimum
 const merchant=$('#merchant'),route=$('#route'),spend=$('#spend')
 const names=Object.keys(directory)
 $('#shops').innerHTML=names.map(n=>`<option value="${n}"></option>`).join('')
-$('.art').innerHTML=[2,1,0].map(artwork).join('')
+const art=$('.art')
 let selected=[0,1,2,4]
 try{
  const saved=JSON.parse(localStorage.getItem('co-wallet'))
@@ -69,12 +69,18 @@ let counter
 function results(){
  cancelAnimationFrame(counter)
  const out=$('#result')
+ $('#routes-list').replaceChildren()
+ art.style.visibility='hidden'
  if(!merchant.value.trim()||$('#app input:invalid')){out.textContent='Check the merchant, amount and card terms. Rates must be 0–100% and costs cannot be negative.';return}
  const j=route.selectedIndex
  const ranked=selected.filter(i=>fields(i,j)[4]).map(i=>({i,value:net(+spend.value,fields(i,j))})).sort((a,b)=>b.value-a.value)
  if(!ranked.length){out.textContent='Select an eligible card in your wallet or re-enable a card.';return}
  const best=ranked[0], next=ranked[1]
- out.innerHTML=`<small>NET REWARDS · ESTIMATE</small><h3>${best.value<0?'Fees exceed rewards':best.value===next?.value?'Joint best':cards[best.i]}</h3><h2>${money(best.value)}</h2><p>${next&&next.value===best.value?'Multiple cards earn the same amount':next?money(best.value-next.value)+' ahead of '+cards[next.i]:'Only eligible card'}</p>`+ranked.map(({i,value})=>`<div class="rank">${cards[i]}<b>${money(value)}</b></div>`).join('')+'<br><small>COMPARE ROUTES · '+cards[best.i]+'</small>'+[0,1,2,3,4].map(k=>`<button class="rank" data-route="${k}">${route.options[k].text}<b>${fields(best.i,k)[4]?money(net(+spend.value,fields(best.i,k))):'Excluded'}</b></button>`).join('')
+ art.style.visibility='visible'
+ focusCard(best.i)
+ out.innerHTML=`<small>EXAMPLE COMPARISON · NET REWARDS</small><div class="winning"><h3>${cards[best.i]}</h3><h2>${money(best.value)}</h2></div><p>${best.value<0?'Fees exceed rewards on every eligible card.':next&&next.value===best.value?'Joint highest reward':next?money(best.value-next.value)+' ahead of '+cards[next.i]:'Only eligible card'}</p>`+ranked.slice(1).map(({i,value})=>`<div class="rank">${cards[i]}<b>${money(value)}</b></div>`).join('')+'<button id="adjust">Edit assumptions <span class="up" aria-hidden="true">→</span></button>'
+ $('#adjust').onclick=()=>{ $('#edit').open=true; $('#edit').scrollIntoView() }
+ $('#routes-list').innerHTML='<small>COMPARE ROUTES · '+cards[best.i]+'</small><div>'+[0,1,2,3,4].map(k=>`<button aria-pressed="${j===k}" data-route="${k}">${route.options[k].text}<b>${fields(best.i,k)[4]?money(net(+spend.value,fields(best.i,k))):'Excluded'}</b></button>`).join('')+'</div>'
  const figure=out.querySelector('h2')
  const previous=lastReward
  lastReward=best.value
@@ -92,10 +98,12 @@ function results(){
 function navigate(){
  const id=location.hash.slice(1)||'home'
  const app=['optimizer','wallet'].includes(id)
+ document.body.classList.toggle('checkout',app)
  $('#home').hidden=app
  $('#app').hidden=!app
  $('#wallet').open=id==='wallet'
  if(app)render()
+ if(id==='wallet'){ $('#wallet').scrollIntoView(); return }
  if(['faq','cards','how-it-works','security'].includes(id))document.getElementById(id).scrollIntoView()
  else window.scrollTo(0,0)
 }
@@ -103,29 +111,25 @@ $('#search').onsubmit=e=>{e.preventDefault();merchant.value=$('#search input').v
 all('.chips button').forEach(btn=>btn.onclick=()=>{merchant.value=btn.textContent;location.hash='optimizer'})
 merchant.oninput=route.onchange=render
 spend.oninput=results
-$('#reset').onclick=()=>{edits.clear();merchant.value='MakeMyTrip';route.selectedIndex=0;spend.value=10000;render()}
+$('#reset').onclick=()=>{edits.clear();merchant.value='Amazon';route.selectedIndex=0;spend.value=10000;render()}
 window.onhashchange=navigate
 decks()
 demo(1)
 navigate()
 
-const art=$('.art')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-function focusCard(name){
- const index=directory[names.find(n=>n.toLowerCase()===name.trim().toLowerCase())]?.[0]??0
+function focusCard(index){
+ if(art.dataset.index===String(index))return
+ art.dataset.index=index
+
+ art.querySelector('.card')?.remove()
+ art.insertAdjacentHTML('afterbegin',artwork(index))
  art.dispatchEvent(new CustomEvent('front',{detail:index}))
- art.querySelector('.c0 strong').textContent=cards[index]
 }
-const search=$('#search input')
-search.addEventListener('input',()=>focusCard(search.value))
-all('.chips button').forEach(b=>{
- b.onpointerenter=b.onfocus=()=>focusCard(b.textContent)
- b.onpointerleave=b.onblur=()=>focusCard(search.value)
-})
 if(!motion.matches&&!navigator.connection?.saveData){
  const canvas=document.createElement('canvas')
  if(canvas.getContext('webgl2',{alpha:true,antialias:true})){
-  import('./scene.js').then(({mount})=>{mount(art,cards,canvas);focusCard(search.value)}).catch(error=>{console.warn(error.message);art.classList.remove('ready')})
+  import('./scene.js').then(({mount})=>{mount(art,cards,canvas);art.dispatchEvent(new CustomEvent('front',{detail:Number(art.dataset.index||0)}))}).catch(error=>{console.warn(error.message);art.classList.remove('ready')})
  }
 }
 const shelf=$('#cards .deck')
@@ -173,4 +177,11 @@ if(!motion.matches){
   art.style.transform='perspective(850px) rotateY('+((e.clientX-r.left)/r.width-.5)*26+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*20+'deg)'
  })
  art.onpointerleave=()=>art.style.transform=''
+}
+
+$('#compare').onclick=()=>{
+ const field=$('#app input:invalid')
+ if(field){$('#edit').open=true;field.reportValidity();return}
+ results()
+ $('#comparison').scrollIntoView({block:'center'})
 }

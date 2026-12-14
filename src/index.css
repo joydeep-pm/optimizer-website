@@ -182,3 +182,125 @@ aside p,aside small{margin-bottom:14px;display:block}
 .art:not(.ready) .card{animation:stack linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
 @keyframes stack{to{transform:rotate(0deg);top:25%;left:15%}}
 }
+
+/* The Vault */
+:root{--blue:#f8cc85;--paper:#fcf7ef;--ink:#22170f;--bronze:#8b461e;background:#170c07;color:var(--paper)}
+body{background:#170c07}
+main,nav,footer{width:min(92%,1480px)}
+header{position:absolute;top:0;width:100%;z-index:3;border:0;background:linear-gradient(#170c0780,transparent)}
+nav{font-size:clamp(15px,1.18vw,21px);gap:4vw;height:clamp(75px,6vw,104px)}
+nav .logo{font:clamp(21px,2.1vw,36px) Georgia;letter-spacing:-.04em;color:inherit}
+.logo svg{color:#f5c68a}
+nav .pill{background:#10090442;border:1px solid currentColor;color:inherit;border-radius:6px;margin-left:auto;font-weight:400}
+nav .pill:hover{color:var(--blue);background:#331907}
+#home .hero{display:flex;position:relative;isolation:isolate;min-height:clamp(620px,57vw,960px);padding:9vw 0 7vw;border:0}
+.hero:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(90deg,#14090470,transparent 63%),url('/vault.webp') center 47%/cover}
+#home .hero h1{font:400 clamp(82px,8.35vw,148px)/.89 'Times New Roman',serif;letter-spacing:-.065em;margin:0 0 28px}
+.hero h1 em{font-family:inherit}
+.hero p{color:var(--paper);font-size:clamp(19px,1.8vw,32px);font-weight:400;max-width:none}
+#search{background:var(--paper);color:var(--ink);width:min(36vw,610px);min-width:400px;max-width:100%;border:none;border-radius:13px;gap:14px;align-items:center;font-size:clamp(18px,1.45vw,24px);margin:2.6vw 0 22px;padding:6px 6px 6px 20px}
+#search:before{content:"";width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%2325170f' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='9'/%3E%3Cpath d='M18 18L26 26'/%3E%3C/svg%3E")}
+#search input::placeholder{color:#403025}
+#search .pill{border-radius:7px;color:white;background:linear-gradient(130deg,#b47338,#86421a);padding:0 17px;height:clamp(48px,3.8vw,70px);font-size:32px;font-weight:400}
+.chips{gap:3vw}
+.chips button{font-size:clamp(16px,1.35vw,24px);text-underline-offset:8px}
+.chips button:hover{color:var(--blue)}
+.strip{border-top:1px solid #fce3c980;justify-content:space-between;color:#f9e9d9;font:clamp(18px,1.65vw,28px) Georgia;letter-spacing:.02em;padding:24px 0}
+.strip span{font-size:30px}
+.light{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);color:var(--ink);--blue:var(--bronze)}
+#home h2{font-family:Georgia,serif;font-weight:400}
+.phone{background:#24160e;border-color:#533520}
+.phone h2,.path{color:#f4c98e}
+.path i:after{background:#f4c98e}
+#routes [aria-pressed=true]{background:#482616}
+#home article small{color:var(--bronze)}
+#home p:not(.hero p){line-height:1.6}
+#cards p,#security p{color:#e2d0c0}
+#home .pill:hover{color:var(--ink);background:#fff}
+#cards .deck button{background:repeating-radial-gradient(ellipse at 105% 110%,#ffffff27 1px,transparent 2px 6px),linear-gradient(135deg,hsl(var(--h) 21% 32%),#1c100c)}
+#cards .deck [aria-pressed=true] b{background:#f6d5aa}
+#cards,#security,.light,.end{padding-block:clamp(60px,7vw,120px)}
+#cards .head{gap:8px}
+#cards h2{margin-bottom:12px}
+/* The Checkout */
+.checkout{--line:#39210e38;--blue:var(--bronze);background:var(--paper);color:var(--ink);min-height:100vh}
+.checkout header{position:static;background:none;border-bottom:1px solid var(--line)}
+.checkout .logo svg{color:var(--bronze)}
+.checkout nav .pill{background:var(--ink);color:white}
+.checkout nav .pill:after{content:""}
+.checkout footer{color:var(--ink)}
+#app section{padding:32px 0 70px}
+#app .head h2{font:750 clamp(64px,8.3vw,134px)/1 Arial;letter-spacing:-.085em;margin:14px 0}
+#app em{font:inherit;color:var(--bronze)}
+#app p{color:#644e40;max-width:none}
+#app .controls{grid-template-columns:1.15fr 1fr 1fr .9fr;gap:3vw;margin:42px 0;align-items:end}
+#app label,#app small{color:#492e1a}
+.controls label{font:bold 13px monospace;text-transform:uppercase;letter-spacing:.12em}
+#app .controls input,#app select{color:var(--ink);border:none;border-radius:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 0;font:650 clamp(23px,2.2vw,36px) Arial;letter-spacing:-.05em;height:60px}
+#compare{background:var(--bronze);color:white;font-weight:bold;font-size:clamp(20px,2vw,30px);height:62px}
+#compare:hover{background:#512908}
+.comparison{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:5vw;margin-bottom:40px}
+.stage{background:radial-gradient(ellipse at 28% 0%,#e0a462,#a85524 67%,#6b361c);overflow:hidden}
+.stage .art{width:100%;margin:0;filter:drop-shadow(14px 28px 15px #30160599)}
+.stage .card{top:23%;left:15%;width:70%;transform:rotate(-14deg);background:linear-gradient(125deg,#324969,#0d1527);animation:rise .48s ease-out;font-size:clamp(14px,1.5vw,23px)}
+.stage .card svg{color:#ebc89c}
+.stage .card strong{font-size:1.05em}
+#result{position:static;background:none;border:none;padding:0}
+.winning{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:3px solid var(--bronze);padding:15px 0}
+.winning h3,.winning h2{color:var(--ink);font-size:clamp(28px,3.5vw,64px);font-weight:700;letter-spacing:-.06em;margin:0}
+.winning h2{max-width:52%;overflow-wrap:anywhere}
+#result p{margin:12px 0}
+#result .rank{font-weight:600;font-size:clamp(18px,1.6vw,28px)}
+#adjust{margin-top:15px;text-decoration:underline;text-underline-offset:6px;font-size:18px}
+#routes-list>div{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+#routes-list button{padding:16px 8px;border:1px solid var(--line)}
+#routes-list b{display:block;margin-top:8px;font-size:20px;overflow-wrap:anywhere}
+#routes-list [aria-pressed=true]{color:white;background:var(--ink)}
+#app details summary{color:var(--ink);font-weight:600}
+#app .numbers input{color:var(--ink);background:white;border-color:var(--line)}
+#edit article{padding:24px 0 0;border-bottom:1px solid var(--line)}
+#edit p{margin-top:20px}
+#app .deck button[aria-pressed=true] b{color:#331700;background:#f7d8ac}
+#app .deck button:hover{outline:2px solid var(--bronze)}
+@media(max-width:960px){
+#home .hero h1{font-size:8.6vw}
+#home .hero{min-height:560px}
+#search{min-width:340px}
+.hero:before{background-position:56% center}
+#app .controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+nav{height:68px}
+nav .logo{font-size:19px;gap:6px}
+.logo svg{width:26px}
+nav .pill{font-size:12px;padding:10px 8px}
+#home .hero{display:block;padding:101px 0 0;min-height:0}
+.hero:before{background:none}
+.hero:after{display:block;content:"";width:100vw;margin:0 -4vw;height:82vw;background:linear-gradient(#170c07,transparent 23%),url('/vault.webp') right 44% / 155% auto no-repeat}
+#home .hero h1{font-size:16.8vw;margin-bottom:19px}
+.hero p{font-size:clamp(15px,4.2vw,20px)}
+#search{width:100%;min-width:0;margin:22px 0 18px;padding-left:12px;gap:10px}
+#search input{font-size:16px}
+#search .pill{height:42px;padding:0 12px}
+.chips{gap:24px;position:relative;z-index:1}
+.chips button{font-size:15px}
+.strip{padding:12px 0;font-size:16px}
+#app .head h2{font-size:12vw;margin-bottom:4px}
+#app .head{gap:10px}
+#app section{padding-top:10px}
+#app .controls{margin:22px 0;gap:20px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app select,#app .controls input,#compare{height:46px;font-size:19px}
+.comparison{display:flex;flex-direction:column-reverse;gap:24px;align-items:stretch;margin-bottom:24px}
+.stage .art{width:74%;margin:auto}
+#routes-list>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#result .rank{font-size:17px}
+#app p{font-size:14px}
+#app .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px){nav .logo{font-size:16px}nav .pill{font-size:11px}.chips{gap:16px}}
+#search input:invalid:not(:user-invalid){outline:none}
+#search:focus-within{box-shadow:0 0 0 3px #bd8848}
+.up{display:inline-block;transform:rotate(-45deg);font-size:1.1em;line-height:1}
+#home .hero h1{letter-spacing:-.045em}
+#app .head h2{letter-spacing:-.065em}
+@media(max-width:700px){.hero:after{margin-top:14px}.winning h3,.winning h2{font-size:clamp(24px,7.2vw,36px)}}

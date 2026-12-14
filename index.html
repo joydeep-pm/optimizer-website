@@ -2,21 +2,21 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card Optimizer • India's credit card companion</title><link rel="stylesheet" href="/src/index.css"></head>
 <body>
-<header><nav><a class="logo" href="#home"><i></i>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#cards">Cards</a><a href="#faq">FAQ</a><a class="pill" href="#optimizer">Open optimizer ↗</a></nav></header>
+<header><nav><a class="logo" href="#home"><svg width="42" height="38" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M27 7L23 3H11L3 11V22L10 29H18L30 17M19 33L23 37H35L43 29V18L36 11H28L16 23"/></svg>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#cards">Wallet</a><a href="#faq">FAQ</a><a class="pill" href="#optimizer">Open optimizer <span class="up" aria-hidden="true">→</span></a></nav></header>
 <main id="home">
 <section class="hero">
-<div><small>INDIA &nbsp; / &nbsp; CREDIT CARD REWARDS</small>
-<h1>Right card.<br><em>Every time.</em></h1>
-<p>Find the card and payment route that earn you the most, before you check out.</p>
-<form id="search"><input type="search" aria-label="Search merchant" list="shops" placeholder="Where are you spending?" maxlength="50" required><button class="pill">Compare ↗</button></form>
-<div class="chips">Try <button>Amazon</button><button>MakeMyTrip</button><button>BigBasket</button></div></div>
-<div class="art" aria-hidden="true"></div></section>
-<div class="strip">AXIS BANK <b>ICICI Bank</b> HSBC <b>SBI Card</b> AMERICAN EXPRESS</div>
+<div>
+<h1>Which card<br><em>wins</em> today?</h1>
+<p>Compare rewards after fees and caps.</p>
+<form id="search"><input type="search" aria-label="Search merchant" list="shops" placeholder="Where are you spending?" maxlength="50" required><button class="pill" aria-label="Compare">→</button></form>
+<div class="chips"><button>Amazon</button><button>MakeMyTrip</button><button>BigBasket</button></div></div>
+</section>
+<a class="strip" href="#how-it-works">01　/　Compare payment routes <span>↓</span></a>
 <section class="split light" id="how-it-works">
 <div><small>01 &nbsp; / &nbsp; THE CHECKOUT</small><h2>One purchase.<br>Three ways to pay.</h2><p>Would you earn more booking directly, using a bank portal or buying a voucher? Switch between the examples to see what survives the fees.</p>
-<div id="routes"></div><a href="#optimizer">Try your own numbers ↗</a></div>
+<div id="routes"></div><a href="#optimizer">Try your own numbers <span class="up" aria-hidden="true">→</span></a></div>
 <div class="phone"><small>9:41 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ▮▮▮</small><h3>MakeMyTrip</h3><p>₹10,000 · Example only</p><div id="ticket"></div></div></section>
-<section id="cards"><small>02 &nbsp; / &nbsp; YOUR WALLET</small><div class="head"><h2>Eight cards. Your pick.</h2><a href="#wallet">Manage wallet ↗</a></div><p>Pick the cards you own. The optimizer compares only your selection.</p><div class="deck"></div><a class="pill" href="#optimizer">Compare selected cards ↗</a></section>
+<section id="cards"><small>02 &nbsp; / &nbsp; YOUR WALLET</small><div class="head"><h2>Eight cards. Your pick.</h2><a href="#wallet">Manage wallet <span class="up" aria-hidden="true">→</span></a></div><p>Pick the cards you own. The optimizer compares only your selection.</p><div class="deck"></div><a class="pill" href="#optimizer">Compare selected cards <span class="up" aria-hidden="true">→</span></a></section>
 <section class="light"><small>03 &nbsp; / &nbsp; REWARD RULES</small><h2>What changes the winner?</h2><div class="steps">
 <article><small>01 / VALUE</small><h3>Points into rupees</h3><p>Five points per ₹100 at ₹0.50 each is a 2.5% return. Use the redemption value you can actually get.</p></article>
 <article><small>02 / LIMITS</small><h3>Monthly caps</h3><p>At 5%, a ₹10,000 payment earns ₹500. With ₹150 left under the cap, the same purchase earns just ₹150.</p></article>
@@ -28,15 +28,16 @@
 <details><summary>How is the result calculated?</summary>Spend times effective rate, limited by your remaining cap, plus any eligible milestone bonus, less extra fees. Annual fees, interest and issuer rounding rules are excluded.</details>
 <details><summary>Can I pay here?</summary>No. Complete the transaction with the merchant after checking its terms and final price.</details>
 </div></section>
-<section class="end"><h2>Ready to check out?</h2><a class="pill" href="#optimizer">Open optimizer ↗</a></section>
+<section class="end"><h2>Ready to check out?</h2><a class="pill" href="#optimizer">Open optimizer <span class="up" aria-hidden="true">→</span></a></section>
 </main>
 <main id="app" hidden>
-<section><a href="#home">← Home</a><div class="head"><h2>Card optimizer</h2><button id="reset">Reset examples ↻</button></div>
+<section><div class="head"><h2>Before you pay<em>.</em></h2><button id="reset">Reset examples ↻</button></div>
 <p>Illustrative rates and fees. Replace them with your issuer’s terms before relying on the result.</p>
-<div class="controls"><label>Merchant<input id="merchant" list="shops" value="MakeMyTrip" maxlength="50" required></label><label>Amount ₹<input id="spend" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment route<select id="route"><option>Direct online</option><option>Bank portal</option><option>Voucher</option><option>In store</option><option>UPI</option></select></label></div>
-<p id="hint"></p>
+<div class="controls"><label>Merchant<input id="merchant" list="shops" value="Amazon" maxlength="50" required></label><label>Amount ₹<input id="spend" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Channel<select id="route"><option>Direct online</option><option>Bank portal</option><option>Voucher</option><option>In store</option><option>UPI</option></select></label><button id="compare">Compare <span class="up" aria-hidden="true">→</span></button></div>
+<div class="comparison" id="comparison"><div class="stage"><div class="art" aria-hidden="true"></div></div><aside aria-live="polite" id="result"></aside></div>
+<div id="routes-list"></div><p id="hint"></p>
 <details id="wallet"><summary>Manage wallet</summary><div class="deck"></div></details>
-<div class="work"><div><h3>Card terms</h3><p>Rates, fees and eligibility apply to this merchant and route. Blank cap means unlimited.</p><div id="terms"></div></div><aside aria-live="polite" id="result"></aside></div>
+<details class="terms-panel" id="edit"><summary>Edit assumptions</summary><div><p>Rates, fees and eligibility apply to this merchant and route. Blank cap means unlimited.</p><div id="terms"></div></div></details>
 </section></main>
 <datalist id="shops"></datalist>
 <footer><a href="#home">Card Optimizer</a><a href="#security">Privacy</a><a href="#faq">FAQ</a><a href="#wallet">My wallet</a></footer>
