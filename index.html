@@ -1,44 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card Optimizer • India's credit card companion</title><link rel="stylesheet" href="/src/index.css"></head>
-<body>
-<header><nav><a class="logo" href="#home"><svg width="42" height="38" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M27 7L23 3H11L3 11V22L10 29H18L30 17M19 33L23 37H35L43 29V18L36 11H28L16 23"/></svg>Card Optimizer</a><a href="#how-it-works">How it works</a><a href="#cards">Wallet</a><a href="#faq">FAQ</a><a class="pill" href="#optimizer">Open optimizer <span class="up" aria-hidden="true">→</span></a></nav></header>
-<main id="home">
-<section class="hero">
-<div>
-<h1>Which card<br><em>wins</em> today?</h1>
-<p>Compare rewards after fees and caps.</p>
-<form id="search"><input type="search" aria-label="Search merchant" list="shops" placeholder="Where are you spending?" maxlength="50" required><button class="pill" aria-label="Compare">→</button></form>
-<div class="chips"><button>Amazon</button><button>MakeMyTrip</button><button>BigBasket</button></div></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Optimizer by Aash Labs — Compare your wallet</title>
+  <meta name="description" content="Know the winning Indian credit card before you tap pay. Zero card numbers, zero SMS reading, pure on-device reward math." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/index.css"></head><body>  <!-- FIXED NAV -->
+  <nav class="nav" id="nav">
+    <a class="brand" href="#story">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="3.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2 6.8h12" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="11" cy="9.8" r="1.1" fill="#FA7F62"/>
+        </svg>
+      </span>
+      <span>aash labs<span class="brand-dot">.</span></span>
+    </a>
+
+<div class="nav-links"><a class="nav-link" href="#wallet">My wallet</a><a class="nav-link" href="#compare">Compare</a><a class="nav-link" href="#goals">Milestones</a><a class="nav-link" href="#privacy">Privacy</a></div><a class="nav-cta" href="#wallet" id="count">Build my wallet →</a></nav>  <!-- PINNED SCROLL STORY -->
+  <section id="story">
+    <div class="stage" id="stage">
+
+      <!-- LAYER 1: HERO COPY -->
+      <header class="hero-layer" id="hero-layer">
+        <div class="hero-eyebrow" id="hero-eyebrow">
+          <span class="pixel-strip" id="pixel-strip" aria-hidden="true"></span>
+          <span>Card Optimizer · Your personal card wallet</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="hero-line"><span class="hero-line-inner" id="hl-1">Know the winning card</span></span>
+          <span class="hero-line"><span class="hero-line-inner" id="hl-2">before you <span class="serif-italic">tap pay.</span></span></span>
+        </h1>
+
+        <p class="hero-sub" id="hero-sub">
+          Compare the cards you already own. See what you’ll earn after fees, caps and milestone bonuses.
+        </p>
+
+        <div class="hero-actions" id="hero-actions">
+          <button class="btn-coral" id="hero-try-btn">
+            <span>Build my wallet</span>
+            <span class="btn-coral-icon" aria-hidden="true">↓</span>
+          </button>
+          <button class="btn-ghost" id="hero-beta-btn">Try a sample</button>
+        </div>
+      </header>
+
+      <div class="hero-hint" id="hero-hint">
+        <span class="hero-hint-dot"></span>
+        <span>Tap any card to add it to your wallet</span>
+      </div>
+
+      <!-- LAYER 2: 3D METALLIC CARDS WORLD (VISIBLE ABOVE THE FOLD) -->
+      <div class="cards-world" id="cards-world"></div>
+
+</div></section><main>
+<section id="wallet" class="pair">
+<div><small>01　 /　 MY WALLET</small><h2>Your cards.<br><i>Your rules.</i></h2><p>Search by bank or card name. Add as many as you own, including cards missing from the catalogue.</p>
+<button class="text" id="sample">Explore a sample wallet →</button></div>
+<div class="paper"><div class="between"><h3 id="total">My wallet</h3><button class="text" id="empty">Clear</button></div>
+<input id="query" type="search" placeholder="Search 247 catalogue entries" maxlength="64" aria-label="Find a card" autocomplete="off">
+<div id="matches"></div><button class="text" id="custom">＋ Add a custom card</button><div id="owned"></div>
+<p id="status" role="status"></p><a class="btn-coral" href="#compare">Compare my cards <span class="btn-coral-icon">↓</span></a></div>
 </section>
-<a class="strip" href="#how-it-works">01　/　Compare payment routes <span>↓</span></a>
-<section class="split light" id="how-it-works">
-<div><small>01 &nbsp; / &nbsp; THE CHECKOUT</small><h2>One purchase.<br>Three ways to pay.</h2><p>Would you earn more booking directly, using a bank portal or buying a voucher? Switch between the examples to see what survives the fees.</p>
-<div id="routes"></div><a href="#optimizer">Try your own numbers <span class="up" aria-hidden="true">→</span></a></div>
-<div class="phone"><small>9:41 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ▮▮▮</small><h3>MakeMyTrip</h3><p>₹10,000 · Example only</p><div id="ticket"></div></div></section>
-<section id="cards"><small>02 &nbsp; / &nbsp; YOUR WALLET</small><div class="head"><h2>Eight cards. Your pick.</h2><a href="#wallet">Manage wallet <span class="up" aria-hidden="true">→</span></a></div><p>Pick the cards you own. The optimizer compares only your selection.</p><div class="deck"></div><a class="pill" href="#optimizer">Compare selected cards <span class="up" aria-hidden="true">→</span></a></section>
-<section class="light"><small>03 &nbsp; / &nbsp; REWARD RULES</small><h2>What changes the winner?</h2><div class="steps">
-<article><small>01 / VALUE</small><h3>Points into rupees</h3><p>Five points per ₹100 at ₹0.50 each is a 2.5% return. Use the redemption value you can actually get.</p></article>
-<article><small>02 / LIMITS</small><h3>Monthly caps</h3><p>At 5%, a ₹10,000 payment earns ₹500. With ₹150 left under the cap, the same purchase earns just ₹150.</p></article>
-<article><small>03 / ELIGIBILITY</small><h3>Exclusions and milestones</h3><p>Exclude ineligible cards and add a bonus only when this purchase crosses a qualifying threshold.</p></article></div></section>
-<section id="security" class="split"><div><small>04 &nbsp; / &nbsp; PRIVACY</small><h2>Your cards stay yours.</h2></div><p>No login, bank connection or card numbers. Only your selected card names are remembered in this browser when storage is available. Purchase details clear on reload.</p></section>
-<section id="faq" class="light"><h2>Questions</h2><div>
-<details><summary>Are these live bank offers?</summary>No. The merchant directory uses the app’s existing card matches. All percentages and fees start as examples. Check eligibility and current terms with your issuer.</details>
-<details><summary>What if my merchant isn’t listed?</summary>Enter its name and set the effective rate for each eligible card. Unlisted merchants start with equal example rates.</details>
-<details><summary>How is the result calculated?</summary>Spend times effective rate, limited by your remaining cap, plus any eligible milestone bonus, less extra fees. Annual fees, interest and issuer rounding rules are excluded.</details>
-<details><summary>Can I pay here?</summary>No. Complete the transaction with the merchant after checking its terms and final price.</details>
-</div></section>
-<section class="end"><h2>Ready to check out?</h2><a class="pill" href="#optimizer">Open optimizer <span class="up" aria-hidden="true">→</span></a></section>
+<section id="compare"><small>02　 /　 CHECKOUT</small><h2>Which one <i>wins?</i></h2>
+<div class="inputs"><label>Purchase amount · ₹<input id="amount" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment channel<select id="channel"><option>Direct online</option><option>In store</option><option>UPI</option><option>Bank portal</option></select></label><button id="terms" class="btn-ghost">Edit channel rules</button></div>
+<div class="board"><div class="display"><div class="inspect-scene" id="router-scene"><div class="inspect-pivot" id="router-pivot"></div></div><button id="flip">Flip card ↻</button></div>
+<div class="ranking"><div id="results" aria-live="polite"></div><details><summary>How the estimate works</summary><p>Multiply the purchase by the effective rate, apply the remaining cap, subtract fees and add a qualifying one-time bonus. The comparison assumes the same purchase price. Annual fees, interest and issuer rounding are excluded.</p></details></div></div>
+<div id="routes" aria-label="Best result by channel"></div><p class="note">Catalogue rates are unverified estimates from February 2026. Verify eligibility, exclusions and redemption value with your issuer. Set UPI and bank portal rates separately. No merchant offers are fetched.</p>
+</section>
+<section id="goals" class="pair"><div><small>03　 /　 MILESTONES</small><h2>How close<br> <i>are you?</i></h2><p>See whether this purchase crosses a reward or fee-waiver threshold. Enter only qualifying spend for the current period.</p></div>
+<div class="paper"><label>Track a card<select id="tracker"></select></label><div id="progress"></div></div></section>
+<section id="privacy" class="pair"><div><small>04　 /　 PRIVACY</small><h2>Your wallet.<br><i>On this device.</i></h2></div><div><p>Card names, rates and milestone details are saved in this browser. No card numbers, SMS access or bank login required. Clearing the wallet removes the saved data from this version.</p><p>Use nicknames only. On shared devices, clear your wallet when you finish.</p><button id="erase" class="text">Clear saved wallet →</button></div></section>
 </main>
-<main id="app" hidden>
-<section><div class="head"><h2>Before you pay<em>.</em></h2><button id="reset">Reset examples ↻</button></div>
-<p>Illustrative rates and fees. Replace them with your issuer’s terms before relying on the result.</p>
-<div class="controls"><label>Merchant<input id="merchant" list="shops" value="Amazon" maxlength="50" required></label><label>Amount ₹<input id="spend" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Channel<select id="route"><option>Direct online</option><option>Bank portal</option><option>Voucher</option><option>In store</option><option>UPI</option></select></label><button id="compare">Compare <span class="up" aria-hidden="true">→</span></button></div>
-<div class="comparison" id="comparison"><div class="stage"><div class="art" aria-hidden="true"></div></div><aside aria-live="polite" id="result"></aside></div>
-<div id="routes-list"></div><p id="hint"></p>
-<details id="wallet"><summary>Manage wallet</summary><div class="deck"></div></details>
-<details class="terms-panel" id="edit"><summary>Edit assumptions</summary><div><p>Rates, fees and eligibility apply to this merchant and route. Blank cap means unlimited.</p><div id="terms"></div></div></details>
-</section></main>
-<datalist id="shops"></datalist>
-<footer><a href="#home">Card Optimizer</a><a href="#security">Privacy</a><a href="#faq">FAQ</a><a href="#wallet">My wallet</a></footer>
+<footer><div><small>AASH LABS　 /　 CARD OPTIMIZER</small><h2>Ready to <i>compare?</i></h2><a class="btn-coral" href="#wallet">Open my wallet ↑</a><p>Android private beta · Registration unavailable</p></div></footer>
+<dialog id="editor"><form id="form"><div class="between"><h3 id="editTitle">Add card</h3><button type="button" class="close" aria-label="Close">×</button></div>
+<label>Card nickname · no account numbers<input id="nickname" required maxlength="64" autocomplete="off"></label>
+<label>Base reward rate % · online and in store<input id="base" type="number" step="any" min="0" max="100" placeholder="Unknown"></label>
+<fieldset><legend id="routeName"></legend><div class="inputs"><label>Override %<input id="rate" type="number" min="0" max="100" step="any"></label><label>Cap left ₹<input id="cap" type="number" min="0" step=".01" placeholder="Unlimited"></label><label>Extra fee ₹<input id="fee" type="number" min="0" step=".01" placeholder="0"></label></div>
+<label class="tick"><input type="checkbox" id="exclude"> Exclude for this channel</label></fieldset>
+<details id="milestone"><summary>Milestone or fee waiver</summary><p>Enter the threshold, prior qualifying spend and cash value of the benefit. Leave blank if this purchase is ineligible.</p><div class="inputs"><label>Target ₹<input id="target" type="number" min="1" step=".01"></label><label>Spent ₹<input id="spent" type="number" min="0" step=".01"></label><label>Benefit ₹<input id="bonus" type="number" min="0" step=".01"></label></div></details>
+<p id="error" role="alert"></p><div class="between"><button class="btn-coral">Save card</button><button type="button" class="text" id="remove">Remove card</button></div></form></dialog>
 <script type="module" src="/src/main.jsx"></script></body></html>

@@ -1,63 +1,13 @@
-# Wealth Hero — Card Optimizer Landing Page
+# Card Optimizer by Aash Labs
 
-A premium landing page for **Card Optimizer**, a credit card co-pilot for premium users in India. The app helps users route spend through the right card, channel, and merchant path to maximize reward yield across an 8-card portfolio.
+The website compares a browser-local wallet with no fixed card count. Search the catalogue or add a custom card. The optional sample uses temporary rules and keeps the saved wallet separate.
 
-## Live Sections
+Run npm ci and npm run dev for local development. Use npm run build to create the Vite production bundle.
 
-| Section | Description |
-|---|---|
-| **Hero** | Headline, CTA, and animated background |
-| **Value Proposition** | Decision canvas with merchant-aware signals, channel-layered logic, and explainable output |
-| **How It Works** | Scroll-linked 3D card carousel (HSBC Premier, ICICI Emeralde, Axis Atlas) with step-by-step walkthrough |
-| **Features** | Spotlight cards for key product capabilities |
-| **Security** | Trust and data-safety messaging |
-| **FAQ** | Accordion-style frequently asked questions |
+## Data and limitations
 
-## Tech Stack
+The embedded catalogue is a snapshot of Credit-Card-Co-Pilot/assets/data/cards.json. It includes 247 entries, 73 with estimated general reward rates. No live issuer or merchant offer feed is connected. The site uses its own browser calculation and does not sync with the mobile app.
 
-- **Framework:** React 19 + Vite 8 (beta)
-- **Styling:** Tailwind CSS 4
-- **Animation:** Framer Motion 12
-- **3D:** Three.js r182, @react-three/fiber 9, @react-three/drei 10
-- **Smooth Scroll:** Lenis
+Online and in-store purchases default to the base rate. UPI and portal transactions require explicit rates. Each channel can have its own override, remaining cap, fee and exclusion. The top three eligible cards are ranked by net value. The milestone panel projects a single qualifying purchase against a manually entered target. It does not record a transaction.
 
-## Project Structure
-
-```
-src/
-├── App.jsx                  # Root layout with section composition
-├── main.jsx                 # Entry point with Lenis smooth scroll
-├── content/
-│   └── siteContent.js       # All copy, card data, and section content
-├── components/
-│   ├── sections/            # Page sections (Hero, Value, HowItWorks, etc.)
-│   ├── three/
-│   │   └── Experience.tsx   # 3D card carousel scene
-│   └── ui/                  # Reusable UI components (Accordion, FadeIn, SpotlightCard, etc.)
-public/
-└── cards/                   # Card texture images for 3D carousel
-```
-
-## Getting Started
-
-```bash
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## Key Features
-
-- **Scroll-driven 3D carousel** — Three credit cards rotate on scroll using Framer Motion scroll progress and Three.js group transforms
-- **Canvas-based card textures** — High-res card images rendered as `MeshPhysicalMaterial` textures with metallic edges
-- **Section transitions** — Gradient fades between sections for seamless visual flow
-- **Responsive design** — Tailwind-based layout adapting across screen sizes
-- **Smooth scrolling** — Lenis integration for buttery scroll experience
+Beta registration is unavailable.
