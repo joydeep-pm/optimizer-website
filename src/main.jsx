@@ -157,6 +157,83 @@ function rate(c,j){
 function cardView(c,caption){
  return {theme:theme(c),name:esc(c.name),bank:esc(c.bank),network:esc(c.network),rate:esc(caption),tier:'CREDIT',id:'AASH'}
 }
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+const two=i=>String(i).padStart(2,'0')
+function device(id,isFile){
+ const root=$(id),stage=root.querySelector('.model'),caption=root.querySelector('.caption'),feed=root.querySelector('.feed')
+ let entries=[],pos=0,start=null,sig='',preview=false
+ function draw(){
+  const n=entries.length
+  const count=Math.min(n,isFile?5:3)
+  const active=entries[pos]
+  caption.textContent=preview?(isFile?'Add '+active.c.name+' +':'Try a sample →'):n?two(pos+1)+' / '+two(n)+'　'+active.c.name:isFile?'Add your first card +':'Try a sample →'
+  root.querySelectorAll('button:not(.caption)').forEach(b=>b.disabled=n<2)
+  feed.replaceChildren()
+  for(let j=count-1;j>=0;j--){
+   const entry=entries[(pos+j)%n],c=entry.c
+   const plate=document.createElement('div')
+   plate.className='metal m'+(j%5)
+   plate.style.setProperty('--j',j)
+   const title=esc(c.name),issuer=esc(c.bank)
+   const motif=Array.from({length:86},(_,i)=>'<ellipse cx="340" cy="208" rx="'+(86+i*1.65)+'" ry="'+(60+i*.53)+'" transform="rotate('+(i*2.1)+' 340 208)"/>').join('')
+   plate.innerHTML='<div class="foil"><svg viewBox="0 0 400 252" fill="none" stroke="currentColor" stroke-width=".66">'+motif+'</svg><b>'+title+'</b><span class="emv-chip"></span></div>'+(isFile?'<strong>'+issuer+'</strong>':'')
+   feed.append(plate)
+  }
+  if(!n)caption.textContent='Review wallet →'
+  if(!n)feed.innerHTML='<div class="insert">'+(isFile?'Your wallet':'No ranked cards')+'</div>'
+  if(!isFile)showReceipt(pos)
+ }
+ function turn(step){
+  if(entries.length<2)return
+  pos=(pos+step+entries.length)%entries.length
+  draw()
+  if(!quiet.matches)root.querySelector('.rig').animate([{translate:'0 0'},{translate:'0 1.5%'},{translate:'0 0'}],{duration:290})
+ }
+ root.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn))
+ root.querySelector('.knob').onclick=()=>turn(1)
+ caption.onclick=()=>{if(preview){if(isFile)add(entries[pos].c);else useSample();return}if(entries.length)edit(entries[pos].i);else if(isFile){location.hash='wallet';$('query').focus()}else location.hash='wallet'}
+ stage.onpointerdown=e=>{if(e.target.closest('button')||!e.isPrimary)return;start=e.clientX;stage.setPointerCapture(e.pointerId)}
+ stage.onpointermove=e=>{
+  if(quiet.matches)return
+  const r=stage.getBoundingClientRect();stage.style.setProperty('--light',100*(e.clientX-r.left)/r.width+'%')
+  stage.style.setProperty('--yaw',((e.clientX-r.left)/r.width-.5)*15+'deg')
+  stage.style.setProperty('--pitch',(.5-(e.clientY-r.top)/r.height)*8+'deg')
+ }
+ stage.onpointerleave=()=>{stage.style.setProperty('--yaw','0deg');stage.style.setProperty('--pitch','0deg')}
+ stage.onpointercancel=()=>start=null
+ stage.onpointerup=e=>{if(start==null)return;const dx=e.clientX-start;start=null;if(Math.abs(dx)>26)turn(dx<0?1:-1);else caption.click()}
+ return rows=>{
+  preview=!wallet.length
+  if(preview)rows=(isFile?[197,200,179,174,234]:[197,194,179]).map(i=>({c:fromCatalog(i),i}))
+  const next=String(preview)+JSON.stringify(rows.map(r=>[r.c.name,r.i]))
+  entries=rows
+  if(sig!==next){sig=next;pos=0;draw()}
+  else if(!isFile)showReceipt(pos)
+ }
+}
+let leaders=[],rankCount=0
+function showReceipt(pos){
+ if(!leaders.length)return
+ const a=leaders[pos],out=$('results')
+ out.innerHTML='<small>'+(sample?'SAMPLE · ':'')+rankCount+' OF '+wallet.length+' RANKED</small><div class="win"><strong>'+two(pos+1)+'</strong><h3>'+esc(a.c.name)+'</h3><b class="amount">'+money(a.net)+'</b></div><p>'+money(a.earned)+' rewards + '+money(a.award)+' bonus − '+money(a.fee)+' fees</p>'+
+ (pos?'<p>'+money(leaders[0].net-a.net)+' behind the top result.</p>':a.net<0?'<p>Fees exceed rewards.</p>':leaders[1]?.net===a.net?'<p>Joint highest value.</p>':'')+
+ leaders.map((r,k)=>k===pos?'':'<button class="row" data-edit="'+r.i+'">'+two(k+1)+'<span>'+esc(r.c.name)+'</span><b>'+money(r.net)+'</b></button>').join('')+
+ '<button class="text" data-edit="'+a.i+'">Edit this rule →</button>'+(rankCount<wallet.length?'<p>'+(wallet.length-rankCount)+' excluded or missing rates. <a href="#wallet"><u>Review wallet</u></a></p>':'')
+ $('breakdown').textContent=money(+$('amount').value)+' × '+a.pct+'% = '+money(+$('amount').value*a.pct/100)+' before caps. Net value '+money(a.net)+'.'
+ if(money(a.net).length>7)out.querySelector(".amount").classList.add("long")
+ if(!quiet.matches)out.animate([{opacity:.25,translate:'0 -8px'},{opacity:1,translate:'0 0'}],{duration:325})
+}
+const showFile=device('organizer',true),showReader=device('dispenser',false)
+function roll(value){
+ const drums=$('drums')
+ const label=value==null?'000000':String(Math.ceil(value)).padStart(6,'0')
+ drums.style.setProperty('--size',Math.max(4,12-1.1*(label.length-6)))
+ if(drums.childElementCount!==label.length)drums.innerHTML=Array.from(label,()=>'<span><b>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</b></span>').join('')
+ Array.from(drums.children).forEach((cell,i)=>{cell.firstChild.style.transform='translateY(-'+Number(label[i])*10+'%)'})
+ drums.setAttribute('data-label',value==null?'SET A TARGET':'RUPEES TO GO · ROUNDED UP')
+}
+new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('shut',e.isIntersecting)),{threshold:.4}).observe(document.querySelector('.safe'))
+
 renderPixelIcons()
 const featured=[58,40,94,99,103,173]
 featured.forEach((i,n)=>{
@@ -186,7 +263,7 @@ function useSample(){
  }):saved
  $('amount').value=10000;$('channel').selectedIndex=0
  $('tracker').selectedIndex=-1
- render();location.hash=sample?'compare':'wallet'
+ render();if(sample){$('tracker').selectedIndex=1;track()}location.hash=sample?'compare':'wallet';$(sample?'compare':'wallet').scrollIntoView()
 }
 $('sample').onclick=$('hero-beta-btn').onclick=useSample
 function add(c){
@@ -220,6 +297,7 @@ function edit(i,c=wallet[i],goals=false){
  $('milestone').open=goals
  $('error').textContent=''
  $('editor').showModal()
+ router3D.setCard(cardView(c,c.bank==='Custom'?'Custom card':'My wallet'))
  $('editor').scrollTop=0
 }
 document.querySelector('.close').onclick=()=>$('editor').close()
@@ -247,6 +325,7 @@ $('empty').onclick=$('erase').onclick=()=>{
 }
 function render(){
  const n=wallet.length
+ showFile(wallet.map((c,i)=>({c,i})))
  $('total').textContent=(sample?'Sample wallet':'My wallet')+' · '+n
  $('count').textContent=sample?'Sample wallet →':n?'My wallet · '+n:'Build my wallet →'
  $('hero-beta-btn').textContent=sample?'Exit sample':'Try a sample'
@@ -278,18 +357,14 @@ function calculate(){
    return '<button data-route="'+j+'" aria-pressed="'+(channel()===j)+'">'+name+'<b>'+(best?money(best.net):'—')+'</b><span>'+(best?esc(best.c.name):'No eligible rate')+'</span><span>'+rows.length+' of '+wallet.length+' ranked</span></button>'
  }).join('')
  const head='<small>'+(sample?'SAMPLE · ':'')+ranked.length+' OF '+wallet.length+' CARDS RANKED</small>'
- $('flip').hidden=!ranked.length||!valid
+ leaders=valid?ranked.slice(0,3):[];rankCount=ranked.length;showReader(leaders)
  if(!ranked.length||!valid){
-  $('router-pivot').innerHTML=''
+  $('breakdown').textContent=''
   out.innerHTML=head+'<h3>'+(!valid?'Enter a valid purchase amount.':wallet.length?'Enter an eligible rate for this channel.':'Start with your wallet.')+'</h3><button class="text" id="begin">'+(wallet.length?'Review amounts and rules':'Add a card →')+'</button>'
   $('begin').onclick=()=>!valid?$('amount').focus():location.hash='wallet'
   return
  }
- const a=ranked[0]
- const view=cardView(a.c,a.pct+'% · '+$('channel').value)
- view.id='AASH-'+(a.i+1)+'-'+channel()+'-'+a.pct
- router3D.setCard(view)
- out.innerHTML=head+'<h3>'+esc(a.c.name)+'</h3><div class="big">'+money(a.net)+'</div><p>'+(a.net<0?'Fees exceed rewards. ':ranked[1]?.net===a.net?'Joint highest value. ':'')+money(a.earned)+' rewards after caps + '+money(a.award)+' milestone − '+money(a.fee)+' fees</p>'+ranked.slice(1,3).map((r,k)=>'<button class="row" data-edit="'+r.i+'"><span>0'+(k+2)+'　'+esc(r.c.name)+'</span><b>'+money(r.net)+'</b></button>').join('')+'<button class="text" data-edit="'+a.i+'">Edit winning rule →</button>'+(missing?'<p>'+missing+' excluded or missing rates. <a href="#wallet"><u>Review wallet</u></a></p>':'')
+
 }
 $('routes').onclick=e=>{
  const b=e.target.closest('[data-route]')
@@ -301,9 +376,10 @@ $('flip').onclick=()=>router3D.flip()
 $('amount').oninput=$('channel').onchange=calculate
 function track(){
  const i=$('tracker').selectedIndex,c=wallet[i],p=$('progress')
- if(!c){p.innerHTML='<a href="#wallet" class="text">Build my wallet →</a>';return}
+ if(!c){roll(null);p.innerHTML='<a href="#wallet" class="text">Build my wallet →</a>';return}
  const target=+c.target,spent=+c.spent||0,eligible=!rule(c).exclude&&$('amount').validity.valid
  const after=spent+(eligible?+$('amount').value:0)
+ roll(target?Math.max(0,target-after):null)
  p.innerHTML=(target?'<div class="big">'+money(Math.max(0,target-after))+'</div><strong>'+(spent>=target?'Already reached':after>=target?'Threshold reached with this purchase':'Remaining after qualifying spend')+'</strong><progress value="'+Math.min(after,target)+'" max="'+target+'"></progress><p>'+money(spent)+' prior spend · '+money(target)+' target · '+money(+c.bonus||0)+' benefit</p>':'<p>Track a spending threshold for '+esc(c.name)+'.</p>')+'<button id="setGoal" class="text">'+(target?'Edit':'Set')+' milestone →</button>'
  $('setGoal').onclick=()=>edit(i,c,true)
 }
@@ -311,3 +387,7 @@ $('tracker').onchange=track
 if(['#optimizer','#product'].includes(location.hash))location.hash='compare'
 new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('rise')})).observe($('wallet'))
 render()
+const highlight=new IntersectionObserver(rows=>{
+ for(const row of rows)if(row.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('current',a.hash==='#'+row.target.id))
+},{rootMargin:'-26% 0px -54% 0px'})
+document.querySelectorAll('main section,#story').forEach(s=>highlight.observe(s))
