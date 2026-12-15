@@ -60,26 +60,28 @@
 
 </div></section><main>
 <section id="wallet" class="pair">
-<div><small>01　 /　 MY WALLET</small><h2>Your cards.<br><i>Your rules.</i></h2><p>Search by bank or card name. Add as many as you own, including cards missing from the catalogue.</p>
-<button class="text" id="sample">Explore a sample wallet →</button></div>
+<div class="walletcopy"><small>01　 /　 WALLET</small><h2>Your cards.<br><i>Your rules.</i></h2><p>Search by bank or card name. Add as many as you own, including cards missing from the catalogue.</p>
+<button class="text" id="sample">Explore a sample wallet →</button>
 <div class="paper"><div class="between"><h3 id="total">My wallet</h3><button class="text" id="empty">Clear</button></div>
-<input id="query" type="search" placeholder="Search 247 catalogue entries" maxlength="64" aria-label="Find a card" autocomplete="off">
+<input id="query" type="search" placeholder="Search by bank or card name" maxlength="64" aria-label="Find a card" autocomplete="off">
 <div id="matches"></div><button class="text" id="custom">＋ Add a custom card</button><div id="owned"></div>
-<p id="status" role="status"></p><a class="btn-coral" href="#compare">Compare my cards <span class="btn-coral-icon">↓</span></a></div>
-</section>
-<section id="compare"><small>02　 /　 CHECKOUT</small><h2>Which one <i>wins?</i></h2>
-<div class="inputs"><label>Purchase amount · ₹<input id="amount" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment channel<select id="channel"><option>Direct online</option><option>In store</option><option>UPI</option><option>Bank portal</option></select></label><button id="terms" class="btn-ghost">Edit channel rules</button></div>
-<div class="board"><div class="display"><div class="inspect-scene" id="router-scene"><div class="inspect-pivot" id="router-pivot"></div></div><button id="flip">Flip card ↻</button></div>
-<div class="ranking"><div id="results" aria-live="polite"></div><details><summary>How the estimate works</summary><p>Multiply the purchase by the effective rate, apply the remaining cap, subtract fees and add a qualifying one-time bonus. The comparison assumes the same purchase price. Annual fees, interest and issuer rounding are excluded.</p></details></div></div>
-<div id="routes" aria-label="Best result by channel"></div><p class="note">Catalogue rates are unverified estimates from February 2026. Verify eligibility, exclusions and redemption value with your issuer. Set UPI and bank portal rates separately. No merchant offers are fetched.</p>
+<p id="status" role="status"></p><a class="btn-coral" href="#compare">Compare my cards <span class="btn-coral-icon">↓</span></a></div></div><div class="device sorter" id="organizer">
+ <div class="model"><div class="rig"><div class="bodyplate"></div><div class="feed"></div><div class="lip"></div><button class="knob" aria-label="Rotate to next card"></button></div></div>
+ <div class="dial"><button data-turn="-1" aria-label="Previous card">←</button><button class="caption"></button><button data-turn="1" aria-label="Next card">→</button></div></div></section>
+<section id="compare"><small>02　 /　 COMPARE</small><div class="topline"><h2>The winning <i>hand.</i></h2>
+<div class="inputs"><label>Purchase amount · ₹<input id="amount" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment channel<select id="channel"><option>Direct online</option><option>In store</option><option>UPI</option><option>Bank portal</option></select></label></div></div>
+<div class="board"><div class="device reader" id="dispenser">
+ <div class="model"><div class="rig"><div class="bodyplate"></div><div class="feed"></div><div class="lip"></div><button class="knob" aria-label="Rotate to next card"></button></div></div>
+ <div class="dial"><button data-turn="-1" aria-label="Previous card">←</button><button class="caption"></button><button data-turn="1" aria-label="Next card">→</button></div></div><div class="ranking"><div id="results" aria-live="polite"></div><details id="math"><summary>See the maths　↗</summary><div id="breakdown"></div><p>Multiply the purchase by the effective rate, apply the remaining cap, subtract fees and add a qualifying one-time bonus. The comparison assumes the same purchase price. Annual fees, interest and issuer rounding are excluded.</p></details></div></div>
+<div class="between"><small>BY CHANNEL</small><button id="terms" class="text">Edit channel rules</button></div><div id="routes" aria-label="Best result by channel"></div><p class="note">Catalogue rates are unverified estimates from February 2026. Verify eligibility, exclusions and redemption value with your issuer. Set UPI and bank portal rates separately. No merchant offers are fetched.</p>
 </section>
 <section id="goals" class="pair"><div><small>03　 /　 MILESTONES</small><h2>How close<br> <i>are you?</i></h2><p>See whether this purchase crosses a reward or fee-waiver threshold. Enter only qualifying spend for the current period.</p></div>
-<div class="paper"><label>Track a card<select id="tracker"></select></label><div id="progress"></div></div></section>
-<section id="privacy" class="pair"><div><small>04　 /　 PRIVACY</small><h2>Your wallet.<br><i>On this device.</i></h2></div><div><p>Card names, rates and milestone details are saved in this browser. No card numbers, SMS access or bank login required. Clearing the wallet removes the saved data from this version.</p><p>Use nicknames only. On shared devices, clear your wallet when you finish.</p><button id="erase" class="text">Clear saved wallet →</button></div></section>
+<div class="paper"><div id="drums" aria-hidden="true"></div><label>Track a card<select id="tracker"></select></label><div id="progress"></div></div></section>
+<section id="privacy" class="pair"><div class="safe" aria-hidden="true"><div class="safeDoor"><div class="lock"></div></div></div><div><small>04　 /　 PRIVACY</small><h2>Your wallet.<br><i>On this device.</i></h2><p>Card names, rates and milestone details are saved in this browser. No card numbers, SMS access or bank login required. Clearing the wallet removes the saved data from this version.</p><p>Use nicknames only. On shared devices, clear your wallet when you finish.</p><button id="erase" class="text">Clear saved wallet →</button></div></section>
 </main>
 <footer><div><small>AASH LABS　 /　 CARD OPTIMIZER</small><h2>Ready to <i>compare?</i></h2><a class="btn-coral" href="#wallet">Open my wallet ↑</a><p>Android private beta · Registration unavailable</p></div></footer>
 <dialog id="editor"><form id="form"><div class="between"><h3 id="editTitle">Add card</h3><button type="button" class="close" aria-label="Close">×</button></div>
-<label>Card nickname · no account numbers<input id="nickname" required maxlength="64" autocomplete="off"></label>
+<div class="inspect-scene" id="router-scene"><div class="inspect-pivot" id="router-pivot"></div></div><button type="button" id="flip">Flip card ↻</button><label>Card nickname · no account numbers<input id="nickname" required maxlength="64" autocomplete="off"></label>
 <label>Base reward rate % · online and in store<input id="base" type="number" step="any" min="0" max="100" placeholder="Unknown"></label>
 <fieldset><legend id="routeName"></legend><div class="inputs"><label>Override %<input id="rate" type="number" min="0" max="100" step="any"></label><label>Cap left ₹<input id="cap" type="number" min="0" step=".01" placeholder="Unlimited"></label><label>Extra fee ₹<input id="fee" type="number" min="0" step=".01" placeholder="0"></label></div>
 <label class="tick"><input type="checkbox" id="exclude"> Exclude for this channel</label></fieldset>
