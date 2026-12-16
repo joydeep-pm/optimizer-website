@@ -995,3 +995,33 @@ dialog .inspect-scene{margin:14px auto;width:min(215px,82%)}
 .card-slot .foil b{font-size:8cqw;max-width:63%}
 .card-slot:nth-child(3) .foil b{max-width:90%}
 }
+.productFace,.missingArt{display:block;position:absolute;inset:0;overflow:hidden;border-radius:5.6% / 8.9%;background:#1e2024;color:white;box-shadow:0 1px #928779,0 2px #252323,0 6px 13px #23100b44;pointer-events:none}
+.productFace img{position:absolute;left:50%;top:50%;height:auto;max-width:none;transform-origin:0 0}
+.productFace:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff4,inset 0 1px 2px #fff4;background:linear-gradient(115deg,transparent 28%,#fff2 44%,transparent 59%) var(--light,55%) center/230% 100%}
+.missingArt{display:grid;place-items:center;padding:7%;text-align:center;font-size:12px}
+.portrait{border-radius:8.9% / 5.6%}
+.card-slot:has(.portrait){width:calc(var(--card-w)*.54);height:calc(var(--card-w)*.855);margin-left:calc(var(--card-w)*-.27);margin-top:calc(var(--card-w)*-.4275)}
+.card-slot:first-child:has(.portrait){left:calc(50% + min(2.5vw,38px))}
+.card-slot:last-child:has(.portrait){left:calc(50% - min(2.5vw,38px))}
+.card-3d:has(.portrait) .card-edge{border-radius:8.9% / 5.6%}
+.swatch:has(.portrait){width:30px;height:47.5px;margin:0 15.5px}
+.sorter .metal:has(.portrait){width:29%;left:calc(30% + var(--j)*1.6%);top:calc(19% - var(--j)*4%)}
+.sorter .metal:has(.portrait) strong{width:77%;height:10%;top:-8%}
+.sorter .metal:has(.portrait) .productFace{clip-path:inset(0 0 28%)}
+.stand .prize:has(.portrait){aspect-ratio:1/1.586;width:46%;left:27%}
+dialog .inspect-scene:has(.portrait){width:125px;aspect-ratio:1/1.586}
+@media(max-width:760px){
+.card-slot:has(.portrait){width:calc(var(--card-w)*.46);height:calc(var(--card-w)*.73);margin-left:calc(var(--card-w)*-.23);margin-top:calc(var(--card-w)*-.365)}
+.card-slot:first-child:has(.portrait){left:calc(50% - 1.7vw)}
+.card-slot:last-child:has(.portrait){left:calc(50% + 1.7vw)}
+}
+.row .swatch{flex:none}
+.sorter .feed{transform-style:flat}
+.sorter .metal{z-index:calc(6 - var(--j))}
+.sorter .metal:has(.portrait){top:calc(25% - var(--j)*5%);left:calc(29% + var(--j)*2%)}
+.sorter .metal:has(.portrait) .productFace{clip-path:none}
+.sorter .metal:has(.portrait) strong{width:70%;height:9%;top:-7%}
+.stand .prize:has(.portrait) img[src*="hsbc"],.productFace img[src$="premier.jpg"],.productFace img[src$="travelone.jpg"]{top:51.2%}
+@media(min-width:761px){.card-slot:first-child:has(.portrait){left:50%}}
+.sorter .metal:has(.portrait){aspect-ratio:1/1.586;width:26%;top:calc(22% - var(--j)*4.6%);left:calc(31% + var(--j)*2%)}
+.sorter .metal:has(.portrait) strong{width:83%}

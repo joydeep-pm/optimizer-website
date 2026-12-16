@@ -137,7 +137,32 @@ function rate(c,j){
 // A card keeps its finish as the wallet and rankings change.
 const finishes=['#273f76 #0b142a','#4c4138 #12100f','#18534c #032526','#4c3046 #19182b','#f9ecdc #ac9f90','#ed7046 #932b16','#69598c #26223d','#306577 #101d31']
 const finish=c=>({58:0,40:1,94:2,200:2,99:3,197:3,103:4,234:4,173:5,194:2,179:4}[c.index]??Math.abs(Number(c.index>=0?c.index:c.color)||0)%8)
+// Local issuer artwork. Keep original aspect ratios and isolate each product in its source frame.
+const productArt=new Map()
+function artwork(indices,file,portrait=false,width=100,x=50,y=50,angle=0){
+ for(const i of indices)productArt.set(i,{file,portrait,width,x,y,angle})
+}
+artwork([20,58],'atlas.webp')
+artwork([0,40],'infinia.webp')
+artwork([94,200],'emeralde.webp',false,100.6)
+artwork([99,197],'premier.jpg',true,370,50,50)
+artwork([22,103,234],'platinum.png')
+artwork([173,243],'scapia.png',true,225.5,33.26,39.8,9.45)
+artwork([100,194],'travelone.jpg',true,365,50.08,50)
+artwork([179],'cashback.png',false,106,50.15,50)
+artwork([47,174],'neu.webp',true,695.65,73.01,49.35,15)
+function productFace(c){
+ const art=productArt.get(c.index)
+ if(!art)return ''
+ const {file,portrait,width,x,y,angle}=art
+ return '<span aria-hidden="true" class="productFace '+(portrait?'portrait':'')+'"><img draggable="false" alt="'+esc(c.bank+' '+c.name)+'" src="./cards/'+file+'" style="width:'+width+'%;transform:rotate('+angle+'deg) translate(-'+x+'%,-'+y+'%)"></span>'
+}
+document.addEventListener('error',e=>{
+ const frame=e.target.closest?.('.productFace')
+ if(frame){frame.className='missingArt';frame.textContent=e.target.alt}
+},true)
 function metalFace(c){
+ if(productArt.has(c.index))return productFace(c)
  const id=finish(c),[hi,lo]=finishes[id].split(' ')
  const motif=Array.from({length:66},(_,k)=>'<ellipse cx="340" cy="208" rx="'+(80+k*2.1)+'" ry="'+(44+id*3+k*.62)+'" transform="rotate('+(id*22+k*2.9)+' 340 208)"/>').join('')
  return '<div aria-hidden="true" class="foil" style="--hi:'+hi+';--lo:'+lo+';--ink:'+(id===4?'#392612':'#ffe0a6')+'"><svg viewBox="0 0 400 252" fill="none" stroke="currentColor" stroke-width=".95">'+motif+'</svg><b>'+esc(c.name)+'</b><span class="emv-chip"></span><i>'+esc(c.bank)+'</i></div>'
@@ -240,7 +265,7 @@ function roll(value){
 new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('shut',e.isIntersecting)),{threshold:.4}).observe(document.querySelector('.safe'))
 
 renderPixelIcons()
-const featured=[58,40,94,99,103,173]
+const featured=[99,58,94,40,103,173]
 featured.forEach((i,n)=>{
  const c=fromCatalog(i)
  const b=document.createElement('button')
@@ -309,7 +334,7 @@ function search(){
  $('matches').scrollTop=0;const matches=catalog.map((c,i)=>i).filter(i=>q.split(/\s+/).every(part=>catalog[i].slice(0,2).join(' ').toLowerCase().includes(part))).sort((i,j)=>Number(catalog[j][3]!=null)-Number(catalog[i][3]!=null))
  $('matches').innerHTML=matches.map(i=>{
  const [bank,name,,base]=catalog[i]
- return '<button class="row" data-add="'+i+'"><span>'+esc(name)+'<em>'+esc(bank)+' · '+(base==null?'Enter your rate':base+'% estimated base')+'</em><b></b></span>'+(wallet.some(c=>c.index===i)&&!sample?'Edit':'＋')+'</button>'
+ return '<button class="row" data-add="'+i+'">'+(productArt.has(i)?'<span class="swatch">'+productFace(fromCatalog(i))+'</span>':'')+'<span>'+esc(name)+'<em>'+esc(bank)+' · '+(base==null?'Enter your rate':base+'% estimated base')+'</em><b></b></span>'+(wallet.some(c=>c.index===i)&&!sample?'Edit':'＋')+'</button>'
  }).join('')||'<p>No match. Add this card manually below.</p>'
 }
 $('query').oninput=$('query').onfocus=search
