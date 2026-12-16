@@ -38,27 +38,7 @@
           <div class="card-edge e3"></div>
           <div class="card-edge e2"></div>
           <div class="card-edge e1"></div>
-          <div class="card-face ${card.theme}">
-            <div class="card-glare"></div>
-            <div class="card-top">
-              <div class="card-bank">${card.bank}</div>
-              <div class="card-tier">${card.tier}</div>
-            </div>
-            <div class="card-mid">
-              <div class="emv-chip"></div>
-              <svg class="card-wave" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M8.5 15.5a5 5 0 0 0 0-7M12 18a8.5 8.5 0 0 0 0-12M15.5 20.5a12 12 0 0 0 0-17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="card-bottom">
-              <div>
-                <div class="card-title">${card.name}</div>
-                <div class="card-rate">${card.rate}</div>
-              </div>
-              <div class="card-network">${card.network}</div>
-            </div>
-          </div>
-          <div class="card-face card-back">
+          <div class="card-face front">${card.face}</div><div class="card-face card-back">
             <div class="card-magstripe"></div>
             <div class="card-back-body">
               <div class="zero-access-strip">ZERO-ACCESS · NO CARD NUMBERS STORED</div>
@@ -141,7 +121,7 @@ const $=id=>document.getElementById(id)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2})
 const themes=['atlas','infinia','emeralde','hsbc','amex','scapia','sbi','dcb']
-const theme=c=>'theme-'+themes[c.color%themes.length]
+const theme=c=>'theme-'+themes[finish(c)]
 const storage='aash.wallet.5'
 let saved=[],sample=false,draft,editing=-1
 try{const data=JSON.parse(localStorage.getItem(storage));if(Array.isArray(data))saved=data}catch{}
@@ -154,29 +134,54 @@ function rate(c,j){
  if(r.rate!=null&&r.rate!=='')return +r.rate
  return j<2&&c.base!==''?+c.base:null
 }
+// A card keeps its finish as the wallet and rankings change.
+const finishes=['#273f76 #0b142a','#4c4138 #12100f','#18534c #032526','#4c3046 #19182b','#f9ecdc #ac9f90','#ed7046 #932b16','#69598c #26223d','#306577 #101d31']
+const finish=c=>({58:0,40:1,94:2,200:2,99:3,197:3,103:4,234:4,173:5,194:2,179:4}[c.index]??Math.abs(Number(c.index>=0?c.index:c.color)||0)%8)
+function metalFace(c){
+ const id=finish(c),[hi,lo]=finishes[id].split(' ')
+ const motif=Array.from({length:66},(_,k)=>'<ellipse cx="340" cy="208" rx="'+(80+k*2.1)+'" ry="'+(44+id*3+k*.62)+'" transform="rotate('+(id*22+k*2.9)+' 340 208)"/>').join('')
+ return '<div aria-hidden="true" class="foil" style="--hi:'+hi+';--lo:'+lo+';--ink:'+(id===4?'#392612':'#ffe0a6')+'"><svg viewBox="0 0 400 252" fill="none" stroke="currentColor" stroke-width=".95">'+motif+'</svg><b>'+esc(c.name)+'</b><span class="emv-chip"></span><i>'+esc(c.bank)+'</i></div>'
+}
 function cardView(c,caption){
- return {theme:theme(c),name:esc(c.name),bank:esc(c.bank),network:esc(c.network),rate:esc(caption),tier:'CREDIT',id:'AASH'}
+ return {face:metalFace(c),theme:theme(c),name:esc(c.name),bank:esc(c.bank),network:esc(c.network),rate:esc(caption),tier:'CREDIT',id:'AASH'}
 }
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
 const two=i=>String(i).padStart(2,'0')
 function device(id,isFile){
  const root=$(id),stage=root.querySelector('.model'),caption=root.querySelector('.caption'),feed=root.querySelector('.feed')
- let entries=[],pos=0,start=null,sig='',preview=false
+ let entries=[],pos=0,start=null,sig='',preview=false,swiped=false
  function draw(){
   const n=entries.length
   const count=Math.min(n,isFile?5:3)
   const active=entries[pos]
   caption.textContent=preview?(isFile?'Add '+active.c.name+' +':'Try a sample →'):n?two(pos+1)+' / '+two(n)+'　'+active.c.name:isFile?'Add your first card +':'Try a sample →'
-  root.querySelectorAll('button:not(.caption)').forEach(b=>b.disabled=n<2)
+  root.querySelectorAll('[data-turn],.knob').forEach(b=>b.disabled=n<2)
+  if(!isFile){
+   if(feed.dataset.signature!==sig){
+    feed.replaceChildren()
+    feed.dataset.signature=sig
+    feed.dataset.count=n
+    entries.forEach(({c},j)=>{
+     const stand=document.createElement('button')
+     stand.className='stand rank'+j
+     stand.setAttribute('aria-label',(preview?'Sample ':'')+'Rank '+(j+1)+', '+c.name)
+     stand.innerHTML='<div class="prize">'+metalFace(c)+'</div>'
+     stand.onclick=e=>{if(swiped&&e.detail)return;if(preview)useSample();pos=j;draw()}
+     feed.append(stand)
+    })
+   }
+   if(!n){caption.textContent='Review wallet →';feed.innerHTML='<div class="insert">No ranked cards</div>';return}
+   Array.from(feed.children).forEach((el,j)=>el.setAttribute('aria-pressed',j===pos))
+   showReceipt(pos)
+   return
+  }
   feed.replaceChildren()
   for(let j=count-1;j>=0;j--){
    const entry=entries[(pos+j)%n],c=entry.c
    const plate=document.createElement('div')
    plate.className='metal m'+(j%5)
    plate.style.setProperty('--j',j)
-   const title=esc(c.name),issuer=esc(c.bank)
-   const motif=Array.from({length:86},(_,i)=>'<ellipse cx="340" cy="208" rx="'+(86+i*1.65)+'" ry="'+(60+i*.53)+'" transform="rotate('+(i*2.1)+' 340 208)"/>').join('')
-   plate.innerHTML='<div class="foil"><svg viewBox="0 0 400 252" fill="none" stroke="currentColor" stroke-width=".66">'+motif+'</svg><b>'+title+'</b><span class="emv-chip"></span></div>'+(isFile?'<strong>'+issuer+'</strong>':'')
+   plate.innerHTML=metalFace(c)+'<strong>'+esc(c.bank)+'</strong>'
    feed.append(plate)
   }
   if(!n)caption.textContent='Review wallet →'
@@ -187,12 +192,12 @@ function device(id,isFile){
   if(entries.length<2)return
   pos=(pos+step+entries.length)%entries.length
   draw()
-  if(!quiet.matches)root.querySelector('.rig').animate([{translate:'0 0'},{translate:'0 1.5%'},{translate:'0 0'}],{duration:290})
+  if(isFile&&!quiet.matches)root.querySelector('.rig').animate([{translate:'0 0'},{translate:'0 1.5%'},{translate:'0 0'}],{duration:290})
  }
  root.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn))
- root.querySelector('.knob').onclick=()=>turn(1)
+ if(isFile)root.querySelector('.knob').onclick=()=>turn(1)
  caption.onclick=()=>{if(preview){if(isFile)add(entries[pos].c);else useSample();return}if(entries.length)edit(entries[pos].i);else if(isFile){location.hash='wallet';$('query').focus()}else location.hash='wallet'}
- stage.onpointerdown=e=>{if(e.target.closest('button')||!e.isPrimary)return;start=e.clientX;stage.setPointerCapture(e.pointerId)}
+ stage.onpointerdown=e=>{if(e.target.closest('.knob')||!e.isPrimary)return;swiped=false;start=e.clientX;if(isFile)stage.setPointerCapture(e.pointerId)}
  stage.onpointermove=e=>{
   if(quiet.matches)return
   const r=stage.getBoundingClientRect();stage.style.setProperty('--light',100*(e.clientX-r.left)/r.width+'%')
@@ -201,11 +206,11 @@ function device(id,isFile){
  }
  stage.onpointerleave=()=>{stage.style.setProperty('--yaw','0deg');stage.style.setProperty('--pitch','0deg')}
  stage.onpointercancel=()=>start=null
- stage.onpointerup=e=>{if(start==null)return;const dx=e.clientX-start;start=null;if(Math.abs(dx)>26)turn(dx<0?1:-1);else caption.click()}
+ stage.onpointerup=e=>{if(start==null)return;const dx=e.clientX-start;start=null;if(Math.abs(dx)>26){swiped=true;turn(dx<0?1:-1)}else if(isFile)caption.click()}
  return rows=>{
   preview=!wallet.length
-  if(preview)rows=(isFile?[197,200,179,174,234]:[197,194,179]).map(i=>({c:fromCatalog(i),i}))
-  const next=String(preview)+JSON.stringify(rows.map(r=>[r.c.name,r.i]))
+  if(preview)rows=(isFile?[197,200,179,174,234]:[197,179,194]).map(i=>({c:fromCatalog(i),i}))
+  const next=String(preview)+JSON.stringify(rows.map(r=>[r.c.name,r.i,finish(r.c),r.c.bank]))
   entries=rows
   if(sig!==next){sig=next;pos=0;draw()}
   else if(!isFile)showReceipt(pos)
@@ -238,20 +243,48 @@ renderPixelIcons()
 const featured=[58,40,94,99,103,173]
 featured.forEach((i,n)=>{
  const c=fromCatalog(i)
- c.color=n
  const b=document.createElement('button')
  b.className='card-slot interactive'
- b.style.cssText='--off:'+(n-2.5)+';--dist:'+Math.abs(n-2.5)+';--delay:'+(n*.065)+'s;z-index:'+(10-Math.floor(Math.abs(n-2.5)))
+ b.style.cssText='--off:'+(n-2.5)+';--dist:'+Math.abs(n-2.5)+';--delay:'+(n*.065)+'s;z-index:'+(5+n)+';--col:'+(n%3-1)+';--side:'+Math.abs(n%3-1)
  b.setAttribute('aria-label','Add '+c.name)
  b.innerHTML='<div class="card-hover-wrap">'+createCard3DMarkup(cardView(c,'Add to wallet'))+'</div>'
- b.onpointermove=e=>{
-  const r=b.getBoundingClientRect()
-  b.style.setProperty('--gx',(e.clientX-r.left)*100/r.width+'%')
-  b.style.setProperty('--gy',(e.clientY-r.top)*100/r.height+'%')
- }
  b.onclick=()=>add(c)
  $('cards-world').append(b)
 })
+// Damped lift inspired by MotionSites' Folio bookshelf.
+function wave(world){
+ const cards=Array.from(world.children,b=>({b,y:0,v:0}))
+ let point=null,key=null,frame=0,last=0
+ function tick(now){
+  frame=0
+  const dt=Math.min(.05,(now-last)/1000)/4
+  last=now
+  let busy=false
+  const boxes=cards.map(({b})=>b.getBoundingClientRect())
+  cards.forEach((p,i)=>{
+   const r=boxes[i],dx=point?(point.x-r.left-r.width/2)/r.width:0,dy=point?(point.y-r.top-r.height/2)/r.height:0
+   const aim=quiet.matches?0:key?Number(key===p.b):point?Math.exp(-3*dx*dx-.9*dy*dy):0
+   for(let s=0;s<4;s++){p.v+=((aim-p.y)*70-p.v*12.5)*dt;p.y+=p.v*dt}
+   if(Math.abs(p.v)+Math.abs(p.y-aim)>.002)busy=true
+   else {p.y=aim;p.v=0}
+   const wrap=p.b.firstElementChild
+   wrap.style.transform='translate3d(0,'+(-28*p.y)+'%,'+42*p.y+'px) rotateX('+(-12*p.y-p.v*.69)+'deg) rotateY('+(-dx*p.y*23)+'deg) rotateZ('+(-(i-2.5)*5*p.y)+'deg)'
+   wrap.style.setProperty('--light',(60-35*p.y+dx*40*p.y)+'%')
+  })
+  if(busy)frame=requestAnimationFrame(tick)
+ }
+ function start(){if(!frame){last=performance.now()-16;frame=requestAnimationFrame(tick)}}
+ let origin
+ world.onpointerdown=e=>{origin=e.clientX;world.onpointermove(e)}
+ world.addEventListener('click',e=>{if(e.detail&&Math.abs(e.clientX-origin)>15)e.stopPropagation()},true)
+ world.onpointermove=e=>{key=null;point={x:e.clientX,y:e.clientY};start()}
+ world.onpointercancel=world.onpointerleave=()=>{point=null;start()}
+ world.onpointerup=e=>{if(e.pointerType!=='mouse')world.onpointerleave()}
+ world.onfocusin=e=>{if(e.target.matches(':focus-visible')){key=e.target;start()}}
+ world.onfocusout=()=>{key=null;start()}
+ quiet.addEventListener('change',start)
+}
+wave($('cards-world'))
 $('hero-try-btn').onclick=()=>{location.hash='wallet';$('query').focus({preventScroll:true})}
 function useSample(){
  sample=!sample
@@ -332,7 +365,7 @@ function render(){
  $('sample').textContent=sample?'Exit sample and restore my wallet →':'Explore a sample wallet →'
  $('empty').hidden=!n||sample
  $('status').textContent=sample?'Sample edits are temporary. Adding a card returns you to your wallet.':$('status').dataset.fail?'Browser storage unavailable. Changes may not persist.':n?'Tap a card to edit rates or set a goal.':'Start with one card. No card numbers needed.'
- $('owned').innerHTML=wallet.map((c,i)=>'<button class="row" data-edit="'+i+'"><span style="flex:none" class="swatch '+theme(c)+'"></span><span>'+esc(c.name)+'<em>'+esc(c.bank)+' · '+(c.base===''?'Base rate missing':c.base+'% base')+'</em></span><b>Edit →</b></button>').join('')
+ $('owned').innerHTML=wallet.map((c,i)=>'<button class="row" data-edit="'+i+'"><span style="flex:none" class="swatch">'+metalFace(c)+'</span><span>'+esc(c.name)+'<em>'+esc(c.bank)+' · '+(c.base===''?'Base rate missing':c.base+'% base')+'</em></span><b>Edit →</b></button>').join('')
  const last=$('tracker').selectedIndex
  $('tracker').innerHTML=wallet.map(c=>'<option>'+esc(c.name)+'</option>').join('')||'<option>Add a card first</option>'
  if(last>=0&&last<n)$('tracker').selectedIndex=last
