@@ -1,52 +1,44 @@
 // Scroll film for the trips feature. Structure borrowed from MotionSites' Mossline: fly in, land where the information is.
+// The sun links the pictures: the clouds glide until their sun sits where the painting's sun is, then one fades into the other.
 // Painted trips fill the whole stage. The rest are the app's own Blender renders.
 import {trips,answers} from './answers.js'
 const $=s=>document.querySelector(s)
-const film=$('#trips'),stage=$('.film-stage'),view=$('.view'),cabin=$('.cabin')
+const film=$('#trips'),stage=$('.film-stage')
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
-// Where the opening sits in window.webp, from the app's TripWindow.
-const HOLE={left:.156,right:.796,top:.057,bottom:.702},RATIO=1.42
-const midX=(HOLE.left+HOLE.right)/2,midY=(HOLE.top+HOLE.bottom)/2
-const painted=['tokyo']
-let W=0,H=0,box,s=0,frame=0,last=0,near=false
+// Middle and radius of the sun in each picture, in its own pixels.
+const SKY={x:940,y:389,r:64},painted={tokyo:{x:767,y:354,r:53}}
+const WIDE=1536,TALL=1024,CLOSER=1.36
+let W=0,H=0,s=0,frame=0,last=0,near=false,sun=painted.tokyo
 
 function measure(){
  W=stage.clientWidth;H=stage.clientHeight
- const phone=W<761
- const height=phone?Math.min(H*.86,W*1.5):Math.min(H*1.16,W*.86)
- const width=height/RATIO
- const cx=phone?W/2:W*.7,cy=phone?H*.63:H*.53
- box={width,height,cx,cy,most:1.75*Math.max(W/(width*(HOLE.right-HOLE.left)),H/(height*(HOLE.bottom-HOLE.top)))}
- cabin.style.width=width+'px';cabin.style.height=height+'px'
+ // Laid out whole, not cropped, so there is more sky to show when it glides sideways on a phone.
+ const c=Math.max(W/WIDE,H/TALL),img=parts.aloft.firstElementChild
+ img.style.width=WIDE*c+'px';img.style.left=(W-WIDE*c)*(W<761?.66:.5)+'px';img.style.top=(H-TALL*c)/2+'px'
+}
+// Where a point of a picture lands on screen, once object-fit has cropped it.
+function onScreen(point,across){
+ const c=Math.max(W/WIDE,H/TALL)
+ return {x:(W-WIDE*c)*across+point.x*c,y:(H-TALL*c)/2+point.y*c}
 }
 const show=(el,o,y)=>{el.style.opacity=o;el.style.transform='translate3d(0,'+y+'px,0)';el.style.visibility=o<.01?'hidden':'visible'}
-const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),place:$('.place'),painting:$('.painting'),sun:$('.sun'),back:$('.clouds.back'),front:$('.clouds.front')}
+const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),aloft:$('.aloft'),place:$('.place'),painting:$('.painting')}
 function draw(){
- const zoom=span(s,.35,1.75),scale=box.most**zoom
- const cx=box.cx+(W/2-box.cx)*zoom,cy=box.cy+(H/2-box.cy)*zoom
- const w=box.width*scale,h=box.height*scale
- cabin.style.transform='translate3d('+(cx-w*midX)+'px,'+(cy-h*midY)+'px,0) scale('+scale+')'
- cabin.style.visibility=zoom>=1?'hidden':'visible'
- // A little wider than the opening, so the edge hides under the rim.
- const over=w*.012
- const l=cx-w*(midX-HOLE.left)-over,r=W-(cx+w*(HOLE.right-midX))-over,t=cy-h*(midY-HOLE.top)-over,b=H-(cy+h*(HOLE.bottom-midY))-over
- view.style.clipPath=zoom>=1?'none':'inset('+t+'px '+r+'px '+b+'px '+l+'px round '+w*.24+'px)'
- const rise=span(s,2.05,2.95),day=span(s,2.15,3)
- stage.style.setProperty('--day',day)
- show(parts.one,1-span(s,.35,.8),-60*span(s,.35,.8))
- show(parts.two,span(s,1.45,1.8)*(1-span(s,2.2,2.5)),40*(1-span(s,1.45,1.8))-70*span(s,2.2,2.5))
- show(parts.land,span(s,2.7,3.05),36*(1-span(s,2.7,3.05)))
- parts.land.inert=s<2.8
+ const phone=W<761,from=onScreen(SKY,phone?.66:.5),to=onScreen(sun,phone?.62:.5)
+ const glide=span(s,.1,1.9),settle=span(s,2,2.95),rise=span(s,1.7,2.6)
+ parts.aloft.style.transformOrigin=from.x+'px '+from.y+'px'
+ parts.aloft.style.transform='translate3d('+(to.x-from.x)*glide+'px,'+(to.y-from.y)*glide+'px,0) scale('+(1+(CLOSER-1)*glide)+')'
+ const big=CLOSER*SKY.r/sun.r
+ parts.painting.style.transformOrigin=to.x+'px '+to.y+'px'
+ parts.painting.style.transform='scale('+(big+(1-big)*settle)+')'
+ parts.painting.style.opacity=span(s,1.75,2.3)
  parts.place.style.transform='translate3d(0,'+(1-rise)*H*.95+'px,0) scale('+(.9+.1*rise)+')'
- const isPainted=stage.classList.contains('painted')
- parts.painting.style.opacity=span(s,1.95,2.6)
- parts.sun.style.opacity=isPainted?1-span(s,1.6,2):1
- parts.painting.style.transform='scale('+(1.14-.14*span(s,1.85,3.2))+')'
- parts.sun.style.transform='translate3d(0,'+(-H*.12*span(s,0,1.8)-H*(W<761?.1:.24)*day)+'px,0)'
- parts.back.style.transform='translate3d('+-W*.02*s+'px,'+(H*.16*span(s,1,2.1)+H*.1*rise)+'px,0)'
- parts.front.style.transform='translate3d('+W*.025*(s-3)+'px,'+((1-rise)*H*.55+(isPainted?rise*H*.6:0))+'px,0)'
+ show(parts.one,1-span(s,.4,.8),-60*span(s,.4,.8))
+ show(parts.two,span(s,.95,1.25)*(1-span(s,1.6,1.9)),40*(1-span(s,.95,1.25))-60*span(s,1.6,1.9))
+ show(parts.land,span(s,2.4,2.8),36*(1-span(s,2.4,2.8)))
+ parts.land.inert=s<2.5
 }
 function goal(){return still.matches?4:clamp(-film.getBoundingClientRect().top/H,0,5)}
 function tick(now){
@@ -69,14 +61,14 @@ picks.innerHTML=Object.entries(trips).map(([id,t])=>'<button type="button" data-
 function go(id){
  const t=trips[id]
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
- const paint=painted.includes(id),home=paint?parts.painting:parts.place
+ const paint=id in painted,home=paint?parts.painting:parts.place
  const old=[...parts.place.children,...parts.painting.children]
  const next=document.createElement('div')
  next.className='scene'
- next.innerHTML=paint?'<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">':['dawn','day'].map(k=>'<img class="'+k+'" src="./app/'+id+'_'+k+'.webp" width="810" height="920" alt="" draggable="false">').join('')
+ next.innerHTML=paint?'<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">':'<img src="./app/'+id+'_dawn.webp" width="810" height="920" alt="" draggable="false">'
  home.append(next)
  Promise.all([...next.children].map(i=>i.decode().catch(()=>{}))).then(()=>{
-  next.classList.add('in');stage.classList.toggle('painted',paint);draw()
+  next.classList.add('in');sun=painted[id]||sun;draw()
   setTimeout(()=>old.forEach(e=>e.remove()),still.matches?0:650)
  })
  slip.innerHTML='<div class="slip-top"><b>'+t.name+'</b><span>'+t.month+'</span></div><strong>'+t.toGo+'</strong><div class="bar" style="--share:'+t.share+'%"><i></i></div><p>Your points cover '+t.covers+' of '+t.bill+'</p><p class="'+(t.late?'late':'ok')+'">'+t.when+'</p>'
