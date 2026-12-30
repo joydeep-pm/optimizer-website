@@ -1,0 +1,10 @@
+/* One card, one shape, everywhere. The metal is a render; only the words are drawn here. */
+.plate{position:absolute;inset:0;display:block;container-type:inline-size;border-radius:4.1% / 6.5%;overflow:hidden;color:#fff;text-align:left;box-shadow:0 1px 0 #ffffff40 inset}
+.plate img{display:block;width:100%;height:100%;object-fit:fill}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,#fff3 47%,#fff0 60%) var(--light,62%) 0/260% 100%;mix-blend-mode:screen;pointer-events:none}
+.plate b,.plate i{position:absolute;left:8.6%;font-family:'Instrument Sans',Arial,sans-serif;font-style:normal;text-shadow:0 .25cqw .5cqw #000a;max-width:84%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.plate b{bottom:8.5%;font-size:7.8cqw;font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.plate i{bottom:24%;font-size:3.9cqw;font-weight:500;letter-spacing:.01em;opacity:.86;line-height:1.2}
+.swatch{width:61px;height:39px;border-radius:4px;overflow:hidden;flex:none;box-shadow:0 2px 5px #30150240}
+.swatch img{display:block;width:100%;height:100%}
+.row .swatch{flex:none}

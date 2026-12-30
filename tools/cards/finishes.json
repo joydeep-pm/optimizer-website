@@ -1,0 +1,180 @@
+{
+ "defs": {
+  "5b1f3f": {
+   "fam": "contour",
+   "base": "#8C0D42",
+   "name": "atlas"
+  },
+  "3a1530": {
+   "fam": "gem",
+   "base": "#4C133D",
+   "name": "magnus"
+  },
+  "33404f": {
+   "fam": "steel",
+   "base": "#44576D",
+   "name": "ace"
+  },
+  "26282d": {
+   "fam": "steel",
+   "base": "#383B42",
+   "name": "infinia"
+  },
+  "1f2a33": {
+   "fam": "steel",
+   "base": "#2B3C4A",
+   "name": "diners"
+  },
+  "54401f": {
+   "fam": "contour",
+   "base": "#684A1A",
+   "name": "regalia"
+  },
+  "16406b": {
+   "fam": "wave",
+   "base": "#0E50B2",
+   "name": "millennia"
+  },
+  "7d3310": {
+   "fam": "wave",
+   "base": "#932F00",
+   "name": "swiggy"
+  },
+  "4a2470": {
+   "fam": "gem",
+   "base": "#501A85",
+   "name": "tata neu"
+  },
+  "23303d": {
+   "fam": "steel",
+   "base": "#304356",
+   "name": "amazon"
+  },
+  "1b3f8b": {
+   "fam": "contour",
+   "base": "#08389E",
+   "name": "flipkart"
+  },
+  "1d3557": {
+   "fam": "gem",
+   "base": "#17396B",
+   "name": "sapphiro"
+  },
+  "0f4a3c": {
+   "fam": "gem",
+   "base": "#048A5B",
+   "name": "emeralde"
+  },
+  "2b3a67": {
+   "fam": "wave",
+   "base": "#273C7B",
+   "name": "cashback"
+  },
+  "6b1a3c": {
+   "fam": "contour",
+   "base": "#800E3D",
+   "name": "axis"
+  },
+  "17355f": {
+   "fam": "steel",
+   "base": "#1A4581",
+   "name": "hdfc"
+  },
+  "74331a": {
+   "fam": "contour",
+   "base": "#892E0C",
+   "name": "icici"
+  },
+  "1b4a70": {
+   "fam": "wave",
+   "base": "#0E5085",
+   "name": "sbi"
+  },
+  "1a4f7a": {
+   "fam": "contour",
+   "base": "#0A548F",
+   "name": "american express"
+  },
+  "7a1c22": {
+   "fam": "contour",
+   "base": "#8F0D15",
+   "name": "kotak"
+  },
+  "6e1f2b": {
+   "fam": "contour",
+   "base": "#831425",
+   "name": "idfc"
+  },
+  "5c2a21": {
+   "fam": "contour",
+   "base": "#70281B",
+   "name": "indusind"
+  },
+  "1c4b80": {
+   "fam": "wave",
+   "base": "#0C4D96",
+   "name": "yes"
+  },
+  "5a2c5e": {
+   "fam": "gem",
+   "base": "#6C2A72",
+   "name": "au "
+  },
+  "2a3f72": {
+   "fam": "contour",
+   "base": "#224087",
+   "name": "rbl"
+  },
+  "5f2323": {
+   "fam": "contour",
+   "base": "#731D1D",
+   "name": "hsbc"
+  },
+  "0f4f4f": {
+   "fam": "gem",
+   "base": "#046262",
+   "name": "standard chartered"
+  },
+  "254a7c": {
+   "fam": "gem",
+   "base": "#194C92",
+   "name": "bank of india"
+  },
+  "2f4858": {
+   "fam": "steel",
+   "base": "#3D6178",
+   "name": "rest0"
+  },
+  "3d4a2f": {
+   "fam": "contour",
+   "base": "#4A5D35",
+   "name": "rest1"
+  },
+  "4a3b5c": {
+   "fam": "gem",
+   "base": "#564170",
+   "name": "rest2"
+  },
+  "5a3e2b": {
+   "fam": "contour",
+   "base": "#6E452A",
+   "name": "rest3"
+  },
+  "21504a": {
+   "fam": "gem",
+   "base": "#1E635B",
+   "name": "rest4"
+  },
+  "3b3f54": {
+   "fam": "steel",
+   "base": "#4F5573",
+   "name": "rest5"
+  }
+ },
+ "opt": {
+  "s": 24,
+  "cz": 9.4,
+  "w": 1000,
+  "h": 833
+ }
+}
