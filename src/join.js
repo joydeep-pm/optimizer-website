@@ -1,4 +1,10 @@
 const form=document.getElementById('join'),says=document.getElementById('joinSays'),send=form.querySelector('button')
+// Closed until the service says it can take a sign-up, so nobody meets a form that cannot work.
+fetch('/api/join').then(r=>r.ok?r.json():{}).then(({open})=>{
+ if(open!==true)return
+ form.hidden=false;document.getElementById('soon').hidden=true
+ document.querySelectorAll('[data-join]').forEach(a=>{a.hash='join';a.textContent='Get early access'})
+}).catch(()=>{})
 form.onsubmit=async e=>{
  e.preventDefault()
  if(send.disabled)return

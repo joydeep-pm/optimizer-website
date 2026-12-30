@@ -3,6 +3,11 @@
 const PLACES=['Goa','Tokyo','Paris','Bali','Andaman','Rajasthan','Switzerland','Somewhere else']
 const reply=(status,error)=>Response.json(error?{error}:{ok:true},{status})
 
+/** Tells the page whether to show the form at all. */
+export function GET(){
+ return Response.json({open:Boolean(process.env.RESEND_API_KEY&&process.env.JOIN_TO)},{headers:{'Cache-Control':'no-store'}})
+}
+
 export async function POST(request){
  const from=request.headers.get('origin')
  if(from&&new URL(from).host!==request.headers.get('host'))return reply(403,'Not allowed.')

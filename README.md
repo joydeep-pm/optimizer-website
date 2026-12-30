@@ -26,4 +26,6 @@ The browser calculation is separate from the app and does not sync with it. Sign
 
 ## Sign-ups
 
+Until both settings below exist, the page hides the form and says sign-ups open soon.
+
 The form at the foot of the page posts to `api/join.js`, which emails each sign-up through Resend. It needs two environment variables in Vercel: `RESEND_API_KEY`, and `JOIN_TO` for the address that gets them. Resend's test sender only delivers to the address the Resend account was opened with, so `JOIN_TO` must be that one until a domain is verified.
