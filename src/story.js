@@ -1,6 +1,5 @@
 // Scroll film for the trips feature. Structure borrowed from MotionSites' Mossline: fly in, land where the information is.
 // The sun links the pictures: the clouds glide until their sun sits where the painting's sun is, then one fades into the other.
-// Painted trips fill the whole stage. The rest are the app's own Blender renders.
 import {trips,answers} from './answers.js'
 const $=s=>document.querySelector(s)
 const film=$('#trips'),stage=$('.film-stage')
@@ -8,9 +7,18 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
 // Middle and radius of the sun in each picture, in its own pixels.
-const SKY={x:940,y:389,r:64},painted={tokyo:{x:767,y:354,r:53}}
+const SKY={x:940,y:389,r:64}
+// `phone` is the share of the picture cut from the left on a phone. `tint` is the wash behind white words.
+const painted={
+ tokyo:{phone:.62,sun:{x:767,y:354,r:53}},
+ andaman:{phone:.76,tint:'8 66 128'},
+ bali:{phone:.92,tint:'16 58 32'},
+ paris:{phone:.56,tint:'8 20 48'},
+ rajasthan:{phone:.83,tint:'74 22 14'},
+ switzerland:{phone:.85,tint:'8 46 120'}
+}
 const WIDE=1536,TALL=1024,CLOSER=1.36
-let W=0,H=0,s=0,frame=0,last=0,near=false,sun=painted.tokyo
+let W=0,H=0,s=0,frame=0,last=0,near=false,shown=painted.tokyo
 
 function measure(){
  W=stage.clientWidth;H=stage.clientHeight
@@ -24,17 +32,16 @@ function onScreen(point,across){
  return {x:(W-WIDE*c)*across+point.x*c,y:(H-TALL*c)/2+point.y*c}
 }
 const show=(el,o,y)=>{el.style.opacity=o;el.style.transform='translate3d(0,'+y+'px,0)';el.style.visibility=o<.01?'hidden':'visible'}
-const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),aloft:$('.aloft'),place:$('.place'),painting:$('.painting')}
+const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),aloft:$('.aloft'),painting:$('.painting')}
 function draw(){
- const phone=W<761,from=onScreen(SKY,phone?.66:.5),to=onScreen(sun,phone?.62:.5)
- const glide=span(s,.1,1.9),settle=span(s,2,2.95),rise=span(s,1.7,2.6)
+ const phone=W<761,from=onScreen(SKY,phone?.66:.5),to=shown.sun?onScreen(shown.sun,phone?shown.phone:.5):from
+ const glide=span(s,.1,1.9),settle=span(s,2,2.95)
  parts.aloft.style.transformOrigin=from.x+'px '+from.y+'px'
  parts.aloft.style.transform='translate3d('+(to.x-from.x)*glide+'px,'+(to.y-from.y)*glide+'px,0) scale('+(1+(CLOSER-1)*glide)+')'
- const big=CLOSER*SKY.r/sun.r
+ const big=shown.sun?CLOSER*SKY.r/shown.sun.r:1.3
  parts.painting.style.transformOrigin=to.x+'px '+to.y+'px'
  parts.painting.style.transform='scale('+(big+(1-big)*settle)+')'
  parts.painting.style.opacity=span(s,1.75,2.3)
- parts.place.style.transform='translate3d(0,'+(1-rise)*H*.95+'px,0) scale('+(.9+.1*rise)+')'
  show(parts.one,1-span(s,.4,.8),-60*span(s,.4,.8))
  show(parts.two,span(s,.95,1.25)*(1-span(s,1.6,1.9)),40*(1-span(s,.95,1.25))-60*span(s,1.6,1.9))
  show(parts.land,span(s,2.4,2.8),36*(1-span(s,2.4,2.8)))
@@ -61,14 +68,16 @@ picks.innerHTML=Object.entries(trips).map(([id,t])=>'<button type="button" data-
 function go(id){
  const t=trips[id]
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
- const paint=id in painted,home=paint?parts.painting:parts.place
- const old=[...parts.place.children,...parts.painting.children]
- const next=document.createElement('div')
+ const old=[...parts.painting.children],next=document.createElement('div')
  next.className='scene'
- next.innerHTML=paint?'<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">':'<img src="./app/'+id+'_dawn.webp" width="810" height="920" alt="" draggable="false">'
- home.append(next)
+ next.innerHTML='<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">'
+ next.style.setProperty('--focus',painted[id].phone*100+'%')
+ if(painted[id].tint){next.classList.add('deep');next.style.setProperty('--tint',painted[id].tint)}
+ parts.painting.append(next)
  Promise.all([...next.children].map(i=>i.decode().catch(()=>{}))).then(()=>{
-  next.classList.add('in');sun=painted[id]||sun;draw()
+  // A slower picture must not replace a newer choice.
+  if(picks.querySelector('[aria-pressed=true]').dataset.trip!==id)return next.remove()
+  next.classList.add('in');shown=painted[id];parts.land.classList.toggle('white',!!shown.tint);draw()
   setTimeout(()=>old.forEach(e=>e.remove()),still.matches?0:650)
  })
  slip.innerHTML='<div class="slip-top"><b>'+t.name+'</b><span>'+t.month+'</span></div><strong>'+t.toGo+'</strong><div class="bar" style="--share:'+t.share+'%"><i></i></div><p>Your points cover '+t.covers+' of '+t.bill+'</p><p class="'+(t.late?'late':'ok')+'">'+t.when+'</p>'
