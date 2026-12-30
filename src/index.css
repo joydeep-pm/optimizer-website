@@ -374,7 +374,7 @@
     .card-3d>.card-edge{transform:translateZ(var(--depth));background:linear-gradient(110deg,var(--edge-color),#b0a89a,var(--edge-color))}
     .e1{--depth:1.2px}.e2{--depth:.4px}.e3{--depth:-.4px}.e4{--depth:-1.2px}
     .inspect-scene{max-width:100%;touch-action:pan-y;flex:none}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
 body{overflow-x:clip}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit;color:inherit}
@@ -430,7 +430,7 @@ dialog input{padding:11px 7px}
 .tick input{width:auto;margin:0}
 #error{color:#a73322}
 @media(max-width:900px){
-.nav-links{display:none}.nav{height:64px;padding:0 16px}.nav-cta{font-size:13px;padding:10px 15px}.stage{padding-top:94px}.hero-actions{flex-wrap:wrap;justify-content:center;gap:10px}.hero-actions button{font-size:14px;padding-inline:16px}:root{--card-w:clamp(142px,37vw,215px)}
+.nav{height:64px;padding:0 16px}.nav-cta{font-size:13px;padding:10px 15px}.stage{padding-top:94px}.hero-actions{flex-wrap:wrap;justify-content:center;gap:10px}.hero-actions button{font-size:14px;padding-inline:16px}:root{--card-w:clamp(142px,37vw,215px)}
 .inputs{grid-template-columns:1fr 1fr;gap:10px}.inputs button{grid-column:1/-1}.display{padding:32px 15px 20px;gap:20px}.inspect-scene{width:min(270px,89%)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -449,6 +449,21 @@ dialog input{padding:11px 7px}
 main section{max-width:1480px}
 .nav-links{border:none;background:transparent;box-shadow:none}
 .nav-link{font-size:16px;font-weight:600}
+.nav-cta,.btn-coral,.btn-ghost{min-height:44px;font-size:14px;font-weight:600}
+@media(max-width:900px){
+ .nav-links{padding:0;gap:0}
+ .nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font-size:14px}
+}
+@media(max-width:650px){
+ /* The Try it link and the full CTA go to the same tool. Keep one in the bar. */
+ .nav-cta{display:none}
+ .nav{padding:0 10px;gap:4px}
+ .nav-links{min-width:0;overflow-x:auto}
+ .nav-link{flex:none;white-space:nowrap;font-size:13px;padding:0 6px}
+ .nav-link[href="#wallet"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+ .brand{flex:none;font-size:15px}
+}
+@media(max-width:420px){.brand-mark{display:none}}
 main small{color:var(--ink)}
 main>section>small:before{content:"✦";display:inline-block;color:#f26543;font-size:23px;vertical-align:middle;margin-right:12px}
 #wallet{grid-template-columns:39% 59%;gap:2%}

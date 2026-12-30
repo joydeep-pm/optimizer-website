@@ -33,6 +33,7 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .pay em{display:block;font-style:normal;font-size:13px;color:#5a5f69;white-space:nowrap}
 .pay b{display:block;font-size:17px;font-weight:600;letter-spacing:-.03em;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pay span:last-child b{color:#0b6b45}
+.pay:hover,.pay:active{background:#fff;box-shadow:inset 0 0 0 2px var(--coral),0 18px 44px #02081a66}
 .pay:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.pay b,.pay em{animation:settle .45s cubic-bezier(.22,1,.36,1)}}
 .film .hero-actions .btn-coral{padding:0 24px}
@@ -88,6 +89,7 @@ main .slip p.late{color:#8a5300;font-weight:600}
  .line-one small,.film .line-one p{display:none}
  .line-one h1{font-size:clamp(28px,min(8.5vw,5.4vh),50px)}
  .pay{max-width:none;margin-top:14px;padding:11px 14px;gap:10px;border-radius:14px}
+ .pay b,.pay em{white-space:normal;overflow-wrap:anywhere}
  .pay b{font-size:15.5px}.pay em{font-size:12.5px}
  .film .line-one p{max-width:25em;font-size:15px;line-height:1.4;margin-top:10px}
  .film .hero-actions{margin-top:14px}
@@ -101,5 +103,5 @@ main .slip p.late{color:#8a5300;font-weight:600}
  .picks button{flex:none}
  .film .land .sample{margin-top:6px;font-size:12px}
  .two{grid-template-columns:1fr}
- .held{gap:18px}.held img{height:190px}
+ .held{gap:18px}
 }
