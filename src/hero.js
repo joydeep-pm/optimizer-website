@@ -5,7 +5,7 @@ const cards=[
  {id:'atlas',name:'Atlas',bank:'Axis Bank',cut:'contour',base:'#5a0427',line:'#FFD27A',room:'#4a0d29'},
  {id:'swiggy',name:'Swiggy',bank:'HDFC Bank',cut:'wave',base:'#a83c04',line:'#ffd9b8',room:'#5a2206'},
  {id:'flipkart',name:'Flipkart',bank:'Axis Bank',cut:'contour',base:'#062a78',line:'#ffd98f',room:'#0c2a66'},
- {id:'premier',name:'Premier',bank:'HSBC',cut:'steel',base:'#3a3d45',line:'#e2e6ee',room:'#26282d'}
+ {id:'premier',name:'Premier',bank:'HSBC',cut:'steel',base:'#17191f',line:'#b9c0ce',room:'#26282d'}
 ]
 const pays=[
  {chip:'A flight',ask:'A ₹28,000 flight.',win:'atlas',back:1400,why:'₹560 more than Premier, your next best.'},
@@ -16,8 +16,14 @@ const pays=[
 ]
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 const room=$('#cards'),money=n=>'₹'+n.toLocaleString('en-IN')
-let at=0,stage=null,count=0,trip='Tokyo'
+let at=0,stage=null,count=0,trip={name:'Bali',left:22400}
 
+// What is left of the trip, before this payment and after it.
+function distance(){
+ const p=pays[at],after=Math.max(0,trip.left-p.back)
+ $('#backnote').textContent='closer to '+trip.name
+ $('#left').innerHTML=!trip.left?'Your points already cover '+trip.name+'.':p.back?'<s>'+money(trip.left)+'</s> '+money(after)+' to go':money(trip.left)+' still to go'
+}
 function show(i,first){
  at=i
  const p=pays[i],c=cards.find(x=>x.id===p.win)
@@ -28,7 +34,7 @@ function show(i,first){
  text.innerHTML='<span class="ask-line">'+p.ask+'</span><span class="win-line">'+(c?'Pay with '+c.name+'.':'None of these.')+'</span>'
  $('#why').textContent=p.why
  const out=$('#back'),from=performance.now(),id=++count
- $('#backnote').textContent='closer to '+trip
+ distance()
  const step=now=>{
   if(id!==count)return
   const t=still.matches||first?1:Math.min(1,(now-from-250)/750)
@@ -47,7 +53,7 @@ let timer=0,shown=1
 const stop=()=>{clearInterval(timer);timer=0}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i)}}
 show(0,true)
-addEventListener('trip',e=>{trip=e.detail;$('#backnote').textContent='closer to '+trip})
+addEventListener('trip',e=>{trip=e.detail;distance()})
 function play(){
  if(still.matches)return
  timer=setInterval(()=>{

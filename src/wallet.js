@@ -112,8 +112,8 @@ function score(c,i,j=channel()){
  return {c,i,pct,earned,award,fee,skip:r.exclude||pct===null,net:Math.round(100*(earned+award-fee))/100}
 }
 const rank=j=>wallet.map((c,i)=>score(c,i,j)).filter(a=>!a.skip).sort((a,b)=>b.net-a.net)
-let lastWin='',trip='Tokyo'
-addEventListener('trip',e=>{trip=e.detail;const t=document.querySelector('.closer');if(t)t.textContent='closer to '+trip})
+let lastWin='',trip='Bali'
+addEventListener('trip',e=>{trip=e.detail.name;const t=document.querySelector('.closer');if(t)t.textContent='closer to '+trip})
 function calculate(){
  track()
  const out=$('results'),valid=$('amount').validity.valid,ranked=valid?rank():[],top=ranked[0]

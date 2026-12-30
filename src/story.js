@@ -70,7 +70,7 @@ function go(id){
  const t=trips[id]
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
  $('.line-two p').textContent=t.toGo==='Points enough'?'Points enough. Go.':t.toGo.replace(' to go','')+' away.'
- dispatchEvent(new CustomEvent('trip',{detail:t.name}))
+ dispatchEvent(new CustomEvent('trip',{detail:t}))
  const old=[...parts.place.children]
  const next=document.createElement('div')
  next.className='scene'
@@ -83,7 +83,7 @@ function go(id){
  slip.innerHTML='<div class="slip-top"><b>'+t.name+'</b><span>'+t.month+'</span></div><strong>'+t.toGo+'</strong><div class="bar" style="--share:'+t.share+'%"><i></i></div><p>Your points cover '+t.covers+' of '+t.bill+'</p><p class="'+(t.late?'late':'ok')+'">'+t.when+'</p>'
 }
 picks.onclick=e=>{const b=e.target.closest('[data-trip]');if(b)go(b.dataset.trip)}
-go('tokyo')
+go('bali')
 reset()
 // The shade goes up when the page opens at the top.
 const shade=$('.shade')

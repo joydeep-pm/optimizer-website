@@ -6,12 +6,12 @@ const HDFC='https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-bank
 const SBI='https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf'
 
 export const trips={
- tokyo:{name:'Tokyo',month:'October 2027',bill:'₹1,04,000',covers:'₹61,600',share:59,toGo:'42,400 points to go',when:'On track. As you spend now, you get there in September 2027.'},
- andaman:{name:'Andaman',month:'May 2027',bill:'₹80,000',covers:'₹61,600',share:77,toGo:'18,400 points to go',when:'On track. As you spend now, you get there in April 2027.'},
- bali:{name:'Bali',month:'August 2027',bill:'₹84,000',covers:'₹61,600',share:73,toGo:'22,400 points to go',when:'On track. As you spend now, you get there in May 2027.'},
- paris:{name:'Paris',month:'June 2027',bill:'₹1,46,000',covers:'₹61,600',share:42,toGo:'84,400 points to go',when:'As you spend now, you get there in May 2028, 11 months after you travel.',late:true},
- rajasthan:{name:'Rajasthan',month:'February 2027',bill:'₹52,000',covers:'₹52,000',share:100,toGo:'Points enough',when:'Your points cover the flights and hotels.'},
- switzerland:{name:'Switzerland',month:'May 2028',bill:'₹1,50,000',covers:'₹61,600',share:41,toGo:'88,400 points to go',when:'To make it in time, earn about 5,600 points a month. You earn about 5,200.',late:true}
+ bali:{left:22400,name:'Bali',month:'August 2027',bill:'₹84,000',covers:'₹61,600',share:73,toGo:'22,400 points to go',when:'On track. As you spend now, you get there in May 2027.'},
+ tokyo:{left:42400,name:'Tokyo',month:'October 2027',bill:'₹1,04,000',covers:'₹61,600',share:59,toGo:'42,400 points to go',when:'On track. As you spend now, you get there in September 2027.'},
+ andaman:{left:18400,name:'Andaman',month:'May 2027',bill:'₹80,000',covers:'₹61,600',share:77,toGo:'18,400 points to go',when:'On track. As you spend now, you get there in April 2027.'},
+ paris:{left:84400,name:'Paris',month:'June 2027',bill:'₹1,46,000',covers:'₹61,600',share:42,toGo:'84,400 points to go',when:'As you spend now, you get there in May 2028, 11 months after you travel.',late:true},
+ rajasthan:{left:0,name:'Rajasthan',month:'February 2027',bill:'₹52,000',covers:'₹52,000',share:100,toGo:'Points enough',when:'Your points cover the flights and hotels.'},
+ switzerland:{left:88400,name:'Switzerland',month:'May 2028',bill:'₹1,50,000',covers:'₹61,600',share:41,toGo:'88,400 points to go',when:'To make it in time, earn about 5,600 points a month. You earn about 5,200.',late:true}
 }
 
 const ATLAS={bank:'Axis Bank',name:'Atlas'},PREMIER={bank:'HSBC',name:'HSBC Premier'}

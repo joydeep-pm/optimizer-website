@@ -44,6 +44,8 @@ button{background:none;border:0;cursor:pointer}
 .back{margin-top:clamp(20px,3.4vh,34px)}
 .back b{font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;color:#fff}
 .back span{font-size:clamp(18px,1.5vw,22px);color:#fff}
+.left{font-size:clamp(17px,1.35vw,20px);color:#fff!important;margin:2px 0 12px}
+.left s{color:#ffffff80;text-decoration-thickness:1.5px;margin-right:.3em}
 .why{margin-top:4px}
 .room-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:center;gap:24px}
 .room-foot p{font-size:14px;color:#ffffffa8;text-align:right}
