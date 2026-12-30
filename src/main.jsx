@@ -199,51 +199,6 @@ function roll(value){
 }
 
 $('closing').innerHTML=[[58,-1,1],[8,1,1],[99,0,0]].map(([i,o,d])=>'<span style="--o:'+o+';--d:'+d+'">'+cardFace(fromCatalog(i))+'</span>').join('')
-const featured=[99,58,94,40,103,173]
-featured.forEach((i,n)=>{
- const c=fromCatalog(i)
- const b=document.createElement('button')
- b.className='card-slot interactive'
- b.style.cssText='--off:'+(n-2.5)+';--dist:'+Math.abs(n-2.5)+';--delay:'+(n*.065)+'s;z-index:'+(5+n)+';--col:'+(n%3-1)+';--side:'+Math.abs(n%3-1)
- b.setAttribute('aria-label','Add '+c.name)
- b.innerHTML='<div class="card-hover-wrap">'+createCard3DMarkup(cardView(c,'Add to wallet'))+'</div>'
- b.onclick=()=>add(c)
- $('cards-world').append(b)
-})
-// Damped lift inspired by MotionSites' Folio bookshelf.
-function wave(world){
- const cards=Array.from(world.children,b=>({b,y:0,v:0}))
- let point=null,key=null,frame=0,last=0
- function tick(now){
-  frame=0
-  const dt=Math.min(.05,(now-last)/1000)/4
-  last=now
-  let busy=false
-  const boxes=cards.map(({b})=>b.getBoundingClientRect())
-  cards.forEach((p,i)=>{
-   const r=boxes[i],dx=point?(point.x-r.left-r.width/2)/r.width:0,dy=point?(point.y-r.top-r.height/2)/r.height:0
-   const aim=quiet.matches?0:key?Number(key===p.b):point?Math.exp(-3*dx*dx-.9*dy*dy):0
-   for(let s=0;s<4;s++){p.v+=((aim-p.y)*70-p.v*12.5)*dt;p.y+=p.v*dt}
-   if(Math.abs(p.v)+Math.abs(p.y-aim)>.002)busy=true
-   else {p.y=aim;p.v=0}
-   const wrap=p.b.firstElementChild
-   wrap.style.transform='translate3d(0,'+(-28*p.y)+'%,'+42*p.y+'px) rotateX('+(-12*p.y-p.v*.69)+'deg) rotateY('+(-dx*p.y*23)+'deg) rotateZ('+(-(i-2.5)*5*p.y)+'deg)'
-   wrap.style.setProperty('--light',(60-35*p.y+dx*40*p.y)+'%')
-  })
-  if(busy)frame=requestAnimationFrame(tick)
- }
- function start(){if(!frame){last=performance.now()-16;frame=requestAnimationFrame(tick)}}
- let origin
- world.onpointerdown=e=>{origin=e.clientX;world.onpointermove(e)}
- world.addEventListener('click',e=>{if(e.detail&&Math.abs(e.clientX-origin)>15)e.stopPropagation()},true)
- world.onpointermove=e=>{key=null;point={x:e.clientX,y:e.clientY};start()}
- world.onpointercancel=world.onpointerleave=()=>{point=null;start()}
- world.onpointerup=e=>{if(e.pointerType!=='mouse')world.onpointerleave()}
- world.onfocusin=e=>{if(e.target.matches(':focus-visible')){key=e.target;start()}}
- world.onfocusout=()=>{key=null;start()}
- quiet.addEventListener('change',start)
-}
-wave($('cards-world'))
 $('hero-try-btn').onclick=()=>{location.hash='wallet';$('query').focus({preventScroll:true})}
 function useSample(){
  sample=!sample
@@ -383,4 +338,4 @@ render()
 const highlight=new IntersectionObserver(rows=>{
  for(const row of rows)if(row.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('current',a.hash==='#'+row.target.id))
 },{rootMargin:'-26% 0px -54% 0px'})
-document.querySelectorAll('main section,#story').forEach(s=>highlight.observe(s))
+document.querySelectorAll('main section').forEach(s=>highlight.observe(s))

@@ -755,12 +755,7 @@ button{border:none;background:none}
 [hidden]{display:none!important}
 .nav{background:linear-gradient(var(--bg),#f4efeadb);backdrop-filter:blur(14px)}
 .nav-cta,.btn-coral,.btn-ghost{display:inline-flex;align-items:center;justify-content:center}
-#story,.stage{height:auto;position:relative}
 .stage{padding-top:112px;display:flex;align-items:center;flex-direction:column}
-.hero-layer,.hero-hint,.cards-world{position:relative;inset:auto;transform:none}
-.hero-line-inner,.hero-eyebrow,.hero-sub,.hero-actions{transform:none;opacity:1}
-.hero-hint{order:3;margin:0 auto 46px}
-.cards-world{width:100%;height:clamp(280px,24vw,385px);margin-top:30px}
 .card-slot{left:50%;top:39%;transform:translate3d(calc(var(--off)*min(12.2vw,178px)),calc(var(--dist)*18px),calc(var(--dist)*-18px)) rotateZ(calc(var(--off)*6deg)) rotateY(calc(var(--off)*-7deg)) rotateX(9deg);animation:deal .72s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--delay);text-align:left}
 @keyframes deal{from{translate:0 150px;opacity:0}}
 .card-slot .card-face{padding:10px 12px}
@@ -942,14 +937,12 @@ dialog .inspect-scene{margin:14px auto;width:min(215px,82%)}
 /* Engraved metal, shared across every scale */
 .card-3d .front{padding:0;background:none;overflow:visible;box-shadow:none}
 .front:before,.reader .rig:after{display:none}
-.cards-world{pointer-events:auto;touch-action:pan-y;isolation:isolate}
 .card-slot{--card-w:clamp(165px,20vw,307px);--card-h:calc(var(--card-w)*.632);padding:0;top:42%;animation-duration:.53s;transform:translate3d(calc(var(--off)*min(13.9vw,204px)),calc(var(--dist)*21px),calc(var(--dist)*-18px)) rotateZ(calc(var(--off)*7deg)) rotateY(calc(var(--off)*-6deg)) rotateX(13deg)}
 .card-slot .card-hover-wrap{transition:none;pointer-events:none}
 .card-slot .card-edge.e4{box-shadow:0 18px 23px -7px #33190166,0 36px 50px -16px #5c2a0d55}
 @keyframes deal{from{translate:0 65px;rotate:x -30deg;opacity:.45}}
 @media(max-width:760px){
 .card-slot{--card-w:clamp(110px,30vw,200px);top:39%;transform:translate3d(calc(var(--off)*12.65vw),calc(var(--dist)*13px),calc(var(--dist)*-9px)) rotateZ(calc(var(--off)*8deg)) rotateY(calc(var(--off)*-7deg)) rotateX(13deg)}
-.cards-world{margin-top:18px;height:clamp(172px,40vw,285px)}
 }
 .reader .model{aspect-ratio:1.53}
 .reader .feed{transform-style:flat}
@@ -970,7 +963,6 @@ dialog .inspect-scene{margin:14px auto;width:min(215px,82%)}
 .stand:before{bottom:7.5%;box-shadow:0 .9cqw 1.6cqw #3a200cb5}
 [data-count="1"] .rank0{scale:1.13;transform-origin:50% 90%}
 @media(max-width:760px){
-.cards-world{height:min(63vw,390px);margin:26px 0 12px}
 .card-slot{--card-w:min(37vw,221px);top:26%;transform:translate3d(calc(var(--col)*min(27vw,164px)),calc(var(--side)*2vw),0) rotateZ(calc(var(--col)*9deg)) rotateY(calc(var(--col)*-7deg)) rotateX(11deg)}
 .card-slot:nth-child(n+4){top:66%}
 }

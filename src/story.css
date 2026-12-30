@@ -21,9 +21,16 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .film .white .picks button:not([aria-pressed=true]):hover{background:#0d121ce0}
 .film h2{margin:0;letter-spacing:-.05em}
 .film .line{pointer-events:none;will-change:transform,opacity}
-.line-one,.line-two{display:flex;align-items:center;padding-left:max(5vw,calc(50vw - 670px));color:#fff}
-.line-one h2,.line-two h2{font-size:clamp(40px,4.7vw,76px);line-height:1.02;max-width:8em}
-.line-one i,.line-two i{display:block}
+.line-one,.line-two{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:max(5vw,calc(50vw - 670px));color:#fff}
+.film h1{margin:0;letter-spacing:-.05em;font-weight:600}
+.line-one h1,.line-two h2{font-size:clamp(40px,4.7vw,76px);line-height:1.02;max-width:8.4em}
+.film .line-one{pointer-events:auto}
+.line-one small{font-family:inherit;font-size:15px;letter-spacing:0;color:#ffffffd1;margin-bottom:18px}
+.film .line-one p{color:#ffffffe0;max-width:min(25em,36vw);margin:20px 0 0;font-size:17px;line-height:1.45}
+.film .hero-actions{opacity:1;transform:none;transition:none;display:flex;gap:10px;margin-top:26px;justify-content:flex-start}
+.film .btn-ghost{background:#ffffff1a;color:#fff;border-color:#ffffff4d}
+.film .btn-ghost:hover{background:#ffffff2e}
+.line-one h1 i,.line-two i{display:block}
 .film .land{right:auto;width:min(41vw,540px);margin-left:max(5vw,calc(50vw - 670px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:64px;will-change:transform,opacity}
 .land h2{font-size:clamp(38px,4.7vw,72px);line-height:.98}
 .land h2 i{display:block}
@@ -107,8 +114,7 @@ main .tell.ledge p{color:#2d3438}
  @keyframes settle{from{opacity:0;translate:0 14px}}
 }
 @media(prefers-reduced-motion:reduce){
- main section.film{height:auto}
- .film-stage{position:relative}
+ main section.film{height:200vh}
 }
 @media(min-width:761px) and (max-height:800px){
  .film .land{padding-top:76px}
@@ -131,8 +137,11 @@ main .tell.ledge p{color:#2d3438}
  .painting .scene img{object-position:var(--focus) 50%;top:var(--drop,0)}
  .cabin::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - var(--top) - var(--fade));height:200vh;z-index:1;background:linear-gradient(#0b1f45 calc(100% - var(--fade)),#0b1f4500)}
  .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(var(--tint,250 241 226)) 12.2%,rgb(var(--tint,250 241 226)/.72) 25%,transparent 39%,transparent 78%,rgb(var(--tint,250 241 226)/.88) 93%)}
- .line-one,.line-two{align-items:flex-start;padding:max(86px,10.5vh) 20px 0}
- .line-one h2,.line-two h2{font-size:clamp(34px,10.4vw,46px)}
+ .line-one,.line-two{justify-content:flex-start;padding:max(80px,9.5vh) 20px 0}
+ .line-one h1,.line-two h2{font-size:clamp(32px,min(10.4vw,5.6vh),50px)}
+ .line-one small{display:none}
+ .film .line-one p{max-width:25em;font-size:15px;line-height:1.4;margin-top:10px}
+ .film .hero-actions{margin-top:14px}
  .film .land{width:auto;right:0;margin:0;padding:80px 18px 16px;justify-content:flex-start}
  .land h2{font-size:clamp(33px,9.6vw,42px)}
  .film .land>p{font-size:14.5px;line-height:1.4;margin:8px 0 0}

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/index.css"><link rel="stylesheet" href="/src/cards.css"><link rel="stylesheet" href="/src/story.css"></head><body>  <!-- FIXED NAV -->
   <nav class="nav" id="nav">
-    <a class="brand" href="#story">
+    <a class="brand" href="#trips">
       <span class="brand-mark" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <rect x="2" y="3.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
@@ -22,48 +22,13 @@
       <span>aash labs<span class="brand-dot">.</span></span>
     </a>
 
-<div class="nav-links"><a class="nav-link" href="#trips">Trips</a><a class="nav-link" href="#answers">Questions</a><a class="nav-link" href="#compare">Compare</a><a class="nav-link" href="#goals">Milestones</a><a class="nav-link" href="#privacy">Privacy</a></div><a class="nav-cta" href="#wallet" id="count">Build my wallet →</a></nav>  <!-- PINNED SCROLL STORY -->
-  <section id="story">
-    <div class="stage" id="stage">
-
-      <!-- LAYER 1: HERO COPY -->
-      <header class="hero-layer" id="hero-layer">
-        <div class="hero-eyebrow" id="hero-eyebrow">
-                    <span>Card Co-Pilot · by Aash Labs</span>
-        </div>
-
-        <h1 class="hero-headline">
-          <span class="hero-line"><span class="hero-line-inner" id="hl-1">Know the winning card</span></span>
-          <span class="hero-line"><span class="hero-line-inner" id="hl-2">before you <span class="serif-italic">tap pay.</span></span></span>
-        </h1>
-
-        <p class="hero-sub" id="hero-sub">
-          Compare the cards you own, right here in the browser. The app takes it further: trips, perks, and what the bank changed.
-        </p>
-
-        <div class="hero-actions" id="hero-actions">
-          <button class="btn-coral" id="hero-try-btn">
-            <span>Build my wallet</span>
-            <span class="btn-coral-icon" aria-hidden="true">↓</span>
-          </button>
-          <button class="btn-ghost" id="hero-beta-btn">Try a sample</button>
-        </div>
-      </header>
-
-      <div class="hero-hint" id="hero-hint">
-        <span class="hero-hint-dot"></span>
-        <span>Tap any card to add it to your wallet</span>
-      </div>
-
-      <!-- LAYER 2: 3D METALLIC CARDS WORLD (VISIBLE ABOVE THE FOLD) -->
-      <div class="cards-world" id="cards-world"></div>
-
-</div></section><main>
+<div class="nav-links"><a class="nav-link" href="#trips">Trips</a><a class="nav-link" href="#answers">Questions</a><a class="nav-link" href="#compare">Compare</a><a class="nav-link" href="#goals">Milestones</a><a class="nav-link" href="#privacy">Privacy</a></div><a class="nav-cta" href="#wallet" id="count">Build my wallet →</a></nav>
+<main>
 <section id="trips" class="film" aria-label="Trips"><div class="film-stage">
 <div class="aloft" aria-hidden="true"><img src="./trips/clouds.webp" width="1536" height="1024" alt=""></div><div class="painting" aria-hidden="true"></div>
 <div class="cabin" aria-hidden="true"><img src="./trips/cabin.webp" width="1536" height="1024" alt=""></div>
-<div class="line line-one"><h2>Groceries. Dinner. <i>A pair of school shoes.</i></h2></div>
-<div class="line line-two"><h2>Then a <i>window seat.</i></h2></div>
+<header class="line line-one"><small>Card Co-Pilot by Aash Labs</small><h1>Your groceries are <i>going to Tokyo.</i></h1><p>See which card earns most on each payment, and when your points reach the trip.</p><div class="hero-actions"><button class="btn-coral" id="hero-try-btn"><span>Build my wallet</span><span class="btn-coral-icon" aria-hidden="true">↓</span></button><button class="btn-ghost" id="hero-beta-btn">Try a sample</button></div></header>
+<div class="line line-two"><h2>Take the <i>window seat.</i></h2></div>
 <div class="land"><h2>How many points. <i>Which month.</i></h2><p>Name the trip. The app counts what your points cover, how fast you earn, and when you get there.</p>
 <div class="slip" aria-live="polite"></div><div class="picks" role="group" aria-label="Choose a trip"></div><p class="sample">Example: 61,600 HSBC Premier points, earning 5,200 a month. Fares and hotels are made up.</p></div>
 </div></section>

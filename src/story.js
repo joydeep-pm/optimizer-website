@@ -27,8 +27,8 @@ function measure(){
  lay(parts.aloft.firstElementChild,cover,left,top)
  plane={x:left+PLANE.x*cover,y:top+PLANE.y*cover}
  // On a phone the cabin is smaller and sits at the foot of the screen, with plain wall above it for the words.
- const c=phone?Math.max(W*.8/HOLE.w,H*.68/TALL):cover
- const x=phone?W/2-HOLE.x*c:left,y=phone?H-TALL*c:top
+ const c=phone?Math.max(W/WIDE,H*.56/TALL):cover
+ const x=phone?Math.max(W/2-HOLE.x*c,W-WIDE*c):left,y=phone?H-TALL*c:top
  lay(parts.cabin.firstElementChild,c,x,y)
  parts.cabin.style.setProperty('--top',y+'px');parts.cabin.style.setProperty('--fade',TALL*c*.07+'px')
  hole={x:x+HOLE.x*c,y:y+HOLE.y*c}
@@ -48,11 +48,13 @@ function draw(){
  parts.painting.style.opacity=span(s,2.45,2.95)
  parts.painting.style.transform='scale('+(1+.05*span(s,2.45,3.6))+')'
  show(parts.one,1-span(s,.3,.5),-40*span(s,.3,.5))
+ parts.one.inert=s>.4
  show(parts.two,span(s,.5,.72)*(1-span(s,1.2,1.45)),40*(1-span(s,.5,.72))-50*span(s,1.2,1.45))
  show(parts.land,span(s,2.85,3.2),36*(1-span(s,2.85,3.2)))
  parts.land.inert=s<2.95
 }
-function goal(){return still.matches?4:clamp(-film.getBoundingClientRect().top/H,0,5)}
+// With animations turned off there is no flight: the cabin, then the place.
+function goal(){return still.matches?(film.getBoundingClientRect().top<-H*.35?4:0):clamp(-film.getBoundingClientRect().top/H,0,5)}
 function tick(now){
  frame=0
  const dt=Math.min(60,now-last);last=now
