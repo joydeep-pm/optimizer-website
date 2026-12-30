@@ -3,67 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Card Co-Pilot: the trip you want, from what you already spend</title>
+  <title>Card Co-Pilot by Aash Labs: which card, which trip, which perk</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316171B'/%3E%3Crect x='7' y='10' width='18' height='13' rx='3' fill='none' stroke='%23FAF8F5' stroke-width='2'/%3E%3Ccircle cx='20.5' cy='18.5' r='1.8' fill='%23FA7F62'/%3E%3C/svg%3E" />
-  <meta name="description" content="Card Co-Pilot turns everyday spending into the trip you want. It counts your points, says which card gets you there sooner, and gives you the month you arrive." />
-  <meta name="theme-color" content="#cdcfce" />
-  <link rel="preload" href="/fonts/satoshi-bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/app/window.webp" as="image" />
+  <meta name="description" content="For people with more than one Indian credit card. Which card to pay with, how far your points are from the next trip, and what the bank changed." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/site.css"><link rel="stylesheet" href="/src/story.css"><link rel="stylesheet" href="/src/wallet.css">
-</head>
-<body>
-<nav class="nav" aria-label="Main"><a class="brand" href="#trips">Card Co-Pilot</a>
-<div class="nav-links"><a href="#trips">Trips</a><a href="#cards">Cards</a><a href="#answers">On the way</a><a href="#wallet">Your cards</a><a href="#privacy">Privacy</a></div>
-<a class="nav-cta" href="#wallet" id="count">Try your cards</a></nav>
-<main>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/index.css"><link rel="stylesheet" href="/src/cards.css"><link rel="stylesheet" href="/src/story.css"></head><body>  <!-- FIXED NAV -->
+  <nav class="nav" id="nav">
+    <a class="brand" href="#story">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="3.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2 6.8h12" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="11" cy="9.8" r="1.1" fill="#FA7F62"/>
+        </svg>
+      </span>
+      <span>aash labs<span class="brand-dot">.</span></span>
+    </a>
+
+<div class="nav-links"><a class="nav-link" href="#trips">Trips</a><a class="nav-link" href="#answers">Questions</a><a class="nav-link" href="#compare">Compare</a><a class="nav-link" href="#goals">Milestones</a><a class="nav-link" href="#privacy">Privacy</a></div><a class="nav-cta" href="#wallet" id="count">Build my wallet →</a></nav>  <!-- PINNED SCROLL STORY -->
+  <section id="story">
+    <div class="stage" id="stage">
+
+      <!-- LAYER 1: HERO COPY -->
+      <header class="hero-layer" id="hero-layer">
+        <div class="hero-eyebrow" id="hero-eyebrow">
+                    <span>Card Co-Pilot · by Aash Labs</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="hero-line"><span class="hero-line-inner" id="hl-1">Know the winning card</span></span>
+          <span class="hero-line"><span class="hero-line-inner" id="hl-2">before you <span class="serif-italic">tap pay.</span></span></span>
+        </h1>
+
+        <p class="hero-sub" id="hero-sub">
+          Compare the cards you own, right here in the browser. The app takes it further: trips, perks, and what the bank changed.
+        </p>
+
+        <div class="hero-actions" id="hero-actions">
+          <button class="btn-coral" id="hero-try-btn">
+            <span>Build my wallet</span>
+            <span class="btn-coral-icon" aria-hidden="true">↓</span>
+          </button>
+          <button class="btn-ghost" id="hero-beta-btn">Try a sample</button>
+        </div>
+      </header>
+
+      <div class="hero-hint" id="hero-hint">
+        <span class="hero-hint-dot"></span>
+        <span>Tap any card to add it to your wallet</span>
+      </div>
+
+      <!-- LAYER 2: 3D METALLIC CARDS WORLD (VISIBLE ABOVE THE FOLD) -->
+      <div class="cards-world" id="cards-world"></div>
+
+</div></section><main>
 <section id="trips" class="film" aria-label="Trips"><div class="film-stage">
 <div class="view" aria-hidden="true"><div class="sky"></div><div class="sky day"></div>
 <div class="sun"><img src="./app/sun.webp" alt=""><img class="day" src="./app/sun_day.webp" alt=""></div>
 <div class="clouds back"><img src="./app/clouds_dawn.webp" width="720" height="979" alt=""><img class="day" src="./app/clouds_day.webp" width="720" height="979" alt=""></div>
 <div class="place"></div>
-<div class="clouds front"><img src="./app/clouds_dawn.webp" width="720" height="979" alt=""><img class="day" src="./app/clouds_day.webp" width="720" height="979" alt=""></div>
-<div class="shade"></div></div>
+<div class="clouds front"><img src="./app/clouds_dawn.webp" width="720" height="979" alt=""><img class="day" src="./app/clouds_day.webp" width="720" height="979" alt=""></div></div>
 <div class="cabin" aria-hidden="true"><img src="./app/window.webp" width="1080" height="1534" alt=""></div>
-<div class="line line-one"><div><h1><span class="rise"><span>Dinner tonight.</span></span> <span class="rise"><span>Bali in August.</span></span></h1><p>Card Co-Pilot turns what you already spend into the trip you keep talking about.</p><a class="button" href="#land">Pick your trip</a></div></div>
-<div class="line line-two"><p>22,400 points away.</p></div>
-<div class="land"><h2>Where to?</h2><p>Name the trip. The app counts what your points cover, how fast you earn, and the month you get there.</p>
-<div class="picks" role="group" aria-label="Choose a trip"></div><div class="slip" aria-live="polite"></div><p class="sample">Example: 61,600 HSBC Premier points, earning 5,200 a month. Fares and hotels are made up.</p></div>
-</div><span id="land"></span></section>
-
-<section id="cards" class="room" aria-labelledby="cards-title"><canvas role="img" aria-label="Four metal credit cards. The best one for this payment comes to the front."></canvas><img id="fallback" src="./metal/5b1f3f.webp" width="820" height="517" alt="">
-<div class="room-text"><h2 id="cards-title">Every payment moves you closer. The right card moves you further.</h2>
-<p class="big" id="answer" aria-live="polite"></p>
-<p class="back"><b id="back"></b> <span id="backnote"></span></p><p class="left" id="left"></p><p class="why" id="why"></p></div>
-<div class="room-foot"><div class="chips" id="chips" role="group" aria-label="What are you paying for?"></div>
-<p>One wallet of four cards. Points count as ₹1 each, before any monthly limit.</p></div></section>
-
-<section id="answers"><h2>And on the way there</h2><div id="asks"></div><p class="note">Examples from the app’s own calculations, on made-up balances and prices. Check terms with your bank before you act.</p></section>
-
-<section id="wallet"><div class="wallet-head"><h2>Now with your cards</h2><p>Free, in this browser, no sign-up and no card numbers.</p></div>
-<div class="wallet-bar"><h3 id="total">My wallet</h3><div class="wallet-links"><button class="text" id="sample">See a sample</button><button class="text" id="empty">Clear</button></div></div>
-<div id="owned"></div>
-<div class="finder"><input id="query" type="search" placeholder="Add a card: bank or card name" maxlength="64" aria-label="Find a card" autocomplete="off"><div id="matches"></div><button class="text" id="custom">Card not listed? Add it yourself</button></div>
-<p id="status" role="status"></p>
-<div id="compare" class="result"><div class="sentence"><label for="amount">I’m paying ₹</label><input id="amount" type="number" inputmode="numeric" min="1" max="100000000" step=".01" value="10000" required><label for="channel">by</label><select id="channel"><option value="0">card, online</option><option value="1">card, in a shop</option><option value="2">UPI</option><option value="3">the bank’s portal</option></select></div>
-<div id="results" aria-live="polite"></div>
-<div id="routes" aria-label="Best card by way of paying"></div>
-<details id="math"><summary>How this is worked out</summary><div id="breakdown"></div><p>The payment times the rate, up to the limit left, less any fee, plus a milestone bonus if this payment reaches it. Yearly fees and bank rounding are left out.</p></details></div>
-<div id="goals" class="goal"><div><h3>Milestones</h3><p>Spend enough on one card and the bank adds a bonus or drops the fee.</p><label for="tracker">Card</label><select id="tracker"></select></div><div id="progress"></div></div>
-<p class="note">146 of 247 cards have a base rate, read from bank documents in December 2026. Points take the rupee value the bank gives against the bill, so travel may be worth more. Set UPI and portal rates yourself. Cards are drawn in our own designs, not the bank’s.</p></section>
-
-<section id="privacy"><h2>Your cards stay yours</h2><div class="two">
-<div><h3>On this page</h3><p>Card names, rates and milestones are saved in this browser. The page never asks for a card number, your SMS or a bank login. Use nicknames, and clear the wallet on a shared device.</p><button id="erase" class="text">Clear saved wallet</button></div>
+<div class="line line-one"><h2>Groceries. Dinner. <i>A pair of school shoes.</i></h2></div>
+<div class="line line-two"><h2>Then a <i>window seat.</i></h2></div>
+<div class="land"><h2>How many points. <i>Which month.</i></h2><p>Name the trip. The app counts what your points cover, how fast you earn, and when you get there.</p>
+<div class="slip" aria-live="polite"></div><div class="picks" role="group" aria-label="Choose a trip"></div><p class="sample">Example: 61,600 HSBC Premier points, earning 5,200 a month. Fares and hotels are made up.</p></div>
+</div></section>
+<section id="answers"><h2>Things you ask <i>the night before.</i></h2><div id="asks"></div><p class="note">Examples from the app’s own calculations, on made-up balances and prices. Check terms with your bank before you act.</p></section>
+<section id="wallet" class="pair">
+<div class="walletcopy"><small>TRY IT HERE　 /　 WALLET</small><h2>Your cards.<br><i>Your rules.</i></h2><p>Search by bank or card name. Add as many as you own, including cards missing from the catalogue.</p>
+<button class="text" id="sample">Explore a sample wallet →</button>
+<div class="paper"><div class="between"><h3 id="total">My wallet</h3><button class="text" id="empty">Clear</button></div>
+<input id="query" type="search" placeholder="Search by bank or card name" maxlength="64" aria-label="Find a card" autocomplete="off">
+<div id="matches"></div><button class="text" id="custom">＋ Add a custom card</button><div id="owned"></div>
+<p id="status" role="status"></p><a class="btn-coral" href="#compare">Compare my cards <span class="btn-coral-icon">↓</span></a></div></div><div class="device sorter" id="organizer">
+ <div class="model"><div class="rig"><div class="bodyplate"></div><div class="feed"></div><div class="lip"></div><button class="knob" aria-label="Rotate to next card"></button></div></div>
+ <div class="dial"><button data-turn="-1" aria-label="Previous card">←</button><button class="caption"></button><button data-turn="1" aria-label="Next card">→</button></div></div></section>
+<section id="compare"><small>COMPARE</small><div class="topline"><h2>The winning <i>hand.</i></h2>
+<div class="inputs"><label>Purchase amount · ₹<input id="amount" type="number" min="1" max="100000000" step=".01" value="10000" required></label><label>Payment channel<select id="channel"><option>Direct online</option><option>In store</option><option>UPI</option><option>Bank portal</option></select></label></div></div>
+<div class="board"><div class="device reader" id="dispenser">
+ <div class="model"><div class="rig"><div class="feed"></div></div></div>
+ <div class="dial"><button data-turn="-1" aria-label="Previous card">←</button><button class="caption"></button><button data-turn="1" aria-label="Next card">→</button></div></div><div class="ranking"><div id="results" aria-live="polite"></div><details id="math"><summary>See the maths　↗</summary><div id="breakdown"></div><p>Multiply the purchase by the effective rate, apply the remaining cap, subtract fees and add a qualifying one-time bonus. The comparison assumes the same purchase price. Annual fees, interest and issuer rounding are excluded.</p></details></div></div>
+<div class="between"><small>BY CHANNEL</small><button id="terms" class="text">Edit channel rules</button></div><div id="routes" aria-label="Best result by channel"></div><p class="note">Cards are drawn in our own designs, not the bank’s. 146 of 247 cards have a base rate, read from bank documents in December 2026. Where a bank gives points a rupee value against the bill, that value is used, so travel redemptions may be worth more. Check exclusions with your bank. Set UPI and bank portal rates yourself.</p>
+</section>
+<section id="goals" class="pair"><div><small>MILESTONES</small><h2>How close<br> <i>are you?</i></h2><p>See whether this purchase crosses a reward or fee-waiver threshold. Enter only qualifying spend for the current period.</p></div>
+<div class="paper"><div class="tracked" id="tracked" aria-hidden="true"></div><div id="drums" aria-hidden="true"></div><label>Track a card<select id="tracker"></select></label><div id="progress"></div></div></section>
+<section id="privacy" class="stacked"><div class="head"><h2>Your cards. <i>Your phone.</i></h2><img src="./app/lock.webp" width="391" height="480" alt="" loading="lazy"></div><div class="two">
+<div><h3>On this page</h3><p>Card names, rates and milestones are saved in this browser. The page never asks for a card number, your SMS or a bank login. Use nicknames, and clear the wallet on a shared device.</p><button id="erase" class="text">Clear saved wallet →</button></div>
 <div><h3>In the app</h3><p>Cards, payments, points and trips stay in an encrypted database on your phone. You can use it without an account.</p><p>It can read bank messages from SMS or Gmail, only if you turn that on, and it reads them on the phone. The test version has neither: you type a payment, or add a statement.</p></div></div></section>
 </main>
-<footer><div class="dusk" aria-hidden="true"><img src="./app/clouds_dawn.webp" width="720" height="979" alt="" loading="lazy"></div><div class="last"><h2>You were going to buy dinner anyway.</h2><a class="button light" href="#wallet">Try your cards</a><p>Card Co-Pilot by Aash Labs. The app is in private testing on Android. Sign-ups are not open yet.</p></div></footer>
-<dialog id="editor" aria-labelledby="editTitle"><form id="form"><div class="dialog-head"><h3 id="editTitle">Add card</h3><button type="button" class="close" aria-label="Close">×</button></div>
-<div id="preview"></div><label>Card nickname, no account numbers<input id="nickname" required maxlength="64" autocomplete="off"></label>
-<label>Base reward rate %, online and in shops<input id="base" type="number" step="any" min="0" max="100" placeholder="Unknown"></label>
-<fieldset><legend id="routeName"></legend><div class="inputs"><label>Rate here %<input id="rate" type="number" min="0" max="100" step="any"></label><label>Limit left ₹<input id="cap" type="number" min="0" step=".01" placeholder="No limit"></label><label>Extra fee ₹<input id="fee" type="number" min="0" step=".01" placeholder="0"></label></div>
-<label class="tick"><input type="checkbox" id="exclude"> Earns nothing this way</label></fieldset>
-<details id="milestone"><summary>Milestone or fee waiver</summary><p>Leave this blank if the payment does not count towards it.</p><div class="inputs"><label>Target ₹<input id="target" type="number" min="1" step=".01"></label><label>Spent so far ₹<input id="spent" type="number" min="0" step=".01"></label><label>Worth ₹<input id="bonus" type="number" min="0" step=".01"></label></div></details>
-<p id="error" role="alert"></p><div class="dialog-foot"><button class="button">Save card</button><button type="button" class="text" id="remove">Remove card</button></div></form></dialog>
-<script type="module" src="/src/main.js"></script></body></html>
+<footer><div><small>AASH LABS　 /　 CARD CO-PILOT</small><h2>Ready to <i>compare?</i></h2><a class="btn-coral" href="#wallet">Open my wallet ↑</a><p>The app is in private testing on Android. Sign-ups are not open yet.</p><div class="closing" id="closing" aria-hidden="true"></div></div></footer>
+<dialog id="editor"><form id="form"><div class="between"><h3 id="editTitle">Add card</h3><button type="button" class="close" aria-label="Close">×</button></div>
+<div class="inspect-scene" id="router-scene"><div class="inspect-pivot" id="router-pivot"></div></div><button type="button" id="flip">Flip card ↻</button><label>Card nickname · no account numbers<input id="nickname" required maxlength="64" autocomplete="off"></label>
+<label>Base reward rate % · online and in store<input id="base" type="number" step="any" min="0" max="100" placeholder="Unknown"></label>
+<fieldset><legend id="routeName"></legend><div class="inputs"><label>Override %<input id="rate" type="number" min="0" max="100" step="any"></label><label>Cap left ₹<input id="cap" type="number" min="0" step=".01" placeholder="Unlimited"></label><label>Extra fee ₹<input id="fee" type="number" min="0" step=".01" placeholder="0"></label></div>
+<label class="tick"><input type="checkbox" id="exclude"> Exclude for this channel</label></fieldset>
+<details id="milestone"><summary>Milestone or fee waiver</summary><p>Enter the threshold, prior qualifying spend and cash value of the benefit. Leave blank if this purchase is ineligible.</p><div class="inputs"><label>Target ₹<input id="target" type="number" min="1" step=".01"></label><label>Spent ₹<input id="spent" type="number" min="0" step=".01"></label><label>Benefit ₹<input id="bonus" type="number" min="0" step=".01"></label></div></details>
+<p id="error" role="alert"></p><div class="between"><button class="btn-coral">Save card</button><button type="button" class="text" id="remove">Remove card</button></div></form></dialog>
+<script type="module" src="/src/main.jsx"></script></body></html>
