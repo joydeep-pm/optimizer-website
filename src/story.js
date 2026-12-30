@@ -8,12 +8,12 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
 // In pixels of the 1536 by 1024 pictures: the plane in the clouds, and the opening in the cabin window.
 const WIDE=1536,TALL=1024,PLANE={x:1098,y:387},HOLE={x:1062,y:416,w:548,h:668}
-// `phone` is the share of the picture cut from the left on a phone. `drop` moves it down there, clear of the words. `tint` is the wash behind white words.
+// Give a new picture a new `file` name, or returning visitors keep seeing the old one. `phone` is the share of the picture cut from the left on a phone. `drop` moves it down there, clear of the words. `tint` is the wash behind white words.
 const painted={
- tokyo:{phone:.6,drop:'12%',tint:'25 22 68'},
+ tokyo:{file:'tokyo-lane',phone:.6,drop:'12%',tint:'25 22 68'},
  andaman:{phone:.76,tint:'8 66 128'},
  bali:{phone:.92,tint:'16 58 32'},
- paris:{phone:.84,drop:'12%'},
+ paris:{file:'paris-balcony',phone:.84,drop:'12%'},
  rajasthan:{phone:.83,drop:'12%',tint:'74 22 14'},
  switzerland:{phone:.85,tint:'8 46 120'}
 }
@@ -77,7 +77,7 @@ function go(id){
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
  const old=[...parts.painting.children],next=document.createElement('div')
  next.className='scene'
- next.innerHTML='<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">'
+ next.innerHTML='<img src="./trips/'+(painted[id].file||id)+'.webp" width="1536" height="1024" alt="" draggable="false">'
  next.style.setProperty('--focus',painted[id].phone*100+'%')
  if(painted[id].drop)next.style.setProperty('--drop',painted[id].drop)
  if(painted[id].tint)next.style.setProperty('--tint',painted[id].tint)
