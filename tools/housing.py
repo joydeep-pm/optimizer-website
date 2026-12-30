@@ -1,7 +1,7 @@
 import bpy as b,math as m,mathutils as mu
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
-s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=False
+s.render.engine='CYCLES';s.cycles.samples=64;s.cycles.use_denoising=True
 s.render.resolution_x=1350;s.render.resolution_y=960;s.render.resolution_percentage=100
 s.render.film_transparent=True;s.render.image_settings.color_mode='RGBA'
 s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
@@ -20,8 +20,9 @@ def box(x,y,z,w,d,h,r,a):
  mod=o.modifiers.new('Normals','WEIGHTED_NORMAL')
  return o
 def cyl(x,y,z,r,d,a,rot=(0,m.pi/2,0)):
- b.ops.mesh.primitive_cylinder_add(vertices=80,radius=r,depth=d,location=(x,y,z),rotation=rot);o=b.context.object;o.data.materials.append(a)
- mod=o.modifiers.new('Bevel','BEVEL');mod.width=min(.025,d*.3);mod.segments=3
+ b.ops.mesh.primitive_cylinder_add(vertices=256,radius=r,depth=d,location=(x,y,z),rotation=rot);o=b.context.object;o.data.materials.append(a)
+ for f in o.data.polygons:f.use_smooth=len(f.vertices)==4
+ mod=o.modifiers.new('Bevel','BEVEL');mod.width=min(.03,d*.3);mod.segments=5;mod.harden_normals=True
  return o
 def aim(o,p):o.rotation_euler=(mu.Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
 b.ops.object.camera_add(location=(4.8,-20,8.5));cam=b.context.object;aim(cam,(.16,0,2.28));s.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=8.65
@@ -53,5 +54,5 @@ for typ in ['sorter','reader']:
  else:
   box(-.15,-d/2-.005,.91,2.45,.016,.26,.008,black)
   for i in range(3):box(-1.18+i*.23,-d/2-.019,.91,.145,.02,.06,.008,cream)
- s.render.filepath='/tmp/'+typ+'.png';b.ops.render.render(write_still=True)
+ s.render.filepath=__import__('os').environ.get('OUT','/tmp')+'/'+typ+'.png';b.ops.render.render(write_still=True)
  for obj in set(s.objects)-before:b.data.objects.remove(obj,do_unlink=True)
