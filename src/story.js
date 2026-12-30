@@ -8,12 +8,12 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
 // In pixels of the 1536 by 1024 pictures: the plane in the clouds, and the opening in the cabin window.
 const WIDE=1536,TALL=1024,PLANE={x:1098,y:387},HOLE={x:1062,y:416,w:548,h:668}
-// Give a new picture a new `file` name, or returning visitors keep seeing the old one. `phone` is the share of the picture cut from the left on a phone. `drop` moves it down there, clear of the words. `tint` is the wash behind white words.
+// Give a new picture a new `file` name, or returning visitors keep seeing the old one. `phone` is the share of the picture cut from the left on a phone. `drop` moves it down there, clear of the words. `tint` is the wash behind the words, which are white unless the picture is `light`.
 const painted={
- tokyo:{file:'tokyo-lane',phone:.6,drop:'12%',tint:'25 22 68'},
+ tokyo:{file:'tokyo-fuji',phone:.62,tint:'234 219 222',light:true},
  andaman:{phone:.76,tint:'8 66 128'},
  bali:{phone:.92,tint:'16 58 32'},
- paris:{file:'paris-balcony',phone:.84,drop:'12%'},
+ paris:{file:'paris-balcony',phone:.84,drop:'12%',tint:'250 241 226',light:true},
  rajasthan:{phone:.83,drop:'12%',tint:'74 22 14'},
  switzerland:{phone:.85,tint:'8 46 120'}
 }
@@ -91,12 +91,12 @@ function go(id){
  next.innerHTML='<img src="./trips/'+(painted[id].file||id)+'.webp" width="1536" height="1024" alt="" draggable="false">'
  next.style.setProperty('--focus',painted[id].phone*100+'%')
  if(painted[id].drop)next.style.setProperty('--drop',painted[id].drop)
- if(painted[id].tint)next.style.setProperty('--tint',painted[id].tint)
+ next.style.setProperty('--tint',painted[id].tint)
  parts.painting.append(next)
  Promise.all([...next.children].map(i=>i.decode().catch(()=>{}))).then(()=>{
   // A slower picture must not replace a newer choice.
   if(picks.querySelector('[aria-pressed=true]').dataset.trip!==id)return next.remove()
-  next.classList.add('in');parts.land.classList.toggle('white',!!painted[id].tint)
+  next.classList.add('in');parts.land.classList.toggle('white',!painted[id].light)
   setTimeout(()=>old.forEach(e=>e.remove()),still.matches?0:650)
  })
  slip.innerHTML='<div class="slip-top"><b>'+t.name+'</b><span>'+t.month+'</span></div><strong>'+t.toGo+'</strong><div class="bar" style="--share:'+t.share+'%"><i></i></div><p>Your points cover '+t.covers+' of '+t.bill+'</p><p class="'+(t.late?'late':'ok')+'">'+t.when+'</p>'

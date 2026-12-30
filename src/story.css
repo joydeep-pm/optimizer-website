@@ -13,7 +13,7 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 /* Below the menu bar, so it does not cover the top of a tower. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.painting .scene{top:70px}}
 .painting .scene img{object-fit:cover;object-position:60% 0}
-.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--tint,250 241 226)/.72) 8%,rgb(var(--tint,250 241 226)/.55) 32%,transparent 52%)}
+.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--tint)/.72) 8%,rgb(var(--tint)/.55) 32%,transparent 52%)}
 .film .land h2,.film .land>p{transition:color .5s}
 .film .land.white h2,.film .land.white>p,.film .land.white .sample{color:#fff}
 .film .white .picks [aria-pressed=true]{background:#fff;color:#15171c}
@@ -27,7 +27,7 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .film .line-one{pointer-events:auto}
 .line-one small{font-family:inherit;font-size:15px;letter-spacing:0;color:#ffffffd1;margin-bottom:18px}
 .film .line-one p{color:#ffffffe0;max-width:min(25em,36vw);margin:20px 0 0;font-size:17px;line-height:1.45}
-.line-one h1{font-size:clamp(34px,4.05vw,68px);max-width:none;white-space:nowrap}
+.line-one h1{font-size:clamp(28px,3.55vw,62px);max-width:none;white-space:nowrap}
 .pay{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:16px;width:min(100%,430px);max-width:38vw;margin-top:26px;padding:15px 18px;border-radius:16px;background:#fffaf2;color:#15171c;text-align:left;border:0;cursor:pointer;box-shadow:0 18px 44px #02081a66}
 .pay span{display:block;min-width:0}
 .pay em{display:block;font-style:normal;font-size:13px;color:#5a5f69;white-space:nowrap}
@@ -141,14 +141,14 @@ main .tell.ledge p{color:#2d3438}
  .ask{min-height:64px;font-size:22px}
 }
 @media(max-width:760px){
- .painting .scene{background:rgb(var(--tint,250 241 226))}
+ .painting .scene{background:rgb(var(--tint))}
  .painting .scene img{object-position:var(--focus) 50%;top:var(--drop,0)}
  .cabin::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - var(--top) - var(--fade));height:200vh;z-index:1;background:linear-gradient(#0b1f45 calc(100% - var(--fade)),#0b1f4500)}
- .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(var(--tint,250 241 226)) 12.2%,rgb(var(--tint,250 241 226)/.72) 25%,transparent 39%,transparent 78%,rgb(var(--tint,250 241 226)/.88) 93%)}
+ .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(var(--tint)) 12.2%,rgb(var(--tint)/.72) 25%,transparent 39%,transparent 78%,rgb(var(--tint)/.88) 93%)}
  .line-one,.line-two{justify-content:flex-start;padding:max(80px,9.5vh) 20px 0}
  .line-one h1,.line-two h2{font-size:clamp(32px,min(10.4vw,5.6vh),50px)}
  .line-one small,.film .line-one p{display:none}
- .line-one h1{font-size:clamp(30px,min(9.5vw,5.4vh),50px)}
+ .line-one h1{font-size:clamp(28px,min(8.5vw,5.4vh),50px)}
  .pay{max-width:none;margin-top:14px;padding:11px 14px;gap:10px;border-radius:14px}
  .pay b{font-size:15.5px}.pay em{font-size:12.5px}
  .film .line-one p{max-width:25em;font-size:15px;line-height:1.4;margin-top:10px}
