@@ -152,6 +152,18 @@ document.querySelector('.picks').addEventListener('click',e=>{const b=e.target.c
 document.querySelector('.nav-link[href="#trips"]').onclick=e=>{e.preventDefault();visit()}
 if(['#optimizer','#product','#compare','#goals'].includes(location.hash))location.hash='wallet'
 render()
+$('trip-plan-form').addEventListener('input',()=>{$('trip-plan-result').textContent='Values changed. Select Estimate my date for an updated estimate.'})
+$('trip-plan-form').addEventListener('submit',e=>{
+ e.preventDefault()
+ const goal=+$('trip-goal').value,saved=+$('trip-saved').value,monthly=+$('trip-monthly').value
+ const result=$('trip-plan-result')
+ if(saved>=goal){result.textContent='Your saved rewards already cover this goal.';return}
+ if(monthly===0){result.textContent='Enter a monthly reward amount above ₹0 to estimate a date.';return}
+ const months=Math.ceil((goal-saved)/monthly)
+ if(months>1200){result.textContent='At this rate, reaching your goal would take more than 100 years.';return}
+ const today=new Date(),date=new Date(today.getFullYear(),today.getMonth()+months,1)
+ result.textContent='Estimated '+date.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+' · about '+months+' '+(months===1?'month':'months')+' from now.'
+})
 const highlight=new IntersectionObserver(rows=>{
  for(const row of rows)if(row.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('current',a.hash==='#'+row.target.id))
 },{rootMargin:'-26% 0px -54% 0px'})

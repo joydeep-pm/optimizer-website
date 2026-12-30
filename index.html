@@ -52,6 +52,18 @@
 <div class="cards-row"><div class="cards-head"><h3 id="total"></h3><button class="text" id="mine" hidden>Back to my cards</button><button class="text" id="empty">Clear</button></div><div id="owned"></div>
 <div class="finder"><input id="query" type="search" placeholder="Add your card: try “Infinia” or “HSBC”" maxlength="64" aria-label="Find a card" autocomplete="off"><div id="matches"></div><button class="text" id="custom">Not in the list? Add it yourself</button></div>
 <p id="status" role="status"></p></div>
+<section class="trip-plan" aria-labelledby="trip-plan-title">
+  <div class="trip-plan-intro"><p class="trip-plan-kicker">Your next trip</p><h3 id="trip-plan-title">When could your rewards get you there?</h3>
+  <p>Enter the amount you want to cover with rewards. Use the value you expect to redeem, in rupees.</p></div>
+  <form id="trip-plan-form" class="trip-plan-form">
+    <label>Trip goal in ₹<input id="trip-goal" type="number" min="1" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 50000"></label>
+    <label>Rewards already saved in ₹<input id="trip-saved" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 10000"></label>
+    <label>Rewards earned per month in ₹<input id="trip-monthly" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 2000"></label>
+    <button type="submit">Estimate my date</button>
+  </form>
+  <p id="trip-plan-result" class="trip-plan-result" role="status" aria-live="polite">Your estimate will appear here.</p>
+  <p class="trip-plan-note">An estimate based on the values you enter and a steady monthly earning rate. Reward values, exclusions and travel prices can change. This estimate stays on this page and is separate from the card examples above.</p>
+</section>
 <p class="note">Cards are drawn in our own designs, not the bank’s. 146 of 247 cards have a base rate, read from bank documents in December 2026. Where a bank gives points a rupee value against the bill, that value is used, so travel may be worth more. Yearly fees and interest are left out. Check exclusions with your bank.</p></section>
 <section id="privacy"><h2>No card numbers. No bank login. <i>No account needed.</i></h2><div class="two">
 <div><h3>On this page</h3><p>Your cards and rates are saved in this browser only. Clear them on a shared device.</p><button id="erase" class="text">Clear my cards</button></div>
