@@ -1,13 +1,23 @@
-# Card Optimizer by Aash Labs
+# Card Co-Pilot by Aash Labs
 
-The website compares a browser-local wallet with no fixed card count. Search the catalogue or add a custom card. The optional sample uses temporary rules and keeps the saved wallet separate.
+The website at aashlabs.in. It shows what the Card Co-Pilot app does, and lets a visitor compare their own cards in the browser.
 
-Run npm ci and npm run dev for local development. Use npm run build to create the Vite production bundle.
+Run `npm ci` and `npm run dev` for local development. `npm run build` creates the production bundle.
 
-## Data and limitations
+## Parts
 
-The embedded catalogue is a snapshot of Credit-Card-Co-Pilot/assets/data/cards.json. It includes 247 entries, 73 with estimated general reward rates. No live issuer or merchant offer feed is connected. The site uses its own browser calculation and does not sync with the mobile app.
+| Part | Files |
+|---|---|
+| Trips film, driven by scroll | `src/story.js`, `src/story.css`, `public/app` |
+| Questions the app answers | `src/answers.js`, `src/story.js` |
+| Wallet, compare, milestones | `src/main.jsx`, `src/index.css` |
 
-Online and in-store purchases default to the base rate. UPI and portal transactions require explicit rates. Each channel can have its own override, remaining cap, fee and exclusion. The top three eligible cards are ranked by net value. The milestone panel projects a single qualifying purchase against a manually entered target. It does not record a transaction.
+The pictures in `public/app` are the app's own Blender renders, from `assets/3d` in Credit-Card-Co-Pilot. With reduced motion on, the film is one still scene.
 
-Beta registration is unavailable.
+## Figures
+
+The examples in `src/answers.js` came from the app's own code on 30 December 2026, using made-up balances and prices. Run that code again before changing a number.
+
+The card list is a snapshot of the app's `assets/data/cards.json`: 247 entries. 146 have a base rate, taken on 30 December 2026 from the app's rules, which are read from bank documents. The rest ask the visitor for a rate. Points use the rupee value the bank gives against the bill, so travel redemptions may be worth more. A card whose rate differs online and in store has no base rate here.
+
+The browser calculation is separate from the app and does not sync with it. Sign-ups are not open.
