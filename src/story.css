@@ -27,6 +27,14 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .film .line-one{pointer-events:auto}
 .line-one small{font-family:inherit;font-size:15px;letter-spacing:0;color:#ffffffd1;margin-bottom:18px}
 .film .line-one p{color:#ffffffe0;max-width:min(25em,36vw);margin:20px 0 0;font-size:17px;line-height:1.45}
+.line-one h1{font-size:clamp(34px,4.05vw,68px);max-width:none;white-space:nowrap}
+.pay{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:16px;width:min(100%,430px);max-width:38vw;margin-top:26px;padding:15px 18px;border-radius:16px;background:#fffaf2;color:#15171c;text-align:left;border:0;cursor:pointer;box-shadow:0 18px 44px #02081a66}
+.pay span{display:block;min-width:0}
+.pay em{display:block;font-style:normal;font-size:13px;color:#5a5f69;white-space:nowrap}
+.pay b{display:block;font-size:17px;font-weight:600;letter-spacing:-.03em;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pay span:last-child b{color:#0b6b45}
+.pay:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.pay b,.pay em{animation:settle .45s cubic-bezier(.22,1,.36,1)}}
 .film .hero-actions{opacity:1;transform:none;transition:none;display:flex;gap:10px;margin-top:26px;justify-content:flex-start}
 .film .btn-ghost{background:#ffffff1a;color:#fff;border-color:#ffffff4d}
 .film .btn-ghost:hover{background:#ffffff2e}
@@ -139,7 +147,10 @@ main .tell.ledge p{color:#2d3438}
  .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(var(--tint,250 241 226)) 12.2%,rgb(var(--tint,250 241 226)/.72) 25%,transparent 39%,transparent 78%,rgb(var(--tint,250 241 226)/.88) 93%)}
  .line-one,.line-two{justify-content:flex-start;padding:max(80px,9.5vh) 20px 0}
  .line-one h1,.line-two h2{font-size:clamp(32px,min(10.4vw,5.6vh),50px)}
- .line-one small{display:none}
+ .line-one small,.film .line-one p{display:none}
+ .line-one h1{font-size:clamp(30px,min(9.5vw,5.4vh),50px)}
+ .pay{max-width:none;margin-top:14px;padding:11px 14px;gap:10px;border-radius:14px}
+ .pay b{font-size:15.5px}.pay em{font-size:12.5px}
  .film .line-one p{max-width:25em;font-size:15px;line-height:1.4;margin-top:10px}
  .film .hero-actions{margin-top:14px}
  .film .land{width:auto;right:0;margin:0;padding:80px 18px 16px;justify-content:flex-start}

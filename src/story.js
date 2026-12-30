@@ -70,6 +70,17 @@ still.addEventListener('change',reset)
 addEventListener('scroll',()=>{if(!frame)last=performance.now()-16;wake()},{passive:true})
 new IntersectionObserver(([e])=>{near=e.isIntersecting;if(near){film.classList.add('near');wake()}},{rootMargin:'60% 0px'}).observe(film)
 
+// Example payments, worked out by the app's own engine on 30 December 2026. They play once, then wait for a tap.
+const payments=[['Dinner out','₹6,000','HSBC Premier','₹180'],['Food delivery','₹900','HDFC Swiggy','₹90'],['New clothes','₹7,000','Axis Flipkart','₹525'],['Flight booking','₹28,000','Axis Atlas','₹1,400']]
+const pay=$('#pay');let turn=0
+function showPayment(){
+ const [what,cost,card,back]=payments[turn%payments.length]
+ pay.innerHTML='<span><em>'+what+'</em><b>'+cost+'</b></span><span><em>Pay with</em><b>'+card+'</b></span><span><em>You earn</em><b>'+back+'</b></span>'
+}
+showPayment()
+const playing=still.matches?0:setInterval(()=>{turn++;showPayment();if(turn===payments.length-1)clearInterval(playing)},2600)
+pay.onclick=()=>{clearInterval(playing);turn++;showPayment()}
+
 const slip=$('.slip'),picks=$('.picks')
 picks.innerHTML=Object.entries(trips).map(([id,t])=>'<button type="button" data-trip="'+id+'">'+t.name+'</button>').join('')
 function go(id){
