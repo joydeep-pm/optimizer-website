@@ -152,7 +152,24 @@ document.querySelector('.picks').addEventListener('click',e=>{const b=e.target.c
 document.querySelector('.nav-link[href="#trips"]').onclick=e=>{e.preventDefault();visit()}
 if(['#optimizer','#product','#compare','#goals'].includes(location.hash))location.hash='wallet'
 render()
-$('trip-plan-form').addEventListener('input',()=>{$('trip-plan-result').textContent='Values changed. Select Estimate my date for an updated estimate.'})
+let tripHelperApplied=false
+$('trip-use-estimate').addEventListener('click',()=>{
+ const spend=$('trip-spend'),rate=$('trip-rate'),result=$('trip-helper-result')
+ if(!spend.value||!rate.value||!spend.validity.valid||!rate.validity.valid){
+  result.textContent='Enter an eligible monthly spend and a rate from 0 to 100%.'
+  return
+ }
+ const amount=Math.floor(Number(spend.value)*Number(rate.value)/100)
+ tripHelperApplied=true
+ $('trip-monthly').value=amount
+ result.textContent='Using '+money(amount)+' per month. Review this estimate before continuing.'
+ $('trip-plan-result').textContent='Values changed. Select Estimate my date for an updated estimate.'
+})
+for(const id of ['trip-spend','trip-rate'])$(id).addEventListener('input',()=>{
+ $('trip-helper-result').textContent='Inputs changed. Select Use this estimate to update your monthly rewards.'
+ if(tripHelperApplied)$('trip-plan-result').textContent='Helper inputs changed. Update your monthly rewards and estimate again.'
+})
+$('trip-plan-form').addEventListener('input',e=>{if(['trip-goal','trip-saved','trip-monthly'].includes(e.target.id))$('trip-plan-result').textContent='Values changed. Select Estimate my date for an updated estimate.'})
 $('trip-plan-form').addEventListener('submit',e=>{
  e.preventDefault()
  const goal=+$('trip-goal').value,saved=+$('trip-saved').value,monthly=+$('trip-monthly').value
@@ -162,7 +179,7 @@ $('trip-plan-form').addEventListener('submit',e=>{
  const months=Math.ceil((goal-saved)/monthly)
  if(months>1200){result.textContent='At this rate, reaching your goal would take more than 100 years.';return}
  const today=new Date(),date=new Date(today.getFullYear(),today.getMonth()+months,1)
- result.textContent='Estimated '+date.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+' · about '+months+' '+(months===1?'month':'months')+' from now.'
+ result.textContent='Estimated by '+date.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+' · about '+months+' '+(months===1?'month':'months')+' from now.'
 })
 const highlight=new IntersectionObserver(rows=>{
  for(const row of rows)if(row.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('current',a.hash==='#'+row.target.id))

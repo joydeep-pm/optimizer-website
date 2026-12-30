@@ -25,7 +25,7 @@
 <div class="nav-links"><a class="nav-link" href="#trips">Trips</a><a class="nav-link" href="#choices">Choices</a><a class="nav-link" href="#wallet">Try it</a><a class="nav-link" href="#privacy">Privacy</a></div><a class="nav-cta" href="#wallet" data-join>Try your cards</a></nav>
 <main>
 <section id="trips" class="film" aria-label="Trips"><div class="film-stage">
-<div class="aloft" aria-hidden="true"><img src="./trips/cloud-canyon.webp" width="1536" height="1024" alt=""></div><div class="painting" aria-hidden="true"></div>
+<div class="aloft" aria-hidden="true"><img src="./trips/cloud-dawn-natural.webp" width="1536" height="1024" alt=""></div><div class="painting" aria-hidden="true"></div>
 <div class="cabin" aria-hidden="true"><img src="./trips/cabin.webp" width="1536" height="1024" alt=""></div>
 <header class="line line-one"><small>Card Co-Pilot by Aash Labs</small><h1>Turn everyday spending <i>into your next trip.</i></h1><p>Pay with the right card each time. Watch the points add up. Know the month you can go.</p><button class="pay" id="pay" type="button" title="Show another example"></button><div class="hero-actions"><a class="btn-coral" href="#wallet" data-join>Try your cards</a><button class="btn-ghost" id="hero-beta-btn">See an example</button></div></header>
 <div class="line line-two"><h2>Take the <i>window seat.</i></h2></div>
@@ -58,11 +58,21 @@
   <form id="trip-plan-form" class="trip-plan-form">
     <label>Trip goal in ₹<input id="trip-goal" type="number" min="1" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 50000"></label>
     <label>Rewards already saved in ₹<input id="trip-saved" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 10000"></label>
-    <label>Rewards earned per month in ₹<input id="trip-monthly" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 2000"></label>
+    <label>Average usable rewards earned per month in ₹<input id="trip-monthly" type="number" min="0" max="100000000" step="1" inputmode="numeric" required placeholder="e.g. 2000"></label>
     <button type="submit">Estimate my date</button>
   </form>
+  <details class="trip-plan-helper">
+      <summary>Not sure of your monthly rewards?</summary>
+      <p>Estimate from eligible monthly spending and the average value you can redeem. Account for exclusions, limits and fees when choosing your rate.</p>
+      <div class="trip-plan-helper-fields">
+        <label>Eligible spend per month in ₹<input id="trip-spend" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="e.g. 50000"></label>
+        <label>Average redeemable value %<input id="trip-rate" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="e.g. 2"></label>
+      </div>
+      <button type="button" id="trip-use-estimate">Use this estimate</button>
+      <p id="trip-helper-result" role="status" aria-live="polite"></p>
+  </details>
   <p id="trip-plan-result" class="trip-plan-result" role="status" aria-live="polite">Your estimate will appear here.</p>
-  <p class="trip-plan-note">An estimate based on the values you enter and a steady monthly earning rate. Reward values, exclusions and travel prices can change. This estimate stays on this page and is separate from the card examples above.</p>
+  <p class="trip-plan-note">An estimate assuming rewards arrive every month and can be redeemed for this trip at the value you entered. Reward values, exclusions, fees and travel prices can change. This estimate stays on this page and is separate from the card examples above.</p>
 </section>
 <p class="note">Cards are drawn in our own designs, not the bank’s. 146 of 247 cards have a base rate, read from bank documents in December 2026. Where a bank gives points a rupee value against the bill, that value is used, so travel may be worth more. Yearly fees and interest are left out. Check exclusions with your bank.</p></section>
 <section id="privacy"><h2>No card numbers. No bank login. <i>No account needed.</i></h2><div class="two">
