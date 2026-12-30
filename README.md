@@ -23,3 +23,7 @@ The examples in `src/answers.js` came from the app's own code on 30 December 202
 The card list is a snapshot of the app's `assets/data/cards.json`: 247 entries. 146 have a base rate, taken on 30 December 2026 from the app's rules, which are read from bank documents. The rest ask the visitor for a rate. Points use the rupee value the bank gives against the bill, so travel redemptions may be worth more. A card whose rate differs online and in store has no base rate here.
 
 The browser calculation is separate from the app and does not sync with it. Sign-ups are not open.
+
+## Sign-ups
+
+The form at the foot of the page posts to `api/join.js`, which emails each sign-up through Resend. It needs two environment variables in Vercel: `RESEND_API_KEY`, and `JOIN_TO` for the address that gets them. Resend's test sender only delivers to the address the Resend account was opened with, so `JOIN_TO` must be that one until a domain is verified.

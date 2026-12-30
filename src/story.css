@@ -35,6 +35,7 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .pay span:last-child b{color:#0b6b45}
 .pay:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.pay b,.pay em{animation:settle .45s cubic-bezier(.22,1,.36,1)}}
+.film .hero-actions .btn-coral{padding:0 24px}
 .film .hero-actions{opacity:1;transform:none;transition:none;display:flex;gap:10px;margin-top:26px;justify-content:flex-start}
 .film .btn-ghost{background:#ffffff1a;color:#fff;border-color:#ffffff4d}
 .film .btn-ghost:hover{background:#ffffff2e}

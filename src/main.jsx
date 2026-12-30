@@ -1,5 +1,6 @@
 import {visit} from './story.js'
 import './moments.js'
+import {savingFor} from './join.js'
 import {catalog} from './catalog.js'
 import {router3D} from './editor3d.js'
 import {finish,cardFace,cardThumb} from './cards.js'
@@ -45,7 +46,6 @@ function pickWallet(own){
  render()
 }
 function goToTool(){location.hash='wallet';$('wallet').scrollIntoView()}
-$('hero-try-btn').onclick=()=>{goToTool();$('query').focus({preventScroll:true})}
 $('hero-beta-btn').onclick=()=>{pickWallet(false);$('amount').value=10000;$('channel').selectedIndex=0;calculate();goToTool()}
 $('mine').onclick=()=>pickWallet(true)
 
@@ -112,7 +112,6 @@ $('empty').onclick=$('erase').onclick=()=>{
 
 function render(){
  const n=saved.length
- $('count').textContent=n?'My cards · '+n:'Build my wallet →'
  $('total').textContent=sample?'Example cards':'My cards · '+wallet.length
  $('mine').hidden=!sample||!n
  $('empty').hidden=sample
@@ -149,7 +148,7 @@ document.addEventListener('click',e=>{const row=e.target.closest('[data-edit]');
 $('flip').onclick=()=>router3D.flip()
 $('amount').oninput=$('channel').onchange=calculate
 
-$('postcards').onclick=e=>{const b=e.target.closest('[data-visit]');if(b)visit(b.dataset.visit)}
+document.querySelector('.picks').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(b)savingFor(b.textContent)})
 document.querySelector('.nav-link[href="#trips"]').onclick=e=>{e.preventDefault();visit()}
 if(['#optimizer','#product','#compare','#goals'].includes(location.hash))location.hash='wallet'
 render()

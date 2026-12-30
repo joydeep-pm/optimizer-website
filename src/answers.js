@@ -16,6 +16,6 @@ export const room=[
 ]
 /** One seat: 27,000 KrisFlyer miles and ₹3,000 tax, or ₹42,000 in cash. Paid with Axis Atlas. */
 export const seat=[
- {when:'Until 31 December',best:'Use your points.',by:'Each mile saves ₹2.89',rows:[['With points','and ₹3,000 in tax','','13,500 miles',true],['With cash','keep your miles','','₹42,000']]},
- {when:'From 1 January 2027',best:'Pay cash.',by:'Each mile saves only ₹0.72',rows:[['With points','and ₹3,000 in tax','','54,000 miles'],['With cash','keep your miles','','₹42,000',true]]}
+ {when:'Until 31 December',best:'Use your points.',miles:13500,saves:'₹2.89',verdict:'Points win'},
+ {when:'From 1 January 2027',best:'Pay cash.',miles:54000,saves:'₹0.72',verdict:'Cash wins'}
 ]

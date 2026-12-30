@@ -105,8 +105,7 @@ picks.onclick=e=>{const b=e.target.closest('[data-trip]');if(b)go(b.dataset.trip
 go('tokyo')
 reset()
 
-/** Shows a place where the flight ends. With no name, the one already chosen. */
-export function visit(id){
- if(id)go(id)
- scrollTo({top:film.offsetTop+H*(still.matches?.6:3.5),behavior:still.matches||id?'instant':'smooth'})
+/** Scrolls to where the flight ends. */
+export function visit(){
+ scrollTo({top:film.offsetTop+H*(still.matches?.6:3.5),behavior:still.matches?'instant':'smooth'})
 }
