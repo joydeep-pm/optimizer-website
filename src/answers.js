@@ -22,14 +22,14 @@ const site=(card,title,bank,other,c)=>({card,title,top:beside(c),html:'<div clas
 const move=(card,title,lines)=>({card,title,top:beside(ATLAS),html:'<div class="versus"><p><b>'+lines[0]+'</b><span>EDGE Miles for the seat</span></p><p><b>'+lines[1]+'</b><span>saved by each one</span></p></div><p>'+lines[2]+'</p>'})
 
 export const answers=[
- {q:'Which site is cheaper?',setting:'One hotel. ₹24,000 on the bank’s travel site, ₹21,000 elsewhere.',views:[
-  site('Axis Atlas','Book elsewhere: ₹2,220 better',['₹24,000','1,200','₹22,800'],['₹21,000','420','₹20,580',true],ATLAS),
-  site('HSBC Premier','Book with the bank: ₹5,010 better',['₹24,000','8,640','₹15,360',true],['₹21,000','630','₹20,370'],PREMIER)],
-  note:'Same room, same two prices. The card decides.'},
  {q:'Points or cash?',setting:'One seat. 27,000 KrisFlyer miles and ₹3,000 tax, or ₹42,000 in cash. Paid with Axis Atlas.',views:[
   move('Till 31 December 2026','Points are the better way to pay',['13,500','₹2.89','Find the seat first. Points that are moved cannot come back.']),
   move('From 1 January 2027','Pay cash and keep your points',['54,000','₹0.72','Axis changed its transfer ratios. The seat did not move.'])],
   note:'Ratios from <a href="'+AXIS+'" target="_blank" rel="noopener">Axis’s own notice ↗</a>'},
+ {q:'Which site is cheaper?',setting:'One hotel. ₹24,000 on the bank’s travel site, ₹21,000 elsewhere.',views:[
+  site('Axis Atlas','Book elsewhere: ₹2,220 better',['₹24,000','1,200','₹22,800'],['₹21,000','420','₹20,580',true],ATLAS),
+  site('HSBC Premier','Book with the bank: ₹5,010 better',['₹24,000','8,640','₹15,360',true],['₹21,000','630','₹20,370'],PREMIER)],
+  note:'Same room, same two prices. The card decides.'},
  {q:'Keep this card, or close it?',setting:'A card with a yearly fee of ₹5,900, tax included. 148 payments in a year.',views:[
   {title:'Keep it only if its perks are worth ₹2,000 a year',html:'<div class="held keep">'+beside({bank:'HDFC Bank',name:'Regalia'})+'<div class="versus stack"><p><b>₹14,800</b><span>what it gave</span></p><p><b>₹10,900</b><span>what your other cards would have given</span></p><p><b>₹5,900</b><span>what it costs to keep</span></p></div></div><p>Ask the bank to waive the fee first. Use your points before you close it.</p>'}]},
  {q:'What did the bank change?',setting:'Read in the bank’s own document, with the link. An alert comes 30 days, 7 days and 1 day before.',views:[

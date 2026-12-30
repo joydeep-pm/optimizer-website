@@ -21,3 +21,5 @@ export function shortName(c){
 }
 export const cardFace=c=>'<span class="plate" aria-hidden="true"><img draggable="false" src="./metal/'+finish(c)+'.webp" width="820" height="517" alt=""><span class="words"><i>'+esc(c.bank==='Custom'?'My card':c.bank)+'</i><b>'+esc(shortName(c))+'</b></span></span>'
 export const cardThumb=c=>'<span class="swatch" aria-hidden="true"><img loading="lazy" src="./metal/s/'+finish(c)+'.webp" width="122" height="77" alt=""></span>'
+/** The room behind a winning card: its colour with the lights down, as in the app. */
+export const roomOf=c=>'#'+[0,2,4].map(i=>Math.round(parseInt(finish(c).slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('')
