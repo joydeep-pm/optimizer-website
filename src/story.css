@@ -18,6 +18,8 @@ main section.film{max-width:none;padding:0;border:0;height:520vh;position:relati
 .scene{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .scene.in{opacity:1}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
+.painting{position:absolute;inset:0;transform-origin:62% 40%;will-change:transform,opacity}
+.painting .scene img{object-fit:cover;object-position:100% 50%}
 .cabin{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
 .cabin img{width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 85%,transparent) intersect,linear-gradient(transparent,#000 4%);mask:linear-gradient(90deg,transparent,#000 12%,#000 85%,transparent) intersect,linear-gradient(transparent,#000 4%)}
 .film h2{margin:0;letter-spacing:-.05em}
@@ -134,6 +136,8 @@ main .tell.ledge p{color:#2d3438}
  .front{--crest:52vh}
  .back{--crest:62vh}
  .place{right:-9vw;width:118vw;-webkit-mask-image:none;mask-image:none;bottom:calc(100svh - 62vh)}
+ .painting .scene img{object-position:62% 50%}
+ .painting::after{content:'';position:absolute;inset:0;background:linear-gradient(#dfdcead9 14%,#e6d6dab8 30%,transparent 42%,transparent 78%,#dfd3dbd9 94%)}
  .line-one{align-items:flex-start;padding:92px 20px 0}
  .line-one h2{font-size:clamp(34px,10.4vw,46px)}
  .line-two{padding-top:20vh}

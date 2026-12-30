@@ -1,5 +1,5 @@
 // Scroll film for the trips feature. Structure borrowed from MotionSites' Mossline: fly in, land where the information is.
-// The pictures are the app's own Blender renders.
+// Painted trips fill the whole stage. The rest are the app's own Blender renders.
 import {trips,answers} from './answers.js'
 const $=s=>document.querySelector(s)
 const film=$('#trips'),stage=$('.film-stage'),view=$('.view'),cabin=$('.cabin')
@@ -9,6 +9,7 @@ const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
 // Where the opening sits in window.webp, from the app's TripWindow.
 const HOLE={left:.156,right:.796,top:.057,bottom:.702},RATIO=1.42
 const midX=(HOLE.left+HOLE.right)/2,midY=(HOLE.top+HOLE.bottom)/2
+const painted=['tokyo']
 let W=0,H=0,box,s=0,frame=0,last=0,near=false
 
 function measure(){
@@ -21,7 +22,7 @@ function measure(){
  cabin.style.width=width+'px';cabin.style.height=height+'px'
 }
 const show=(el,o,y)=>{el.style.opacity=o;el.style.transform='translate3d(0,'+y+'px,0)';el.style.visibility=o<.01?'hidden':'visible'}
-const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),place:$('.place'),sun:$('.sun'),back:$('.clouds.back'),front:$('.clouds.front')}
+const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),place:$('.place'),painting:$('.painting'),sun:$('.sun'),back:$('.clouds.back'),front:$('.clouds.front')}
 function draw(){
  const zoom=span(s,.35,1.75),scale=box.most**zoom
  const cx=box.cx+(W/2-box.cx)*zoom,cy=box.cy+(H/2-box.cy)*zoom
@@ -39,9 +40,13 @@ function draw(){
  show(parts.land,span(s,2.7,3.05),36*(1-span(s,2.7,3.05)))
  parts.land.inert=s<2.8
  parts.place.style.transform='translate3d(0,'+(1-rise)*H*.95+'px,0) scale('+(.9+.1*rise)+')'
+ const isPainted=stage.classList.contains('painted')
+ parts.painting.style.opacity=span(s,1.95,2.6)
+ parts.sun.style.opacity=isPainted?1-span(s,1.6,2):1
+ parts.painting.style.transform='scale('+(1.14-.14*span(s,1.85,3.2))+')'
  parts.sun.style.transform='translate3d(0,'+(-H*.12*span(s,0,1.8)-H*(W<761?.1:.24)*day)+'px,0)'
  parts.back.style.transform='translate3d('+-W*.02*s+'px,'+(H*.16*span(s,1,2.1)+H*.1*rise)+'px,0)'
- parts.front.style.transform='translate3d('+W*.025*(s-3)+'px,'+(1-rise)*H*.55+'px,0)'
+ parts.front.style.transform='translate3d('+W*.025*(s-3)+'px,'+((1-rise)*H*.55+(isPainted?rise*H*.6:0))+'px,0)'
 }
 function goal(){return still.matches?4:clamp(-film.getBoundingClientRect().top/H,0,5)}
 function tick(now){
@@ -64,13 +69,14 @@ picks.innerHTML=Object.entries(trips).map(([id,t])=>'<button type="button" data-
 function go(id){
  const t=trips[id]
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
- const old=[...parts.place.children]
+ const paint=painted.includes(id),home=paint?parts.painting:parts.place
+ const old=[...parts.place.children,...parts.painting.children]
  const next=document.createElement('div')
  next.className='scene'
- next.innerHTML=['dawn','day'].map(k=>'<img class="'+k+'" src="./app/'+id+'_'+k+'.webp" width="810" height="920" alt="" draggable="false">').join('')
- parts.place.append(next)
+ next.innerHTML=paint?'<img src="./trips/'+id+'.webp" width="1536" height="1024" alt="" draggable="false">':['dawn','day'].map(k=>'<img class="'+k+'" src="./app/'+id+'_'+k+'.webp" width="810" height="920" alt="" draggable="false">').join('')
+ home.append(next)
  Promise.all([...next.children].map(i=>i.decode().catch(()=>{}))).then(()=>{
-  next.classList.add('in')
+  next.classList.add('in');stage.classList.toggle('painted',paint);draw()
   setTimeout(()=>old.forEach(e=>e.remove()),still.matches?0:650)
  })
  slip.innerHTML='<div class="slip-top"><b>'+t.name+'</b><span>'+t.month+'</span></div><strong>'+t.toGo+'</strong><div class="bar" style="--share:'+t.share+'%"><i></i></div><p>Your points cover '+t.covers+' of '+t.bill+'</p><p class="'+(t.late?'late':'ok')+'">'+t.when+'</p>'
