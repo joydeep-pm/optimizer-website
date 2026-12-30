@@ -27,7 +27,7 @@ main .say p{color:inherit;opacity:.86;max-width:27em;margin:18px 0 22px;font-siz
 .bill>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
 .bill span{font-weight:600;font-size:15px}
 .bill em{display:block;font-style:normal;font-weight:400;font-size:13.5px;color:#565c67;margin-top:3px}
-.bill b{font-size:clamp(20px,1.9vw,28px);font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#7b808a}
+.bill b{font-size:clamp(20px,1.9vw,28px);font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#59616d}
 .bill .wins{background:var(--green);color:#fff}
 .bill .wins em{color:#cfe9dc}.bill .wins b{color:#fff}
 main .say .bill p{margin:0;padding:12px 20px 14px;font-size:14.5px;font-weight:600;color:var(--green);opacity:1;max-width:none}
@@ -207,3 +207,28 @@ footer p{color:#c6cede;font-size:14px;margin:14px 0 0;max-width:none}
  .join-row button{width:100%}
 }
 @media(max-width:360px){.stub{display:flex;align-items:stretch;gap:6px}.stub em{margin-top:6px}}
+
+/* A reward goal uses amounts supplied by the visitor, separate from example card rates. */
+main section.trip-plan{margin-top:clamp(40px,6vw,80px);padding:clamp(24px,4vw,48px);background:#e8ede6;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px}
+.trip-plan-intro h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.04em;line-height:1.05;margin:8px 0 14px}
+main .trip-plan-intro p{max-width:42ch;line-height:1.5}
+main .trip-plan-kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.trip-plan-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.trip-plan-form label,.trip-plan-helper label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+.trip-plan-form input,.trip-plan-helper input{width:100%;min-width:0;min-height:48px;border:1px solid #808780;border-radius:10px;background:#fff;color:#15171c;padding:10px 12px;font:inherit}
+.trip-plan-form button,.trip-plan-helper button{align-self:end;min-height:48px;border-radius:999px;padding:10px 20px;background:#101d3f;color:#fff;font-weight:700}
+.trip-plan-form button:hover,.trip-plan-helper button:hover{background:#263c68}
+.trip-plan-form :is(input,button):focus-visible,.trip-plan-helper :is(input,button):focus-visible{outline:3px solid #b74b2b;outline-offset:3px}
+main .trip-plan-result{grid-column:1/-1;max-width:none;margin:0;font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.25}
+main .trip-plan-note{grid-column:1/-1;max-width:75ch;margin:0;color:#414b42;font-size:14px;line-height:1.5}
+.goal:hover{background:#fff5e7;box-shadow:inset 0 0 0 2px #ad531b}
+@media(max-width:700px){main section.trip-plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.trip-plan-form{grid-template-columns:minmax(0,1fr)}}
+
+.trip-plan-helper{grid-column:1/-1;border-top:1px solid #aab6aa;padding-top:14px}
+.trip-plan-helper summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.trip-plan-helper summary:focus-visible{outline:3px solid #b74b2b;outline-offset:3px}
+main .trip-plan-helper p{max-width:65ch;font-size:14px;line-height:1.5;margin:12px 0}
+.trip-plan-helper-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.trip-plan-helper button{margin-top:14px}
+@media(max-width:420px){.trip-plan-helper-fields{grid-template-columns:minmax(0,1fr)}}
