@@ -60,6 +60,8 @@ main .slip p.late{color:#8a5300;font-weight:600}
 main .tell p{max-width:34em;margin:0;font-size:15px}
 .swap{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .swap button{background:#f1f2f4;border:0}
+.tell>.beside{margin-top:26px}
+.held.keep{grid-template-columns:minmax(0,1.25fr) 1fr}
 .verdict{margin-top:auto;padding-top:26px}
 .verdict h4{font-size:clamp(27px,2.9vw,42px);line-height:1.04;letter-spacing:-.05em;font-weight:600;margin:0 0 28px;max-width:13em;text-wrap:balance}
 .verdict>p{padding-top:18px}

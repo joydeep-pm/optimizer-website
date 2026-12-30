@@ -1,36 +1,5 @@
 import './story.js'
 import {finish,cardFace,cardThumb} from './cards.js'
-    const PIXEL_ICONS = [
-      ['..kkkkk..','.kbbbbb..','kkkkkkkkk','kbbwwwbbk','kbbwbbbk.','kbbbbbbk.','.kkkkkk..'],
-      ['...kkk...','..kpppk..','.kpppppk.','kppwwwppk','.kpppppk.','..kpppk..','...kkk...'],
-      ['....k....','...kkk...','..kbbbk..','kbbbbbbbk','..kbbbk..','...kkk...','....k....']
-    ];
-
-    function renderPixelIcons() {
-      const strip = document.getElementById('pixel-strip');
-      const colors = { k: '#16171B', b: '#5A89B0', p: '#FA7F62', w: '#FFFFFF' };
-      PIXEL_ICONS.forEach(grid => {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 9 7');
-        svg.setAttribute('class', 'pixel-icon');
-        svg.setAttribute('shape-rendering', 'crispEdges');
-        grid.forEach((row, y) => {
-          [...row].forEach((ch, x) => {
-            if (colors[ch]) {
-              const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-              r.setAttribute('x', x);
-              r.setAttribute('y', y);
-              r.setAttribute('width', '1.05');
-              r.setAttribute('height', '1.05');
-              r.setAttribute('fill', colors[ch]);
-              svg.appendChild(r);
-            }
-          });
-        });
-        strip.appendChild(svg);
-      });
-    }
-
     /* ==================== BUILD 3D METALLIC CARD HTML ==================== */
     function createCard3DMarkup(card) {
       return `
@@ -229,7 +198,7 @@ function roll(value){
  drums.setAttribute('data-label',value==null?'SET A TARGET':'RUPEES TO GO · ROUNDED UP')
 }
 
-renderPixelIcons()
+$('closing').innerHTML=[[58,-1,1],[94,1,1],[99,0,0]].map(([i,o,d])=>'<span style="--o:'+o+';--d:'+d+'">'+cardFace(fromCatalog(i))+'</span>').join('')
 const featured=[99,58,94,40,103,173]
 featured.forEach((i,n)=>{
  const c=fromCatalog(i)

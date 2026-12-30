@@ -19,5 +19,5 @@ export function shortName(c){
  for(const p of [c.bank,c.bank.replace(/ (Bank|Card)$/,''),first,'Amex'])if(name.toLowerCase().startsWith(p.toLowerCase()+' '))name=name.slice(p.length+1)
  return name.replace(/^Bank /,'').replace(/ (HDFC Bank )?Credit Card$/,'')||c.name
 }
-export const cardFace=c=>'<span class="plate" aria-hidden="true"><img draggable="false" src="./metal/'+finish(c)+'.webp" width="820" height="517" alt=""><i>'+esc(c.bank==='Custom'?'My card':c.bank)+'</i><b>'+esc(shortName(c))+'</b></span>'
+export const cardFace=c=>'<span class="plate" aria-hidden="true"><img draggable="false" src="./metal/'+finish(c)+'.webp" width="820" height="517" alt=""><span class="words"><i>'+esc(c.bank==='Custom'?'My card':c.bank)+'</i><b>'+esc(shortName(c))+'</b></span></span>'
 export const cardThumb=c=>'<span class="swatch" aria-hidden="true"><img loading="lazy" src="./metal/s/'+finish(c)+'.webp" width="122" height="77" alt=""></span>'
