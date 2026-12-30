@@ -1,16 +1,19 @@
 /* Trips film */
-main section.film{max-width:none;padding:0;border:0;height:430vh;position:relative}
-.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9b9a6}
+main section.film{max-width:none;padding:0;border:0;height:500vh;position:relative}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b1f45}
 .film-stage img{display:block;-webkit-user-select:none;user-select:none}
 .film .line,.land,.aloft{position:absolute;inset:0}
 .aloft{will-change:transform}
-.film .aloft img{position:absolute;max-width:none;height:auto}
+.cabin{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.film .cabin img,.film .aloft img{position:absolute;max-width:none;height:auto}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .scene.in{opacity:1}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
 .painting{position:absolute;inset:0;will-change:transform,opacity}
-.painting .scene img{object-fit:cover;object-position:50% 50%}
-.deep::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--tint)/.72) 8%,rgb(var(--tint)/.5) 30%,transparent 54%)}
+/* Below the menu bar, so it does not cover the top of a tower. */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.painting .scene{top:70px}}
+.painting .scene img{object-fit:cover;object-position:60% 0}
+.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--tint,250 241 226)/.72) 8%,rgb(var(--tint,250 241 226)/.55) 32%,transparent 52%)}
 .film .land h2,.film .land>p{transition:color .5s}
 .film .land.white h2,.film .land.white>p,.film .land.white .sample{color:#fff}
 .film .white .picks [aria-pressed=true]{background:#fff;color:#15171c}
@@ -18,9 +21,9 @@ main section.film{max-width:none;padding:0;border:0;height:430vh;position:relati
 .film .white .picks button:not([aria-pressed=true]):hover{background:#0d121ce0}
 .film h2{margin:0;letter-spacing:-.05em}
 .film .line{pointer-events:none;will-change:transform,opacity}
-.line-one,.line-two{padding-top:max(92px,12.5vh);text-align:center;color:#15171c}
-.line-one h2{font-size:clamp(44px,5.6vw,92px);line-height:1}
-.line-two h2{font-size:clamp(44px,5.6vw,92px);line-height:1}
+.line-one,.line-two{display:flex;align-items:center;padding-left:max(5vw,calc(50vw - 670px));color:#fff}
+.line-one h2,.line-two h2{font-size:clamp(40px,4.7vw,76px);line-height:1.02;max-width:8em}
+.line-one i,.line-two i{display:block}
 .film .land{right:auto;width:min(41vw,540px);margin-left:max(5vw,calc(50vw - 670px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:64px;will-change:transform,opacity}
 .land h2{font-size:clamp(38px,4.7vw,72px);line-height:.98}
 .land h2 i{display:block}
@@ -124,13 +127,12 @@ main .tell.ledge p{color:#2d3438}
  .ask{min-height:64px;font-size:22px}
 }
 @media(max-width:760px){
- .painting .scene img{object-position:var(--focus) 50%}
- .deep::after{background:linear-gradient(rgb(var(--tint)/.86) 14%,rgb(var(--tint)/.6) 28%,transparent 42%,transparent 78%,rgb(var(--tint)/.86) 94%)}
- .scene:not(.deep)::after{content:'';position:absolute;inset:0;background:linear-gradient(#dfdcead9 14%,#e6d6dab8 30%,transparent 42%,transparent 78%,#dfd3dbd9 94%)}
- .line-one,.line-two{padding:max(88px,11.5vh) 18px 0}
- .line-one i{display:block}
- .line-one h2{font-size:clamp(34px,10.4vw,46px)}
- .line-two h2{font-size:10vw;white-space:nowrap}
+ .painting .scene{background:rgb(var(--tint,250 241 226))}
+ .painting .scene img{object-position:var(--focus) 50%;top:var(--drop,0)}
+ .cabin::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - var(--top) - var(--fade));height:200vh;z-index:1;background:linear-gradient(#0b1f45 calc(100% - var(--fade)),#0b1f4500)}
+ .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(rgb(var(--tint,250 241 226)) 12.2%,rgb(var(--tint,250 241 226)/.72) 25%,transparent 39%,transparent 78%,rgb(var(--tint,250 241 226)/.88) 93%)}
+ .line-one,.line-two{align-items:flex-start;padding:max(86px,10.5vh) 20px 0}
+ .line-one h2,.line-two h2{font-size:clamp(34px,10.4vw,46px)}
  .film .land{width:auto;right:0;margin:0;padding:80px 18px 16px;justify-content:flex-start}
  .land h2{font-size:clamp(33px,9.6vw,42px)}
  .film .land>p{font-size:14.5px;line-height:1.4;margin:8px 0 0}
