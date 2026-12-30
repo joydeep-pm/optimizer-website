@@ -28,6 +28,7 @@ main section.film{max-width:none;padding:0;border:0;height:520vh;position:relati
 .line-two h2{font-size:clamp(52px,8.4vw,136px);line-height:.95}
 .film .land{right:auto;width:min(41vw,540px);margin-left:max(5vw,calc(50vw - 670px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:64px;will-change:transform,opacity}
 .land h2{font-size:clamp(38px,4.7vw,72px);line-height:.98}
+.land h2 i{display:block}
 .film .land>p{color:#24303b;margin:16px 0 20px;max-width:26em}
 .slip{background:#fff;color:#15171c;border-radius:20px;padding:20px 22px;width:min(100%,390px);box-shadow:0 24px 60px #17355f38;min-height:218px}
 .slip-top{display:flex;justify-content:space-between;font-size:14px;color:#4a505c}
