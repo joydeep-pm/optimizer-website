@@ -14,6 +14,8 @@ Run `npm ci` and `npm run dev` for local development. `npm run build` creates th
 
 The pictures in `public/app` are the app's own Blender renders, from `assets/3d` in Credit-Card-Co-Pilot. With reduced motion on, the film is one still scene.
 
+The cards are the app's own metal designs, one colour for each card or bank, in `src/cards.js`. No bank logos or real card art. `tools/cards/render.sh` renders them, and `tools/podium.py` and `tools/housing.py` render the stands and the tray.
+
 ## Figures
 
 The examples in `src/answers.js` came from the app's own code on 30 December 2026, using made-up balances and prices. Run that code again before changing a number.
