@@ -198,7 +198,7 @@ function roll(value){
  drums.setAttribute('data-label',value==null?'SET A TARGET':'RUPEES TO GO · ROUNDED UP')
 }
 
-$('closing').innerHTML=[[58,-1,1],[94,1,1],[99,0,0]].map(([i,o,d])=>'<span style="--o:'+o+';--d:'+d+'">'+cardFace(fromCatalog(i))+'</span>').join('')
+$('closing').innerHTML=[[58,-1,1],[8,1,1],[99,0,0]].map(([i,o,d])=>'<span style="--o:'+o+';--d:'+d+'">'+cardFace(fromCatalog(i))+'</span>').join('')
 const featured=[99,58,94,40,103,173]
 featured.forEach((i,n)=>{
  const c=fromCatalog(i)
@@ -368,7 +368,8 @@ $('flip').onclick=()=>router3D.flip()
 $('amount').oninput=$('channel').onchange=calculate
 function track(){
  const i=$('tracker').selectedIndex,c=wallet[i],p=$('progress')
- if(!c){roll(null);p.innerHTML='<a href="#wallet" class="text">Build my wallet →</a>';return}
+ $('tracked').innerHTML=cardFace(c||fromCatalog(40))
+ if(!c){roll(13500);$('drums').setAttribute('data-label','EXAMPLE · RUPEES TO GO');p.innerHTML='<p>Example: ₹36,500 spent towards ₹50,000. Add a card to follow your own.</p><a href="#wallet" class="text">Build my wallet →</a>';return}
  const target=+c.target,spent=+c.spent||0,eligible=!rule(c).exclude&&$('amount').validity.valid
  const after=spent+(eligible?+$('amount').value:0)
  roll(target?Math.max(0,target-after):null)
