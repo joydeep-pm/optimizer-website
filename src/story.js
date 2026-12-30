@@ -1,6 +1,6 @@
 // Scroll film for the trips feature. Structure borrowed from MotionSites' Mossline: fly in, land where the information is.
 // A dark cabin, out through its window, down a canyon of clouds, into the place.
-import {trips,answers} from './answers.js'
+import {trips} from './answers.js'
 const $=s=>document.querySelector(s)
 const film=$('#trips'),stage=$('.film-stage')
 const still=matchMedia('(prefers-reduced-motion: reduce)')
@@ -105,29 +105,8 @@ picks.onclick=e=>{const b=e.target.closest('[data-trip]');if(b)go(b.dataset.trip
 go('tokyo')
 reset()
 
-const list=$('#asks')
-list.innerHTML=answers.map((a,i)=>'<h3><button type="button" class="ask" id="ask'+i+'" aria-controls="tell'+i+'" aria-expanded="false">'+a.q+'</button></h3><div class="tell '+(a.art||'')+'" id="tell'+i+'" role="region" aria-labelledby="ask'+i+'" hidden></div>').join('')
-function fill(i,v=0){
- const a=answers[i],w=a.views[v]
- $('#tell'+i).innerHTML='<p class="setting">'+a.setting+'</p>'+(a.views.length>1?'<div class="swap">'+a.views.map((x,k)=>'<button type="button" data-view="'+k+'" aria-pressed="'+(k===v)+'">'+x.card+'</button>').join('')+'</div>':'')+
- (w.top||'')+'<div class="verdict" aria-live="polite"><h4>'+w.title+'</h4>'+w.html+'</div>'+(a.note?'<p class="aside">'+a.note+'</p>':'')
+/** Shows a place where the flight ends. With no name, the one already chosen. */
+export function visit(id){
+ if(id)go(id)
+ scrollTo({top:film.offsetTop+H*(still.matches?.6:3.5),behavior:still.matches||id?'instant':'smooth'})
 }
-function open(i){
- list.querySelectorAll('.ask').forEach((b,k)=>{b.setAttribute('aria-expanded',k===i);$('#tell'+k).hidden=k!==i})
- fill(i)
-}
-list.onclick=e=>{
- const ask=e.target.closest('.ask'),view=e.target.closest('[data-view]')
- if(ask){
-  const before=ask.getBoundingClientRect().top
-  open(+ask.id.slice(3))
-  // On a phone the open answer above closes, so keep the question under the finger.
-  scrollBy({top:ask.getBoundingClientRect().top-before,behavior:'instant'})
- }
- if(view){
-  const panel=view.closest('.tell'),v=+view.dataset.view
-  fill(+panel.id.slice(4),v)
-  panel.querySelector('[data-view="'+v+'"]').focus({preventScroll:true})
- }
-}
-open(0)

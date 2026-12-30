@@ -58,66 +58,10 @@ main .slip p.late{color:#8a5300;font-weight:600}
 .swap button:not([aria-pressed=true]):hover{background:#e3e6ea}
 .picks [aria-pressed=true],.swap [aria-pressed=true]{background:#15171c;color:#fff}
 .film .land .sample{font-size:13px;margin:12px 0 0}
-.picks button:focus-visible,.swap button:focus-visible,.ask:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-
-/* Questions the app answers */
-#answers{padding-top:clamp(80px,9vw,150px)}
-#answers>h2{font-size:clamp(45px,6.9vw,103px);line-height:.95;letter-spacing:-.07em;margin:0 0 .55em}
-#asks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:7%;grid-template-rows:repeat(6,auto) 1fr}
-#asks h3{grid-column:1;border-top:1px solid #16171b22;margin:0}
-.ask{width:100%;min-height:72px;text-align:left;font-size:clamp(21px,2vw,29px);font-weight:600;letter-spacing:-.04em;color:#6b6862;transition:color .25s,padding .35s cubic-bezier(.22,1,.36,1)}
-.ask:hover{color:var(--ink)}
-.ask[aria-expanded=true]{color:var(--ink);padding-left:22px;background:linear-gradient(var(--coral),var(--coral)) 0 50%/8px 8px no-repeat}
-.tell{grid-column:2;grid-row:1/8;background:#fff;border-radius:26px;padding:clamp(22px,2.7vw,40px);min-height:540px;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.tell[hidden]{display:none}
-main .tell p{max-width:34em;margin:0;font-size:15px}
-.swap{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.swap button{background:#f1f2f4;border:0}
-@media(max-width:900px){.tell>.beside{margin-top:22px}}
-.held.keep{grid-template-columns:minmax(0,1.25fr) 1fr}
-.verdict{margin-top:auto;padding-top:26px}
-.verdict h4{font-size:clamp(27px,2.9vw,42px);line-height:1.04;letter-spacing:-.05em;font-weight:600;margin:0 0 28px;max-width:13em;text-wrap:balance}
-.verdict>p{padding-top:18px}
-main .tell .aside{margin-top:18px;padding-top:16px;border-top:1px solid #16171b1c;font-size:14px}
-.tell a{color:#15171c;text-decoration:underline;text-underline-offset:3px}
-.sums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sum{background:#f1f2f4;border-radius:16px;padding:18px;font-size:14px;color:#4a505c}
-.sum.best{background:#0b6b45;color:#e3f3eb}
-.sum>span{font-weight:600}
-.sum dl{display:grid;grid-template-columns:1fr auto;gap:7px 8px;margin-top:16px;font-variant-numeric:tabular-nums}
-.sum dd{text-align:right;margin:0}
-.sum dt:last-of-type{grid-column:1/3}
-.sum .net{grid-column:1/3;text-align:left;font-size:clamp(24px,2.3vw,34px);font-weight:600;letter-spacing:-.05em;color:#15171c;line-height:1}
-.sum.best .net{color:#fff}
-.versus{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.versus b{display:block;font-size:clamp(30px,3.4vw,50px);line-height:1;letter-spacing:-.05em;font-weight:600;color:#15171c;font-variant-numeric:tabular-nums}
-.versus span{display:block;margin-top:7px;font-size:14px}
-.versus.stack{grid-template-columns:1fr;gap:14px;align-content:center}
-.versus.stack b{font-size:clamp(24px,2.2vw,32px)}
-.versus.stack span{margin-top:3px}
-.held{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
-.held img{height:235px;width:auto;filter:drop-shadow(0 16px 18px #3a153036)}
-.held.post{grid-template-columns:min(38%,210px) 1fr}
-.held.post img{height:auto;width:100%}
-.changes{list-style:none;padding:0;margin:0}
-.changes li{border-top:1px solid #16171b1c;padding:14px 0;font-size:14px;color:#4a505c}
-.changes b{display:block;font-size:18px;letter-spacing:-.02em;color:#15171c;margin:3px 0 5px}
-/* The shelf is part of the picture, so the words sit on the wall above it. */
-.tell.ledge{background:#d0d8d5 url(/app/ledge.webp) 50% calc(100% + 34px)/100% auto no-repeat;min-height:715px}
-.tell.ledge .verdict{margin-top:8px}
-.tell.ledge .aside{margin-top:14px;border:0;padding:0}
-main .tell.ledge p{color:#2d3438}
-
-/* Privacy: this page and the app are two different things */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px)}
-.two h3{font-size:25px;letter-spacing:-.04em;margin-bottom:10px}
-#privacy.stacked{display:block}
-#privacy.stacked .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:38px}
-#privacy.stacked .head img{width:clamp(110px,13vw,190px);height:auto}
+.picks button:focus-visible,.swap button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
 @media(prefers-reduced-motion:no-preference){
  .bar i{animation:grow .9s cubic-bezier(.22,1,.36,1)}
- .verdict{animation:settle .5s cubic-bezier(.22,1,.36,1)}
  @keyframes grow{from{width:0}}
  @keyframes settle{from{opacity:0;translate:0 14px}}
 }
@@ -132,13 +76,6 @@ main .tell.ledge p{color:#2d3438}
  .slip strong{font-size:24px;margin:6px 0 9px}
  .picks{margin-top:12px}
  .film .land .sample{margin-top:8px}
-}
-@media(max-width:900px){
- #asks{display:block}
- .tell{min-height:0;margin-bottom:20px;border-radius:20px}
- .verdict{margin-top:0}
- .tell.ledge{min-height:0;padding-bottom:74vw;background-position:50% 100%}
- .ask{min-height:64px;font-size:22px}
 }
 @media(max-width:760px){
  .painting .scene{background:rgb(var(--tint))}
@@ -162,8 +99,6 @@ main .tell.ledge p{color:#2d3438}
  .picks{flex-wrap:nowrap;overflow-x:auto;margin:10px -18px 0;padding:2px 18px;width:calc(100% + 36px);scrollbar-width:none}
  .picks button{flex:none}
  .film .land .sample{margin-top:6px;font-size:12px}
- .two,#privacy.stacked .head{grid-template-columns:1fr}
- #privacy.stacked .head img{order:-1}
+ .two{grid-template-columns:1fr}
  .held{gap:18px}.held img{height:190px}
- .sums{gap:8px}.sum{padding:14px}
 }
