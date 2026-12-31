@@ -1,4 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite"
+  "framework": "vite",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/vaco",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/vaco",
+      "destination": "/index.html"
+    }
+  ]
 }

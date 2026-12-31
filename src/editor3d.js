@@ -6,7 +6,7 @@ function createCard3DMarkup(card) {
       <div class="card-edge e3"></div>
       <div class="card-edge e2"></div>
       <div class="card-edge e1"></div>
-      <div class="card-face front">${card.face}</div><div class="card-face card-back" style="background-image:linear-gradient(#0a0c10a6,#0a0c10cc),url(./metal/${card.finish}.webp)">
+      <div class="card-face front">${card.face}</div><div class="card-face card-back" style="background-image:linear-gradient(#0a0c10a6,#0a0c10cc),url(/metal/${card.finish}.webp)">
         <div class="card-magstripe"></div>
         <div class="card-back-body">
           <div class="zero-access-strip">No card number is stored</div>

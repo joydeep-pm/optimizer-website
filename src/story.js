@@ -88,7 +88,7 @@ function go(id){
  picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trip===id))
  const old=[...parts.painting.children],next=document.createElement('div')
  next.className='scene'
- next.innerHTML='<img src="./trips/'+(painted[id].file||id)+'.webp" width="1536" height="1024" alt="" draggable="false">'
+ next.innerHTML='<img src="/trips/'+(painted[id].file||id)+'.webp" width="1536" height="1024" alt="" draggable="false">'
  next.style.setProperty('--focus',painted[id].phone*100+'%')
  if(painted[id].drop)next.style.setProperty('--drop',painted[id].drop)
  next.style.setProperty('--tint',painted[id].tint)
