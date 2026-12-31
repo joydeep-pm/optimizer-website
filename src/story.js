@@ -48,10 +48,10 @@ function draw(){
  // A close cloud passes the window as the illustrated destination arrives behind it.
  // Its opacity follows scroll in both directions; reduced motion skips the passage.
  const cloudIn=span(s,1.95,2.45),cloudOut=span(s,2.85,3.35)
- const cloud=still.matches?0:.96*cloudIn*(1-cloudOut)
+ const cloud=still.matches?0:.62*cloudIn*(1-cloudOut)
  parts.veil.style.opacity=cloud
  parts.veil.style.visibility=cloud<.01?'hidden':'visible'
- parts.veil.style.transform='scale('+(2.35-.2*cloudOut)+')'
+ parts.veil.style.transform='scale('+(1.55-.12*cloudOut)+')'
  parts.painting.style.opacity=span(s,2.45,2.88)
  parts.painting.style.transform='scale('+(1+.025*span(s,2.45,3.4))+')'
  show(parts.one,1-span(s,.3,.5),-40*span(s,.3,.5))
