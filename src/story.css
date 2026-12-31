@@ -10,6 +10,8 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .scene.in{opacity:1}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
 .painting{position:absolute;inset:0;will-change:transform,opacity}
+/* The foreground is a softened crop of the existing sky, keeping its dawn colours. */
+.cloud-veil{position:absolute;inset:-4%;pointer-events:none;opacity:0;visibility:hidden;transform-origin:100% 100%;will-change:transform,opacity;filter:blur(12px);background:#a7b4bc url('/trips/cloud-dawn-natural.webp') 100% 100% / cover no-repeat}
 /* Below the menu bar, so it does not cover the top of a tower. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.painting .scene{top:70px}}
 .painting .scene img{object-fit:cover;object-position:60% 0}

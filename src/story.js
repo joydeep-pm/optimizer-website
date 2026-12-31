@@ -37,7 +37,7 @@ function measure(){
  through=1.45*Math.max(W/(HOLE.w*c),H/(HOLE.h*c))
 }
 const show=(el,o,y)=>{el.style.opacity=o;el.style.transform='translate3d(0,'+y+'px,0)';el.style.visibility=o<.01?'hidden':'visible'}
-const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),aloft:$('.aloft'),painting:$('.painting'),cabin:$('.cabin')}
+const parts={one:$('.line-one'),two:$('.line-two'),land:$('.land'),aloft:$('.aloft'),painting:$('.painting'),veil:$('.cloud-veil'),cabin:$('.cabin')}
 function draw(){
  const out=span(s,.95,2.1),scale=through**out
  parts.cabin.style.transform='translate3d('+(W/2-hole.x)*out+'px,'+(H/2-hole.y)*out+'px,0) scale('+scale+')'
@@ -45,13 +45,20 @@ function draw(){
  // The plane starts in the middle of the window, then the view opens to the whole sky and keeps moving towards it.
  const back=1-out,push=1.1+.12*clamp(s/2)+.4*span(s,1.6,3)
  parts.aloft.style.transform='translate3d('+(hole.x-plane.x)*back+'px,'+(hole.y-plane.y)*back+'px,0) scale('+push+')'
- parts.painting.style.opacity=span(s,2.45,2.95)
- parts.painting.style.transform='scale('+(1+.05*span(s,2.45,3.6))+')'
+ // A close cloud passes the window as the illustrated destination arrives behind it.
+ // Its opacity follows scroll in both directions; reduced motion skips the passage.
+ const cloudIn=span(s,1.95,2.45),cloudOut=span(s,2.85,3.35)
+ const cloud=still.matches?0:.96*cloudIn*(1-cloudOut)
+ parts.veil.style.opacity=cloud
+ parts.veil.style.visibility=cloud<.01?'hidden':'visible'
+ parts.veil.style.transform='scale('+(2.35-.2*cloudOut)+')'
+ parts.painting.style.opacity=span(s,2.45,2.88)
+ parts.painting.style.transform='scale('+(1+.025*span(s,2.45,3.4))+')'
  show(parts.one,1-span(s,.3,.5),-40*span(s,.3,.5))
  parts.one.inert=s>.4
  show(parts.two,span(s,.5,.72)*(1-span(s,1.2,1.45)),40*(1-span(s,.5,.72))-50*span(s,1.2,1.45))
- show(parts.land,span(s,2.85,3.2),36*(1-span(s,2.85,3.2)))
- parts.land.inert=s<2.95
+ show(parts.land,span(s,3.05,3.4),24*(1-span(s,3.05,3.4)))
+ parts.land.inert=s<3.15
 }
 // With animations turned off there is no flight: the cabin, then the place.
 function goal(){return still.matches?(film.getBoundingClientRect().top<-H*.35?4:0):clamp(-film.getBoundingClientRect().top/H,0,5)}
