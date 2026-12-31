@@ -4,7 +4,6 @@ import {trips} from './answers.js'
 const $=s=>document.querySelector(s)
 const film=$('#trips'),stage=$('.film-stage')
 const still=matchMedia('(prefers-reduced-motion: reduce)')
-const softReveal=CSS.supports('mask-image','linear-gradient(#000, transparent)')||CSS.supports('-webkit-mask-image','linear-gradient(#000, transparent)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 const span=(s,a,b)=>{const t=clamp((s-a)/(b-a));return t*t*(3-2*t)}
 // In pixels of the 1536 by 1024 pictures: the plane in the clouds, and the opening in the cabin window.
@@ -46,17 +45,13 @@ function draw(){
  // The plane starts in the middle of the window, then the view opens to the whole sky and keeps moving towards it.
  const back=1-out,push=1.1+.12*clamp(s/2)+.4*span(s,1.6,3)
  parts.aloft.style.transform='translate3d('+(hole.x-plane.x)*back+'px,'+(hole.y-plane.y)*back+'px,0) scale('+push+')'
- // Let the illustrated landscape rise through the sky on a soft horizon.
- // Reduced motion jumps straight to the finished image.
- const reveal=span(s,2.35,3.25)
- parts.painting.style.setProperty('--reveal',(118*reveal)+'%')
- parts.painting.style.opacity=softReveal?1:reveal
- parts.painting.style.transform='scale('+(1+.012*(1-reveal))+')'
+ parts.painting.style.opacity=span(s,2.45,2.95)
+ parts.painting.style.transform='scale('+(1+.05*span(s,2.45,3.6))+')'
  show(parts.one,1-span(s,.3,.5),-40*span(s,.3,.5))
  parts.one.inert=s>.4
  show(parts.two,span(s,.5,.72)*(1-span(s,1.2,1.45)),40*(1-span(s,.5,.72))-50*span(s,1.2,1.45))
- show(parts.land,span(s,3.02,3.4),24*(1-span(s,3.02,3.4)))
- parts.land.inert=s<3.15
+ show(parts.land,span(s,2.85,3.2),36*(1-span(s,2.85,3.2)))
+ parts.land.inert=s<2.95
 }
 // With animations turned off there is no flight: the cabin, then the place.
 function goal(){return still.matches?(film.getBoundingClientRect().top<-H*.35?4:0):clamp(-film.getBoundingClientRect().top/H,0,5)}
