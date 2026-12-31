@@ -9,7 +9,7 @@ main section.film{max-width:none;padding:0;border:0;height:500vh;position:relati
 .scene{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .scene.in{opacity:1}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
-.painting{position:absolute;inset:0;will-change:transform,opacity;--reveal:0%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 calc(var(--reveal) - 18%),transparent var(--reveal));mask-image:linear-gradient(to top,#000 0%,#000 calc(var(--reveal) - 18%),transparent var(--reveal))}
+.painting{position:absolute;inset:0;will-change:transform,opacity}
 /* Below the menu bar, so it does not cover the top of a tower. */
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){.painting .scene{top:70px}}
 .painting .scene img{object-fit:cover;object-position:60% 0}
