@@ -22,7 +22,7 @@ export async function POST(request){
  if(!key||!to){console.error('join: RESEND_API_KEY or JOIN_TO is not set');return reply(503,'Sign-ups are not working right now. Please try again later.')}
  try{
   const sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),
-   body:JSON.stringify({from:'Card Co-Pilot <onboarding@resend.dev>',to:[to],reply_to:email,subject:'New sign-up: '+email,text:email+' wants early access to Card Co-Pilot.\nSaving for: '+place+'\n\nReply to this email to write to them.'})})
+   body:JSON.stringify({from:'Vaco <onboarding@resend.dev>',to:[to],reply_to:email,subject:'New sign-up: '+email,text:email+' wants early access to Vaco.\nSaving for: '+place+'\n\nReply to this email to write to them.'})})
   if(!sent.ok){console.error('join: Resend answered',sent.status);return reply(502,'That did not go through. Please try again.')}
  }catch(error){console.error('join:',error.name);return reply(502,'That did not go through. Please try again.')}
  return reply(200)

@@ -1,6 +1,6 @@
-# Card Co-Pilot by Aash Labs
+# Vaco by Aash Labs
 
-The website at aashlabs.in. It shows what the Card Co-Pilot app does, and lets a visitor compare their own cards in the browser.
+The website at aashlabs.in. It shows what the Vaco app does, and lets a visitor compare their own cards in the browser.
 
 Run `npm ci` and `npm run dev` for local development. `npm run build` creates the production bundle.
 
